@@ -1,0 +1,621 @@
+/* =====================================================================
+   Design system — كل الألوان والمقاسات من هنا.
+   --primary بيتغير من صفحة الإعدادات، وكل الدرجات التانية مشتقة منه.
+   ===================================================================== */
+:root {
+  /* brand */
+  --primary: #5b4dff;
+  --primary-strong: color-mix(in srgb, var(--primary) 82%, #000);
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, #fff);
+  --primary-softer: color-mix(in srgb, var(--primary) 5%, #fff);
+  --ring: color-mix(in srgb, var(--primary) 28%, transparent);
+  --ring-solid: color-mix(in srgb, var(--primary) 45%, #fff);
+  --accent: #c8f54a; /* لمسة lime على الخلفيات الغامقة */
+
+  /* surfaces */
+  --bg: #f4f5f9;
+  --surface: #ffffff;
+  --surface-2: #f7f8fb;
+  --surface-3: #eef0f6;
+  --border: #e6e8f0;
+  --border-strong: #d4d8e4;
+
+  /* text */
+  --text: #0f1123;
+  --text-2: #33374d;
+  --muted: #6b7088;
+  --muted-2: #9a9fb5;
+
+  /* sidebar (dark) */
+  --sidebar: #0e0f1d;
+  --sidebar-2: #15172a;
+  --sidebar-active: rgba(255, 255, 255, 0.08);
+  --on-dark: #ffffff;
+  --on-dark-muted: #a3a8c3;
+
+  /* status */
+  --success: #0e9f6e;
+  --success-bg: #e6f7f0;
+  --success-border: #a6e3c9;
+  --warn: #b45309;
+  --warn-bg: #fff4e0;
+  --warn-border: #f5d08f;
+  --danger: #e0364f;
+  --danger-bg: #fdecef;
+  --danger-border: #f5b3bf;
+  --info: #2e6bff;
+  --info-bg: #eaf0ff;
+  --info-border: #b5c9ff;
+
+  /* shape */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-xs: 0 1px 2px rgba(15, 17, 35, 0.05);
+  --shadow-sm:
+    0 1px 2px rgba(15, 17, 35, 0.04), 0 4px 14px rgba(15, 17, 35, 0.04);
+  --shadow-md:
+    0 2px 6px rgba(15, 17, 35, 0.05), 0 14px 34px rgba(15, 17, 35, 0.08);
+  --shadow-lg: 0 24px 60px rgba(15, 17, 35, 0.18);
+  --shadow-primary: 0 8px 22px
+    color-mix(in srgb, var(--primary) 35%, transparent);
+
+  --font: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  /* toastify */
+  --toastify-font-family: var(--font);
+  --toastify-color-progress-light: var(--primary);
+  --toastify-color-success: var(--success);
+  --toastify-color-error: var(--danger);
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  padding: 0;
+  margin: 0;
+  font-family: var(--font);
+  direction: rtl;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "tnum" 0;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+::selection {
+  background-color: var(--ring);
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ---------- Layout ---------- */
+.outletContainer {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+.outletContent {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--bg);
+  padding: 28px clamp(16px, 3vw, 40px) 48px;
+  height: 100vh;
+  overflow-y: auto;
+}
+.outletContent > * {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* ---------- Mobile top bar ---------- */
+.mobileBar {
+  display: none;
+}
+.sidebarBackdrop {
+  display: none;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background:
+    radial-gradient(
+      420px 260px at 100% 0%,
+      color-mix(in srgb, var(--primary) 26%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--sidebar-2), var(--sidebar));
+  width: 264px;
+  flex-shrink: 0;
+  height: 100vh;
+  padding: 18px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  color: var(--on-dark);
+  z-index: 40;
+}
+.sidebar .sidebarName {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 18px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.sidebar .sidebarName h2 {
+  margin: 0;
+  color: var(--on-dark);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sidebar .sidebarLogo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sidebar .sidebarLogo.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    color-mix(in srgb, var(--primary) 55%, #000)
+  );
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  border: none;
+}
+.sidebar .sidebarLinks {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0 -6px 12px;
+  padding: 6px 6px 0;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+.sidebar .sidebarGroup {
+  margin-bottom: 14px;
+}
+.sidebar .sidebarGroupTitle {
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 12px 6px;
+}
+.sidebar .sidebarEmpty {
+  color: var(--on-dark-muted);
+  font-size: 14px;
+  padding: 0 12px;
+}
+.sidebar a {
+  position: relative;
+  color: var(--on-dark-muted);
+  padding: 9px 12px;
+  border-radius: 12px;
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  outline: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.sidebar a svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  opacity: 0.85;
+}
+.sidebar a:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--on-dark);
+}
+.sidebar a.active {
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    color-mix(in srgb, var(--primary) 78%, #000)
+  );
+  color: #fff;
+  box-shadow: var(--shadow-primary);
+}
+.sidebar a.active svg {
+  opacity: 1;
+}
+.sidebar a:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring-solid);
+}
+.sidebar a .navTag {
+  margin-inline-start: auto;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--on-dark);
+  white-space: nowrap;
+}
+.sidebar a.active .navTag {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* user card */
+.sidebarUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.sidebarUser .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 60%, var(--primary))
+  );
+  color: var(--sidebar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.sidebarUser .userInfo {
+  flex: 1;
+  min-width: 0;
+}
+.sidebarUser .userName {
+  color: var(--on-dark);
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sidebarUser .userRole {
+  color: var(--on-dark-muted);
+  font-size: 11px;
+}
+.sidebarUser .logoutBtn {
+  background: transparent;
+  border: 0;
+  color: var(--on-dark-muted);
+  cursor: pointer;
+  padding: 7px;
+  border-radius: 10px;
+  display: flex;
+  flex-shrink: 0;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.sidebarUser .logoutBtn:hover {
+  background-color: rgba(224, 54, 79, 0.18);
+  color: #ff8a9b;
+}
+.sidebarUser .logoutBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring-solid);
+}
+
+/* ---------- No access ---------- */
+.noAccess {
+  max-width: 420px;
+  margin: 80px auto;
+  text-align: center;
+  color: var(--muted);
+}
+.noAccess svg {
+  color: var(--primary);
+}
+.noAccess h2 {
+  color: var(--text);
+  margin: 16px 0 8px;
+}
+.noAccess p {
+  margin: 0;
+}
+
+/* ---------- Page title ---------- */
+.pageTitle {
+  font-size: clamp(22px, 2.4vw, 28px);
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.pageDesc {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  margin: 6px 0 0;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+/* =====================================================================
+   توحيد شكل الكروت والحقول والجداول في كل الصفحات (body + :is بيدّيها أولوية
+   على ملفات الصفحات من غير ما نعدّل كل ملف)
+   ===================================================================== */
+body
+  :is(
+    .card,
+    .attCard,
+    .bizStat,
+    .bizCard,
+    .capStatCard,
+    .capTableWrap,
+    .capProfileCard,
+    .capEmptyCard,
+    .capCard,
+    .ccCard,
+    .exlCard,
+    .exlFormCard,
+    .mpCard,
+    .ppCard,
+    .payCard,
+    .plan-card,
+    .subs-card,
+    .repCard,
+    .stCard,
+    .stfCard,
+    .memCard,
+    .mdCard,
+    .tf-card
+  ) {
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+body
+  :is(
+    .bizField input,
+    .bizField select,
+    .bizField textarea,
+    .payField input,
+    .payField select,
+    .stfField input,
+    .stfField select,
+    .memField input,
+    .memField select,
+    .tf-field input,
+    .tf-field select,
+    .tf-field textarea,
+    .plans-page .field input,
+    .plans-page .field select,
+    .plans-page .field textarea,
+    .repField input,
+    .repField select,
+    .stField input,
+    .stField select,
+    .stField textarea,
+    .manualSearch,
+    .capFiltersRow select,
+    .permSelect
+  ) {
+  border-color: var(--border-strong);
+  border-radius: 12px;
+  background-color: var(--surface);
+  color: var(--text);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+body
+  :is(
+    .bizField input,
+    .bizField select,
+    .bizField textarea,
+    .payField input,
+    .payField select,
+    .stfField input,
+    .stfField select,
+    .memField input,
+    .memField select,
+    .tf-field input,
+    .tf-field select,
+    .tf-field textarea,
+    .plans-page .field input,
+    .plans-page .field select,
+    .plans-page .field textarea,
+    .repField input,
+    .repField select,
+    .stField input,
+    .stField select,
+    .stField textarea,
+    .manualSearch,
+    .capFiltersRow select,
+    .permSelect
+  ):focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* جداول: هيدر هادي وصفوف بتتلوّن مع الماوس */
+body
+  :is(
+    .card,
+    .repCard,
+    .payCard,
+    .memCard,
+    .stfCard,
+    .subs-card,
+    .capTableWrap,
+    .capCard,
+    .mdCard,
+    .attCard,
+    .ppCard
+  )
+  table
+  th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+}
+body
+  :is(
+    .card,
+    .repCard,
+    .payCard,
+    .memCard,
+    .stfCard,
+    .subs-card,
+    .capTableWrap,
+    .capCard,
+    .mdCard,
+    .attCard,
+    .ppCard
+  )
+  table
+  tbody
+  tr {
+  transition: background-color 0.12s;
+}
+body
+  :is(
+    .card,
+    .repCard,
+    .payCard,
+    .memCard,
+    .stfCard,
+    .subs-card,
+    .capTableWrap,
+    .capCard,
+    .mdCard,
+    .attCard,
+    .ppCard
+  )
+  table
+  tbody
+  tr:hover {
+  background-color: var(--primary-softer);
+}
+
+/* Toastify */
+.Toastify__toast {
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-md) !important;
+  font-family: var(--font) !important;
+}
+
+/* ---------- Responsive: sidebar بيبقى درج على الموبايل ---------- */
+@media (max-width: 960px) {
+  .outletContainer {
+    flex-direction: column;
+  }
+  .mobileBar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 16px;
+    background-color: color-mix(in srgb, var(--sidebar) 92%, transparent);
+    backdrop-filter: blur(10px);
+    color: #fff;
+  }
+  .mobileBar strong {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .mobileBar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    inset-inline-start: 0;
+    transform: translateX(110%);
+    transition: transform 0.25s ease;
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebarBackdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 17, 35, 0.45);
+    z-index: 35;
+  }
+  .outletContent {
+    height: auto;
+    min-height: calc(100vh - 60px);
+    overflow: visible;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

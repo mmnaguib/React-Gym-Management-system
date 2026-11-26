@@ -1,0 +1,567 @@
+/* ============ مكونات مشتركة للصفحات الجديدة (مصروفات / تجديدات / لوحة التحكم) ============ */
+.bizPage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.bizHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.bizHeader h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.bizHeader p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.bizActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- buttons ---------- */
+.bizBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+.bizBtn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.bizBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.bizBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.bizBtn.primary {
+  background-color: var(--primary);
+  color: #fff;
+}
+.bizBtn.primary:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+.bizBtn.outline {
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+.bizBtn.outline:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.bizBtn.ghost {
+  background: transparent;
+  color: var(--muted);
+  height: 36px;
+  padding: 0 10px;
+}
+.bizBtn.ghost:hover:not(:disabled) {
+  background-color: var(--bg);
+  color: var(--text);
+}
+.bizBtn.danger {
+  background: transparent;
+  color: var(--danger);
+  height: 36px;
+  padding: 0 10px;
+}
+.bizBtn.danger:hover:not(:disabled) {
+  background-color: var(--danger-bg);
+}
+.bizBtn.whatsapp {
+  background-color: #e7f8ee;
+  color: #128c4a;
+  height: 36px;
+  padding: 0 12px;
+}
+.bizBtn.whatsapp:hover:not(:disabled) {
+  background-color: #d2f2df;
+}
+.bizBtn.sm {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* ---------- stat cards ---------- */
+.bizStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+.bizStat {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+.bizStat .label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bizStat .label svg {
+  color: var(--primary);
+}
+.bizStat .value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.bizStat .value small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-inline-start: 4px;
+}
+.bizStat .hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+.bizStat.accent {
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 70%, #000));
+  border-color: transparent;
+  color: #fff;
+}
+.bizStat.accent .label,
+.bizStat.accent .hint,
+.bizStat.accent .value small,
+.bizStat.accent .label svg {
+  color: rgba(255, 255, 255, 0.8);
+}
+.bizStat .value.positive {
+  color: var(--success);
+}
+.bizStat .value.negative {
+  color: var(--danger);
+}
+a.bizStat {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+a.bizStat:hover {
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(15, 17, 35, 0.06);
+}
+
+/* ---------- card / panel ---------- */
+.bizCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+}
+.bizCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.bizCardHeader h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.bizCardHeader a {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- toolbar / filters ---------- */
+.bizToolbar {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.bizField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+.bizField.grow {
+  flex: 1;
+}
+.bizField label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.bizField input,
+.bizField select,
+.bizField textarea {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--surface);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bizField textarea {
+  height: auto;
+  min-height: 84px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.bizField input:focus,
+.bizField select:focus,
+.bizField textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* ---------- segmented control ---------- */
+.bizSegment {
+  display: inline-flex;
+  padding: 4px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  gap: 2px;
+}
+.bizSegment button {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+.bizSegment button.active {
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(15, 17, 35, 0.1);
+}
+.bizSegment button .count {
+  margin-inline-start: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- table ---------- */
+.bizTableWrap {
+  overflow-x: auto;
+  margin: 0 -20px -20px;
+}
+.bizTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.bizTable th {
+  text-align: start;
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background-color: var(--bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.bizTable td {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.bizTable tr:last-child td {
+  border-bottom: none;
+}
+.bizTable tbody tr:hover {
+  background-color: color-mix(in srgb, var(--primary-soft) 35%, transparent);
+}
+.bizTable .name {
+  font-weight: 600;
+}
+.bizTable .name a {
+  color: inherit;
+  text-decoration: none;
+}
+.bizTable .name a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.bizTable .sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.bizTable .num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bizTable .rowActions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+/* ---------- badges ---------- */
+.bizBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bizBadge.success {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+.bizBadge.warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+.bizBadge.danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+.bizBadge.info {
+  background-color: var(--info-bg);
+  color: var(--info);
+}
+.bizBadge.muted {
+  background-color: var(--bg);
+  color: var(--muted);
+}
+
+/* ---------- empty / loading ---------- */
+.bizEmpty {
+  text-align: center;
+  padding: 36px 12px;
+  color: var(--muted);
+}
+.bizEmpty svg {
+  color: var(--primary);
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+.bizEmpty h4 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 16px;
+}
+.bizEmpty p {
+  margin: 0;
+  font-size: 14px;
+}
+.bizSkeleton {
+  height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--bg) 25%, var(--border) 50%, var(--bg) 75%);
+  background-size: 200% 100%;
+  animation: bizShimmer 1.2s infinite;
+}
+@keyframes bizShimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- category bars ---------- */
+.bizBars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bizBarRow {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.bizBarTrack {
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--bg);
+  overflow: hidden;
+}
+.bizBarFill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--primary);
+}
+
+/* ---------- modal ---------- */
+.bizOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 17, 35, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+  animation: bizFade 0.15s ease-out;
+}
+.bizModal {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background-color: var(--surface);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(15, 17, 35, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: bizPop 0.18s ease-out;
+}
+.bizModal h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.bizModal .modalSub {
+  margin: -8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.bizModalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.bizModalGrid .full {
+  grid-column: 1 / -1;
+}
+.bizModalFooter {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+}
+.bizSummaryBox {
+  background-color: var(--bg);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.bizSummaryBox div {
+  display: flex;
+  justify-content: space-between;
+}
+.bizSummaryBox strong {
+  font-variant-numeric: tabular-nums;
+}
+@keyframes bizFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bizPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* ---------- dashboard grid ---------- */
+.bizGrid2 {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.bizList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bizList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.bizList li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .bizGrid2 {
+    grid-template-columns: 1fr;
+  }
+  .bizBarRow {
+    grid-template-columns: 100px 1fr auto;
+  }
+}
+@media (max-width: 560px) {
+  .bizStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .bizStat {
+    padding: 14px;
+  }
+  .bizStat .value {
+    font-size: 22px;
+  }
+  .bizStat.accent {
+    grid-column: 1 / -1;
+  }
+  .bizModalGrid {
+    grid-template-columns: 1fr;
+  }
+  .bizHeader h1 {
+    font-size: 22px;
+  }
+}

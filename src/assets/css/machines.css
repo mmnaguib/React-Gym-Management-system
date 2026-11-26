@@ -1,0 +1,50 @@
+/* إضافات خاصة بصفحة الأجهزة والصيانة — بتستخدم كلاسات capPage/capTable/capModal
+   الموجودة في captain.css وبتضيف عليها شكل الفورم بس */
+
+.machModal {
+  width: 440px;
+}
+
+.machFormBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.machLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.machLabel input {
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.machRow2 {
+  display: flex;
+  gap: 12px;
+}
+.machRow2 .machLabel {
+  flex: 1;
+}
+
+/* أيقونة فاضية فوق رسالة "مفيش أجهزة" جوه capEmptyCard */
+.capEmptyCard svg {
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* ستايل بسيط لزرار التعديل جوه الجدول لما يتحط لوحده في عمود أخير */
+.capTable td:last-child {
+  width: 44px;
+}

@@ -1,0 +1,677 @@
+.capPage {
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* كروت الإحصائيات */
+.capStatsRow {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.capStatCard {
+  flex: 1;
+  min-width: 160px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.capStatLabel {
+  font-size: 13px;
+  color: var(--muted);
+}
+.capStatNum {
+  font-size: 26px;
+  font-weight: 700;
+}
+.capStatNum.warn {
+  color: var(--warn);
+}
+.capStatNum.danger {
+  color: var(--danger);
+}
+
+/* فلاتر فوق الجدول */
+.capFiltersRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.capFiltersRow select {
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  background-color: var(--surface);
+}
+.capFiltersRow input {
+  flex: 1;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* جدول المتدربين */
+.capTableWrap {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: auto;
+}
+.capTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+.capTable th {
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.capTable td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.capTable tr:last-child td {
+  border-bottom: none;
+}
+.capTableName {
+  font-weight: 700;
+}
+.capTableMuted {
+  color: var(--muted);
+}
+
+.capPill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--bg);
+  color: var(--muted);
+}
+.capPill.ok {
+  background-color: var(--ring);
+  color: var(--success);
+}
+.capPill.warn {
+  background-color: rgba(255, 193, 7, 0.18);
+  color: var(--warn);
+}
+.capPill.danger {
+  background-color: rgba(224, 54, 79, 0.14);
+  color: var(--danger);
+}
+
+/* كارت بروفايل المتدرب أعلى صفحة الخطة */
+.capProfileCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.capProfileTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.capAvatar.lg {
+  width: 54px;
+  height: 54px;
+  font-size: 18px;
+}
+.capProfileName {
+  font-size: 18px;
+  font-weight: 700;
+}
+.capProfileSub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.capProfileStats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.capProfileStat {
+  flex: 1;
+  min-width: 120px;
+  background-color: var(--bg);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* صف الحالة + تحميل قالب أعلى خطة التدريب */
+.capPlanTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+/* بيانات الهدف والتواريخ */
+.capPlanMeta {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.capPlanMeta label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  flex: 1;
+  min-width: 150px;
+}
+.capPlanMeta select,
+.capPlanMeta input {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+/* جدول التمارين جوه اليوم */
+.capExTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+}
+.capExTable th {
+  text-align: right;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 6px 8px;
+}
+.capExTable td {
+  padding: 6px 8px;
+}
+.capExTable input {
+  width: 100%;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.capOpenBtn {
+  height: 34px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.capHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.capTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.capSub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.capAddBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.capAddBtn.outline {
+  background: none;
+  border: 1px dashed var(--border);
+  color: var(--primary);
+  margin-top: 8px;
+}
+
+.capBackBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  padding: 0;
+}
+
+.capEmpty {
+  color: var(--muted);
+  font-size: 14px;
+}
+.capEmptyCard {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+}
+.capEmptyCard .capAddBtn {
+  margin: 14px auto 0;
+}
+
+.capGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.capCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  cursor: pointer;
+}
+.capCardTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.capAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.capName {
+  font-weight: 700;
+  font-size: 15px;
+}
+.capPhone {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.capBadges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.capBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--bg);
+  color: var(--muted);
+}
+.capBadge.on {
+  background-color: var(--ring);
+  color: var(--success);
+}
+
+.capCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* modal */
+.capModalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.capModal {
+  background-color: var(--surface);
+  border-radius: 16px;
+  padding: 20px;
+  width: 420px;
+  max-width: 92vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+.capModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.capModalHeader button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+}
+.capSearchInput {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.capModalList {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.capModalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.capAssignBtn {
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.capAssignBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* tabs */
+.capTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.capTabs button {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 10px 6px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.capTabs button.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.capPlanStatus {
+  margin-bottom: 16px;
+}
+
+.capDayBlock {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.capDayRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.capDayRow select {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 8px;
+  font-family: inherit;
+}
+.capDayRow input {
+  flex: 1;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.capExerciseRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.capExerciseRow input {
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+  width: 100%;
+}
+
+.capIconBtn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.capIconBtn.danger {
+  color: var(--danger);
+}
+.capIconBtn.danger:hover {
+  background-color: rgba(224, 54, 79, 0.1);
+}
+
+.capLinkBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.capSaveRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.capSaveBtn,
+.capPublishBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.capSaveBtn {
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+}
+.capPublishBtn {
+  border: none;
+  background-color: var(--primary);
+  color: #fff;
+}
+.capSaveBtn:disabled,
+.capPublishBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.capMacroInputs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.capMacroInputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.capMacroInputs input {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.capMealRow {
+  display: grid;
+  grid-template-columns: 1fr 100px 2fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.capMealRow input {
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+  width: 100%;
+}
+
+.capMeasureForm {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.capMeasureForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.capMeasureForm input {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* الطول المحفوظ في فورم القياسات (بيتكتب مرة واحدة) */
+.capHeightSaved {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.capHeightSaved strong {
+  font-size: 16px;
+  color: var(--text);
+}
+.capHeightSaved button {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.capHeightSaved button:hover {
+  text-decoration: underline;
+}

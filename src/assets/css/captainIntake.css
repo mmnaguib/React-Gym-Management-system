@@ -1,0 +1,94 @@
+.ciOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+}
+.ciModal {
+  background-color: var(--surface);
+  border-radius: 18px;
+  padding: 26px;
+  width: 460px;
+  max-width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.ciTitle {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+.ciSub {
+  margin: 6px 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ciLabel {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0 6px;
+}
+.ciModal input,
+.ciModal textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.ciFoodGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ciFoodChip {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ciFoodChip.liked {
+  background-color: var(--ring);
+  border-color: var(--ring-solid);
+  color: var(--success);
+}
+.ciFoodChip.disliked {
+  background-color: rgba(224, 54, 79, 0.14);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.ciSubmitBtn {
+  margin-top: 22px;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ciSubmitBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

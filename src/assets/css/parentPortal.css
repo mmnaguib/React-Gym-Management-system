@@ -1,0 +1,287 @@
+.ppPage {
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+.ppHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background-color: var(--sidebar);
+}
+.ppLogoutBtn {
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ppLogoutBtn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.ppBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+}
+.ppLogo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.ppLogo.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 55%, #000));
+  color: #fff;
+  font-weight: 700;
+  border: none;
+}
+
+.ppContent {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.ppWelcome {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ppTitle {
+  margin: 4px 0 20px;
+  font-size: 24px;
+  font-weight: 700;
+}
+.ppEmpty {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.ppChildTabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ppChildTabs button {
+  flex: 1;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ppChildTabs button.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.ppCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.ppBadge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.ppBadge.success {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+.ppBadge.warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+.ppBadge.danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.ppKeyValue {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ppKeyValue li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.ppKeyValue li span {
+  color: var(--muted);
+}
+
+.ppSummaryRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ppSummaryBox {
+  flex: 1;
+  text-align: center;
+  padding: 16px 8px;
+  border-radius: 14px;
+}
+.ppSummaryBox.absent {
+  background-color: var(--danger-bg);
+}
+.ppSummaryBox.present {
+  background-color: var(--success-bg);
+}
+.ppSummaryNum {
+  font-size: 28px;
+  font-weight: 700;
+}
+.ppSummaryBox.absent .ppSummaryNum {
+  color: var(--danger);
+}
+.ppSummaryBox.present .ppSummaryNum {
+  color: var(--success);
+}
+.ppSummaryLabel {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ppFooterNote {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ppDanger {
+  color: var(--danger);
+}
+.ppPaySection {
+  margin-top: 14px;
+}
+.ppPayBtn {
+  width: 100%;
+  height: 44px;
+}
+.ppPendingNote {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--warn-bg);
+  color: var(--warn);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* overlay form */
+.ppOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 17, 35, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+.ppPayCard {
+  width: 100%;
+  max-width: 380px;
+  background-color: var(--surface);
+  border-radius: 16px;
+  padding: 22px;
+}
+.ppPayCard h3 {
+  margin: 0 0 6px;
+}
+.ppHint {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.ppField {
+  margin-bottom: 14px;
+}
+.ppField label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ppField input,
+.ppField select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  outline: none;
+}
+.ppMsg.danger {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ppPayActions {
+  display: flex;
+  gap: 10px;
+}
+.ppPayActions .ppPrimaryBtn,
+.ppPayActions .ppOutlineBtn {
+  flex: 1;
+}
+.ppOutlineBtn {
+  height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ppPrimaryBtn {
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ppPrimaryBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,410 @@
+/* ---------- Page ---------- */
+.paymentsPage > :not(.payHeader) + * {
+  margin-top: 16px;
+}
+
+/* ---------- Header ---------- */
+.payHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.payPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.payPrimaryBtn:hover {
+  filter: brightness(1.1);
+}
+.payAlert {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+/* ---------- Cards ---------- */
+.payCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.payCard h3 {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* ---------- Stats ---------- */
+.payStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.payStats .payWide {
+  grid-column: 1 / -1;
+}
+.payLabel {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.payValue {
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.payValue.danger {
+  color: var(--danger);
+}
+
+/* ---------- Fields ---------- */
+.payField {
+  margin-bottom: 16px;
+  position: relative;
+}
+.payField label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.payField input,
+.payField select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  outline: none;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.payField input::placeholder {
+  color: var(--muted-2);
+}
+.payField input:focus,
+.payField select:focus {
+  border-color: var(--ring-solid);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.payTwoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ---------- Filters + table ---------- */
+.payTableCard {
+  margin-bottom: 16px;
+}
+.payFilters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.payTableWrap {
+  overflow-x: auto;
+}
+.payTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.payTable th {
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.payTable td {
+  padding: 14px 8px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--surface-2);
+}
+.payTable tbody tr:last-child td {
+  border-bottom: none;
+}
+.payName {
+  font-weight: 600;
+}
+.payAmount {
+  font-weight: 700;
+}
+.payEmpty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 8px !important;
+  font-size: 14px;
+}
+.payTotal {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.payTotal strong {
+  margin-right: 6px;
+  font-size: 20px;
+  color: var(--text);
+}
+
+/* ---------- Bottom grid ---------- */
+.payBottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* record form */
+.payFormCard {
+  border: 2px solid var(--primary);
+}
+.payMatches {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  z-index: 5;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 17, 35, 0.12);
+}
+.payMatches button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: right;
+}
+.payMatches button:hover {
+  background-color: var(--primary-soft);
+}
+.payMatches small {
+  color: var(--muted);
+}
+.payMsg {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.payMsg.danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+.payMsg.success {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+.paySubmit {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.paySubmit:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.paySubmit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* arrears */
+.arrearsCard ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arrearsCard li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--surface-2);
+}
+.arrearsCard li:last-child {
+  border-bottom: none;
+}
+.paySub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.arrearSide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.arrearAmount {
+  font-weight: 700;
+  color: var(--danger);
+  white-space: nowrap;
+}
+.remindBtn {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  color: var(--primary);
+  background-color: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.remindBtn:hover {
+  background-color: var(--primary-soft);
+}
+.remindBtn.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.payPrimaryBtn:focus-visible,
+.paySubmit:focus-visible,
+.remindBtn:focus-visible {
+  outline: 3px solid var(--ring-solid);
+  outline-offset: 2px;
+}
+.requestsCard {
+  border: 2px solid var(--warn);
+}
+.requestsList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.requestsList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--surface-2);
+}
+.requestsList li:last-child {
+  border-bottom: none;
+}
+.requestSide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.requestAmount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.approveBtn {
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--success);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.approveBtn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.rejectBtn {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--danger);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rejectBtn:hover:not(:disabled) {
+  background-color: var(--danger-bg);
+}
+.approveBtn:disabled,
+.rejectBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .payBottom {
+    grid-template-columns: 1fr;
+  }
+  .payFilters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .payStats {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 500px) {
+  .payFilters,
+  .payTwoCols {
+    grid-template-columns: 1fr;
+  }
+}

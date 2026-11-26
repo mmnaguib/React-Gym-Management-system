@@ -1,0 +1,229 @@
+/* ===== كارت العضوية (QR) ===== */
+.mcModal {
+  width: 520px;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mcCard {
+  position: relative;
+  aspect-ratio: 85.6 / 54;
+  width: 100%;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  color: #fff;
+  background: linear-gradient(135deg, var(--mc-color, var(--primary)) 0%, #14162b 100%);
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(20, 22, 43, 0.28);
+}
+.mcCard::before,
+.mcCard::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+.mcCard::before {
+  width: 220px;
+  height: 220px;
+  top: -90px;
+  left: -40px;
+}
+.mcCard::after {
+  width: 180px;
+  height: 180px;
+  bottom: -90px;
+  right: 30%;
+}
+
+.mcText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+.mcGym {
+  font-size: 17px;
+  font-weight: 800;
+}
+.mcLabel {
+  font-size: 11.5px;
+  opacity: 0.75;
+}
+.mcName {
+  margin-top: 14px;
+  font-size: 19px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mcSub {
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.mcNumber {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+.mcQr {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  line-height: 0;
+  width: 42%;
+  max-width: 170px;
+  box-sizing: border-box;
+}
+.mcQr svg {
+  width: 100%;
+  height: auto;
+}
+
+.mcHint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.mcActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mcActions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== زرار كارت العضوية في صفحة العضو ===== */
+.mcOpenBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: start;
+}
+.mcOpenBtn:hover {
+  border-color: var(--primary);
+}
+.mcOpenBtn .mcOpenIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: var(--primary-soft);
+  color: var(--primary-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mcOpenBtn small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ===== المسح بالكاميرا ===== */
+.camModal {
+  width: 460px;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.camView {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+}
+.camView video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.camFrame {
+  position: absolute;
+  inset: 18%;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.camFrame.hit {
+  border-color: #22c55e;
+}
+.camMsg {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+.camMsg.err {
+  color: var(--danger);
+}
+.scanCamBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.scanCamBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary-strong);
+}
+
+@media (max-width: 480px) {
+  .mcCard {
+    padding: 14px;
+    gap: 10px;
+  }
+  .mcName {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .mcNumber {
+    font-size: 19px;
+  }
+}

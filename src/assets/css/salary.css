@@ -1,0 +1,95 @@
+.salMonthPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.salMonthPicker input {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.salActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.salIconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+}
+.salIconBtn.bonus {
+  color: #2f8a72;
+  border-color: rgba(124, 196, 180, 0.4);
+}
+.salIconBtn.bonus:hover {
+  background-color: rgba(124, 196, 180, 0.15);
+}
+.salIconBtn.deduct {
+  color: #d9534f;
+  border-color: rgba(217, 83, 79, 0.3);
+}
+.salIconBtn.deduct:hover {
+  background-color: rgba(217, 83, 79, 0.1);
+}
+
+.capPublishBtn.sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.salEmployeeName {
+  margin: 0;
+  font-size: 14px;
+}
+
+.salDetailsModal {
+  width: 560px;
+}
+
+.salSectionTitle {
+  margin: 4px 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.salSummary {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.salSummaryRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.salSummaryRow.total {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 4px;
+  font-size: 16px;
+}
+.salPlus {
+  color: #2f8a72;
+}
+.salMinus {
+  color: #d9534f;
+}

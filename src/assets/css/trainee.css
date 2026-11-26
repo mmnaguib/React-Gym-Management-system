@@ -1,0 +1,202 @@
+.memHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.memPrimaryBtn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 46px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--primary);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: filter .15s;
+}
+.memPrimaryBtn:hover{ filter: brightness(1.1); }
+
+.memCard{
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+/* ---------- filters ---------- */
+.memFilters{
+    display: grid;
+    grid-template-columns: 1fr 200px 200px;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+.memField label{
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+.memField input,
+.memField select{
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    outline: none;
+    transition: box-shadow .15s, border-color .15s;
+}
+.memField input::placeholder{ color: var(--muted-2); }
+.memField input:focus,
+.memField select:focus{
+    border-color: var(--ring-solid);
+    box-shadow: 0 0 0 3px var(--ring);
+}
+.memAlert{
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: var(--danger-bg);
+    color: var(--danger);
+    font-size: 14px;
+}
+
+/* ---------- table ---------- */
+.memTableWrap{ overflow-x: auto; }
+.memTable{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+.memTable th{
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+.memTable td{
+    padding: 14px 8px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--surface-2);
+    white-space: nowrap;
+}
+.memTable tbody tr:last-child td{ border-bottom: none; }
+.memEmpty{
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 8px !important;
+    font-size: 14px;
+    white-space: normal !important;
+}
+.memPhone{ direction: ltr; text-align: right; }
+.memDanger{ color: var(--danger); font-weight: 600; }
+
+/* customer cell */
+.memCustomer{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+}
+.memCustomer:hover .memName{ text-decoration: underline; }
+.memAvatar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+}
+.memName{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+.memMinor{
+    font-size: 11px;
+    padding: 2px 8px;
+}
+
+/* badges (لو مش موجودة أصلًا في ملف تاني) */
+.badge{
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.badge.success{ background-color: var(--success-bg); color: var(--success); }
+.badge.warn{ background-color: var(--warn-bg); color: var(--warn); }
+.badge.danger{ background-color: var(--danger-bg); color: var(--danger); }
+.badge.info{ background-color: var(--info-bg); color: var(--info); }
+.badge.muted{ background-color: var(--surface-2); color: var(--muted); }
+
+/* ---------- footer / pagination ---------- */
+.memFooter{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+.memCount{
+    font-size: 13px;
+    color: var(--muted);
+}
+.memPagination{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.memPagination button{
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .15s;
+}
+.memPagination button:hover:not(:disabled){ background-color: var(--primary-soft); }
+.memPagination button.active{
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+.memPagination button:disabled{
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 800px){
+    .memFilters{ grid-template-columns: 1fr; }
+}

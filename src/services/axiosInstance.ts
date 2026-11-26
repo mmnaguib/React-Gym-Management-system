@@ -1,0 +1,23 @@
+import axios from "axios";
+import { SHIFT_REQUIRED_EVENT } from "../utils/shiftUtils";
+
+const axiosInstance = axios.create({ baseURL: "https://localhost:7217/api/" });
+
+axiosInstance.interceptors.request.use((config: any) => {
+  const token = localStorage.getItem("token");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+// لو السيرفر رفض عملية فلوس عشان مفيش وردية مفتوحة → نفتح شباك "افتح ورديتك" من أي صفحة
+axiosInstance.interceptors.response.use(
+  (res) => res,
+  (error) => {
+    if (error?.response?.status === 409 && error.response.data?.code === "NO_OPEN_SHIFT") {
+      window.dispatchEvent(new CustomEvent(SHIFT_REQUIRED_EVENT));
+    }
+    return Promise.reject(error);
+  },
+);
+
+export default axiosInstance;

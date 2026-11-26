@@ -1,0 +1,383 @@
+/* =====================================================================
+   الإيرادات حسب المصدر — كروت + سجل + رسم مكدّس
+   ===================================================================== */
+
+.revSourceGrid {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(3, 1fr);
+  gap: 14px;
+}
+
+.revCard {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 14px);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: start;
+  font-family: inherit;
+  color: inherit;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+button.revCard {
+  cursor: pointer;
+}
+button.revCard:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.revCard::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--rev-color, var(--border));
+}
+.revCard.active {
+  border-color: var(--rev-color, var(--primary));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rev-color, var(--primary)) 18%, transparent);
+}
+.revCard.total {
+  background-color: var(--sidebar);
+  color: var(--on-dark);
+  border-color: var(--sidebar);
+}
+.revCard.total::before {
+  background-color: var(--accent);
+}
+.revCard.total .revLabel,
+.revCard.total .revSub {
+  color: var(--on-dark-muted);
+}
+
+.revLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.revDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--rev-color);
+  flex-shrink: 0;
+}
+.revValue {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+.revValue small {
+  font-size: 13px;
+  font-weight: 600;
+  margin-inline-start: 4px;
+  opacity: 0.7;
+}
+.revSub {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.revShare {
+  height: 5px;
+  border-radius: 999px;
+  background-color: var(--surface-3);
+  overflow: hidden;
+  margin-top: 2px;
+}
+.revShare span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--rev-color);
+}
+
+.revGrowth {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.revGrowth.up {
+  color: var(--success);
+  background-color: var(--success-bg);
+}
+.revGrowth.down {
+  color: var(--danger);
+  background-color: var(--danger-bg);
+}
+.revGrowth.flat {
+  color: var(--muted);
+  background-color: var(--surface-3);
+}
+
+/* ---------- شريط النِسب (توزيع المصادر في سطر واحد) ---------- */
+.revSplitBar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--surface-3);
+}
+.revSplitBar span {
+  height: 100%;
+  transition: width 0.3s;
+}
+.revLegend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.revLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- السجل ---------- */
+.revLedgerCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 14px);
+  overflow: hidden;
+}
+.revLedgerTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.revTabs {
+  display: flex;
+  gap: 4px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  flex-wrap: wrap;
+}
+.revTabs button {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.revTabs button.active {
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+.revTabs .revCount {
+  font-size: 11px;
+  color: var(--muted-2);
+}
+.revFilters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.revField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.revField label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.revField input,
+.revField select {
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+  background-color: var(--surface);
+  color: var(--text);
+}
+.revSearch {
+  min-width: 180px;
+}
+
+.revTableWrap {
+  overflow-x: auto;
+}
+.revTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.revTable th {
+  text-align: start;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 10px 14px;
+  background-color: var(--surface-2);
+  white-space: nowrap;
+}
+.revTable td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+}
+.revTable tr:hover td {
+  background-color: var(--surface-2);
+}
+.revTable .revAmount {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.revTable .revMuted {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.revTable .revDesc {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.revTable .revEmpty {
+  text-align: center;
+  color: var(--muted);
+  padding: 36px 14px;
+}
+.revPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--rev-color);
+  background-color: var(--rev-soft);
+  white-space: nowrap;
+}
+.revLedgerFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  background-color: var(--surface-2);
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.revLedgerFoot strong {
+  color: var(--text);
+  font-size: 15px;
+}
+.revGhostBtn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background-color: var(--surface);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- الرسم المكدّس ---------- */
+.revChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 220px;
+  padding-top: 8px;
+  overflow-x: auto;
+}
+.revChartCol {
+  flex: 1;
+  min-width: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+.revChartStack {
+  flex: 1;
+  width: 100%;
+  max-width: 38px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  border-radius: 6px 6px 2px 2px;
+  overflow: hidden;
+  background-color: var(--surface-2);
+}
+.revChartStack span {
+  display: block;
+  width: 100%;
+}
+.revChartLabel {
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- جدول الأكثر مبيعًا ---------- */
+.revProfit {
+  color: var(--success);
+  font-weight: 700;
+}
+.revLoss {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .revSourceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .revSourceGrid {
+    grid-template-columns: 1fr;
+  }
+  .revLedgerTop {
+    align-items: stretch;
+  }
+}

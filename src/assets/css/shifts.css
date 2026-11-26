@@ -1,0 +1,644 @@
+/* =====================================================================
+   الورديات والخزنة + المرتجعات
+   ===================================================================== */
+
+.shPage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.shCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 14px);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.shCardHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.shCardHead h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.shCard h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shHint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.shHint.warn {
+  color: var(--warn);
+}
+
+/* ---------- أرقام سريعة ---------- */
+.shStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.shStats > div {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.shStats > div.accent {
+  background-color: var(--sidebar);
+  border-color: var(--sidebar);
+  color: var(--on-dark);
+}
+.shStats > div.accent span {
+  color: var(--on-dark-muted);
+}
+.shStats span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.shStats strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+.shStats strong small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.shTwoCol {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- معادلة الكاش ---------- */
+.shFormula {
+  margin-top: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+}
+.shFormula > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shFormula span {
+  color: var(--muted);
+}
+.shFormula .total {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  font-size: 15px;
+}
+.shFormula .total span {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ---------- فورم ---------- */
+.shForm {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.shForm.col {
+  flex-direction: column;
+  align-items: stretch;
+}
+.shForm .capPublishBtn,
+.shForm .capSaveBtn {
+  height: 40px;
+}
+.rfField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 12px;
+}
+.shForm .rfField {
+  margin-top: 0;
+}
+.rfField.grow {
+  flex: 1;
+  min-width: 180px;
+}
+.rfField label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.rfField input,
+.rfField select {
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  background-color: var(--surface);
+  color: var(--text);
+}
+.rfField input:focus,
+.rfField select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.shSeg {
+  display: inline-flex;
+  gap: 4px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  align-self: flex-start;
+}
+.shSeg button {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.shSeg button.active {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+.shSeg button.active.out {
+  color: var(--danger);
+}
+.shSeg button.active.in {
+  color: var(--success);
+}
+
+.shDiff {
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+}
+.shDiff.zero {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+.shDiff.down {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+.shDiff.up {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+
+.shForceClose {
+  border: 1px solid var(--warn-border, var(--border));
+  background-color: var(--warn-bg);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* ---------- جداول ---------- */
+.shTableWrap {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.shTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.shTable th {
+  text-align: start;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  background-color: var(--surface-2);
+  padding: 9px 12px;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+.shTable td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+}
+.shEmpty {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 12px !important;
+}
+.shStrong {
+  font-weight: 700;
+}
+.shMuted {
+  color: var(--muted);
+  font-size: 12px;
+}
+.shNeg {
+  color: var(--danger);
+}
+.shPos {
+  color: var(--success);
+}
+.shEllipsis {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shSmallBtn {
+  height: 32px !important;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.shBadge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.shBadge.open {
+  background-color: var(--info-bg);
+  color: var(--info);
+}
+.shBadge.zero {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+.shBadge.down {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+.shBadge.up {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+.shDiffText.down {
+  color: var(--danger);
+}
+.shDiffText.up {
+  color: var(--warn);
+}
+.shDiffText.zero {
+  color: var(--success);
+}
+
+.shFilters {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.shFilters .rfField {
+  margin-top: 0;
+}
+.shFilters .rfField input,
+.shFilters .rfField select {
+  height: 36px;
+  font-size: 13px;
+}
+
+.shList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.shList li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: var(--surface-2);
+  border-radius: 10px;
+}
+.shList li span:nth-child(2) {
+  flex: 1;
+}
+
+.shDetailsModal {
+  width: 760px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.shDetailsModal h4 {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.capModalHeader h3 small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------- تنبيهات ---------- */
+.shAlert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.shAlert.warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+.shAlert.danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ---------- شريط حالة الوردية (صفحة المدفوعات) ---------- */
+.shBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  border: 1px solid var(--border);
+}
+.shBar > span {
+  flex: 1;
+  line-height: 1.6;
+}
+.shBar.ok {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border-color: transparent;
+}
+.shBar.ok strong {
+  color: var(--text);
+}
+.shBar.warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+  border-color: transparent;
+}
+.shBarBtn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---------- مودال المرتجع ---------- */
+.rfSummary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  background-color: var(--surface-2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+.rfSummary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rfSummary span {
+  color: var(--muted);
+}
+.rfCheck {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rfCheck input {
+  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+.rfCheck small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.6;
+}
+.rfNeg {
+  color: var(--danger);
+}
+.rfDangerBtn {
+  background-color: var(--danger) !important;
+  border-color: var(--danger) !important;
+}
+
+/* ---------- سطور المرتجع في السجل ---------- */
+.revRefundRow td {
+  background-color: color-mix(in srgb, var(--danger) 4%, transparent);
+}
+.revRefundRow .revAmount {
+  color: var(--danger);
+}
+.revPill.refund {
+  color: var(--danger);
+  background-color: var(--danger-bg);
+  margin-inline-start: 4px;
+}
+.revRowBtn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.revRowBtn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.revToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  height: 36px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .shTwoCol {
+    grid-template-columns: 1fr;
+  }
+  .shStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .shPage {
+    padding: 14px;
+  }
+  .shStats {
+    grid-template-columns: 1fr;
+  }
+  .rfSummary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- شباك "افتح ورديتك" ---------- */
+.shPromptModal {
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: start;
+}
+.shPromptModal h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+.shPromptIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--primary-soft);
+  color: var(--primary-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shPromptLast {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+.shPromptModal .rfField input {
+  height: 48px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.shPromptModal .capSaveRow {
+  margin-top: 4px;
+}
+.shBarBtn {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ---------- ورديات محتاجة عدّ ---------- */
+.shPending {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shPendingRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px dashed var(--warn);
+  border-radius: 12px;
+}
+.shBadge.pending {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* ---------- إعدادات الورديات (صفحة الإعدادات) ---------- */
+.shSettings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.shSettings h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.shSettings .shSeg button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.shSettings .outlineBtn {
+  align-self: flex-start;
+  margin-top: 10px;
+}

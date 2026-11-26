@@ -1,0 +1,181 @@
+/* ---------- Header ---------- */
+.dashboardHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.dashboardBtns{
+    display: flex;
+    gap: 10px;
+}
+.headerBtn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 46px;
+    padding: 0 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: filter .15s, background-color .15s;
+}
+.headerBtn.primary{
+    background-color: var(--primary);
+    color: #fff;
+}
+.headerBtn.primary:hover{
+    filter: brightness(1.1);
+}
+.headerBtn.default{
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+}
+.headerBtn.default:hover{
+    background-color: var(--primary-soft);
+}
+.headerBtn:focus-visible{
+    outline: 3px solid var(--ring-solid);
+    outline-offset: 2px;
+}
+
+/* ---------- Cards ---------- */
+
+.cardHeader h3{
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+.linkBtn{
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+/* ---------- Stat cards ---------- */
+.dashboardCards{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+/* .dashboardCards .revenueCard{
+    grid-column: 1 / -1;
+} */
+.labelTitle{
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+.labelTitle.danger{ color: var(--danger); }
+.labelTitle.warning{ color: var(--warn); }
+.labelValue{
+    font-size: 34px;
+    font-weight: 700;
+    margin: 6px 0;
+    line-height: 1.2;
+}
+
+/* ---------- Bottom grid ---------- */
+.dashboardGrid{
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+/* table */
+.lastAttendance table{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+.lastAttendance th{
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+}
+.lastAttendance td{
+    font-size: 15px;
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--surface-2);
+}
+.lastAttendance tbody tr:last-child td{
+    border-bottom: none;
+}
+.cellName{
+    font-weight: 600;
+}
+
+/* badges */
+.badge{
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.badge.success{ background-color: var(--success-bg); color: var(--success); }
+.badge.warn{ background-color: var(--warn-bg); color: var(--warn); }
+.badge.danger{ background-color: var(--danger-bg); color: var(--danger); }
+
+/* expiring list */
+.expiringCard ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.expiringCard li{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--surface-2);
+}
+.expiringCard li:last-child{
+    border-bottom: none;
+}
+.subText{
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+.renewBtn{
+    height: 36px;
+    padding: 0 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .15s;
+}
+.renewBtn:hover{
+    background-color: var(--primary-soft);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px){
+    .dashboardGrid{
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 700px){
+    .dashboardCards{
+        grid-template-columns: 1fr;
+    }
+}

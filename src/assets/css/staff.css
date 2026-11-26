@@ -1,0 +1,284 @@
+.staffPage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stfCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.stfCard h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.stfHint {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- top grid: form + table ---------- */
+.stfGrid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.stfFormCard {
+  border: 2px solid var(--primary);
+}
+
+/* ---------- fields ---------- */
+.stfField {
+  margin-bottom: 14px;
+}
+.stfField label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.stfField input,
+.stfField select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  outline: none;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.stfField input:focus,
+.stfField select:focus {
+  border-color: var(--ring-solid);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.stfTwoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stfPrimaryBtn {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.stfPrimaryBtn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.stfPrimaryBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.stfMsg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.stfMsg.danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+.stfMsg.success {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+.stfCloseMsg {
+  margin-right: auto;
+  border: none;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------- badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.success {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+.badge.warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+.badge.danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+.badge.info {
+  background-color: var(--info-bg);
+  color: var(--info);
+}
+.badge.muted {
+  background-color: var(--surface-2);
+  color: var(--muted);
+}
+
+/* ---------- tables ---------- */
+.stfTableWrap {
+  overflow-x: auto;
+}
+.stfTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.stfTable th {
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.stfTable td {
+  padding: 13px 8px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--surface-2);
+  white-space: nowrap;
+}
+.stfTable tbody tr:last-child td {
+  border-bottom: none;
+}
+.stfName {
+  font-weight: 600;
+}
+.stfUserName {
+  direction: ltr;
+  text-align: right;
+  color: var(--muted);
+}
+.stfEmpty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 8px !important;
+  font-size: 14px;
+  white-space: normal !important;
+}
+
+.stfRowActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stfLinkBtn {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.stfLinkBtn:hover:not(:disabled) {
+  background-color: var(--primary-soft);
+}
+.stfLinkBtn.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.stfLinkBtn.danger:hover {
+  background-color: var(--danger-bg);
+}
+.stfLinkBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- permissions matrix ---------- */
+.stfSectionHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.stfSaveRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stfSaveRow .stfPrimaryBtn {
+  width: auto;
+  padding: 0 20px;
+}
+.stfSavedTag {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--success);
+}
+.permTable th,
+.permTable td {
+  text-align: center;
+}
+.permTable th:first-child,
+.permTable td:first-child {
+  text-align: right;
+}
+.permCheckbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.permSelect {
+  height: 36px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .stfGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .stfTwoCols {
+    grid-template-columns: 1fr;
+  }
+}

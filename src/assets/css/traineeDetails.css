@@ -1,0 +1,320 @@
+.memberDetailsPage{ max-width: 1100px; }
+
+.backLink{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 14px;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.backLink:hover{ text-decoration: underline; }
+
+.mdCard{
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+.mdCard h3{ margin: 0 0 14px; font-size: 17px; font-weight: 700; }
+.mdHint{ margin: 0; font-size: 13px; color: var(--muted); line-height: 1.8; }
+.mdEmpty{ margin: 0; font-size: 14px; color: var(--muted); }
+
+/* ---------- header ---------- */
+.mdHeader{ margin-bottom: 16px; }
+.mdActions{
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.mdIdentity{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.mdAvatar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+}
+.mdNameRow{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.mdNameRow h2{ margin: 0; font-size: 22px; font-weight: 700; }
+.mdSub{ margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+/* buttons */
+.mdPrimaryBtn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .15s;
+}
+.mdPrimaryBtn:hover:not(:disabled){ filter: brightness(1.1); }
+.mdPrimaryBtn:disabled{ opacity: .6; cursor: not-allowed; }
+.mdOutlineBtn{
+    display: inline-flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.mdOutlineBtn:hover{ background-color: var(--primary-soft); }
+
+/* badges */
+.badge{
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.badge.success{ background-color: var(--success-bg); color: var(--success); }
+.badge.warn{ background-color: var(--warn-bg); color: var(--warn); }
+.badge.danger{ background-color: var(--danger-bg); color: var(--danger); }
+.badge.info{ background-color: var(--info-bg); color: var(--info); }
+.badge.muted{ background-color: var(--surface-2); color: var(--muted); }
+
+/* ---------- tabs ---------- */
+.mdTabs{
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+.mdTabs button{
+    padding: 10px 18px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+.mdTabs button:hover{ color: var(--text); }
+.mdTabs button.active{
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* ---------- grid ---------- */
+.mdGrid{
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+.mdSide{ display: flex; flex-direction: column; gap: 16px; }
+
+/* summary */
+.mdSummaryRow{ display: flex; gap: 10px; }
+.summaryBox{
+    flex: 1;
+    text-align: center;
+    padding: 14px 8px;
+    border-radius: 12px;
+}
+.summaryBox.absent{ background-color: var(--danger-bg); }
+.summaryBox.present{ background-color: var(--success-bg); }
+.summaryNum{ font-size: 24px; font-weight: 700; }
+.summaryBox.absent .summaryNum{ color: var(--danger); }
+.summaryBox.present .summaryNum{ color: var(--success); }
+.summaryLabel{ font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* key-value lists */
+.mdKeyValue{ margin: 0; padding: 0; list-style: none; }
+.mdKeyValue li{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+}
+.mdKeyValue li span{ color: var(--muted); }
+.parentCard{ border-color: var(--primary); }
+
+/* ---------- tables (subscriptions/payments) ---------- */
+.mdTableWrap{ overflow-x: auto; }
+.mdTable{ width: 100%; border-collapse: collapse; text-align: right; }
+.mdTable th{
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+.mdTable td{
+    padding: 13px 8px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--surface-2);
+    white-space: nowrap;
+}
+.mdTable tbody tr:last-child td{ border-bottom: none; }
+.mdName{ font-weight: 600; }
+.mdDanger{ color: var(--danger); font-weight: 600; }
+
+/* ---------- calendar ---------- */
+.calendarHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.calendarHeader h3{ margin: 0; }
+.calendarNav{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+    cursor: pointer;
+}
+.calendarNav:hover{ background-color: var(--primary-soft); }
+.calendarWeekHeader{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+}
+.calendarWeekHeader span{
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+.calendarGrid{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+.calendarGrid.loadingDim{ opacity: .5; }
+.calendarCell{
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+.calendarCell.empty{ background: none; }
+.cellDay{ font-size: 13px; font-weight: 600; }
+.cellLabel{ font-size: 10px; }
+.calendarCell.present{ background-color: var(--success-bg); color: var(--success); }
+.calendarCell.absent{ background-color: var(--danger-bg); color: var(--danger); }
+.calendarCell.holiday{ background-color: var(--surface-2); color: var(--muted); }
+
+.calendarLegend{
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+    font-size: 12px;
+}
+.legendItem{ display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.legendItem::before{
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+}
+.legendItem.present::before{ background-color: var(--success); }
+.legendItem.absent::before{ background-color: var(--danger); }
+.legendItem.holiday::before{ background-color: var(--on-dark-muted); }
+
+/* ---------- quick payment overlay ---------- */
+.quickPayOverlay{
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 17, 35,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+.quickPayCard{
+    width: 100%;
+    max-width: 380px;
+    background-color: var(--surface);
+    border-radius: 16px;
+    padding: 22px;
+}
+.mdField{ margin-bottom: 14px; }
+.mdField label{ display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.mdField input,
+.mdField select{
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    outline: none;
+}
+.mdField input:focus,
+.mdField select:focus{
+    border-color: var(--ring-solid);
+    box-shadow: 0 0 0 3px var(--ring);
+}
+.mdMsg{
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.mdMsg.danger{ background-color: var(--danger-bg); color: var(--danger); }
+.quickPayActions{ display: flex; gap: 10px; margin-top: 6px; }
+.quickPayActions .mdPrimaryBtn,
+.quickPayActions .mdOutlineBtn{ flex: 1; justify-content: center; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px){
+    .mdGrid{ grid-template-columns: 1fr; }
+}
+@media (max-width: 500px){
+    .mdTabs{ overflow-x: auto; }
+    .mdTabs button{ white-space: nowrap; }
+}

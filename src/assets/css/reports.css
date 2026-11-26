@@ -1,0 +1,260 @@
+.reportsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.repHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.repExportBtns {
+  display: flex;
+  gap: 10px;
+}
+.repOutlineBtn {
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.repOutlineBtn:hover {
+  background-color: var(--primary-soft);
+}
+
+.repTabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.repTabs button {
+  padding: 10px 18px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.repTabs button:hover {
+  color: var(--text);
+}
+.repTabs button.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.repCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.repCard h3 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.repHint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.repAlert {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+/* filters */
+.repFilters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+.repField label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.repField input,
+.repField select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  outline: none;
+}
+.repApplyBtn {
+  height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.repApplyBtn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.repApplyBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* stats */
+.repStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.repLabel {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.repValue {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* grid: method breakdown + chart */
+.repGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* bar chart */
+.barChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 180px;
+}
+.barCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 4px;
+}
+.barValue {
+  font-size: 12px;
+  color: var(--muted);
+}
+.barTrack {
+  flex: 1;
+  width: 28px;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--bg);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.barFill {
+  width: 100%;
+  background-color: var(--primary);
+  border-radius: 6px 6px 0 0;
+}
+.barLabel {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* method breakdown */
+.methodRow {
+  margin-bottom: 14px;
+}
+.methodRow:last-child {
+  margin-bottom: 0;
+}
+.methodHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.methodTrack {
+  height: 8px;
+  background-color: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.methodFill {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: 4px;
+}
+
+/* table */
+.repTableWrap {
+  overflow-x: auto;
+}
+.repTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.repTable th {
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.repTable td {
+  padding: 12px 8px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--surface-2);
+}
+.repTable tbody tr:last-child td {
+  border-bottom: none;
+}
+.repName {
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .repGrid {
+    grid-template-columns: 1fr;
+  }
+  .repFilters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .repStats {
+    grid-template-columns: 1fr;
+  }
+  .repFilters {
+    grid-template-columns: 1fr;
+  }
+}
