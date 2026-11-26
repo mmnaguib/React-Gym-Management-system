@@ -18,6 +18,7 @@ import {
   Globe,
   PoundSterling,
   Wallet,
+  UserX,
 } from "lucide-react";
 import { useSettings } from "../context/SettingsContext";
 import {
@@ -80,6 +81,12 @@ const groups: NavGroup[] = [
         label: "التجديدات",
         icon: CalendarClock,
         module: "Plans",
+      },
+      {
+        to: "/follow-ups",
+        label: "متابعة الغياب",
+        icon: UserX,
+        module: "Trainees",
       },
     ],
   },

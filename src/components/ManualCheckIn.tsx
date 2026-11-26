@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import AttendanceServices from "../services/AttendanceServices";
 import TraineeServices from "../services/TraineeServices";
 import { TraineeMatch } from "../utils/AttendanceUtils";
+import MemberAvatar from "./MemberAvatar";
 
 interface Props {
   onChecked: () => void;
@@ -37,7 +38,11 @@ const ManualCheckin = ({ onChecked }: Props) => {
       onChecked();
     } catch (err: any) {
       const data = err?.response?.data.message;
-      setError(typeof data === "string" && data ? data : "تعذر تسجيل الحضور");
+      setError(
+        typeof data === "string" && data
+          ? data
+          : data?.message ?? "تعذر تسجيل الحضور",
+      );
     } finally {
       setSavingId(null);
     }
@@ -70,11 +75,14 @@ const ManualCheckin = ({ onChecked }: Props) => {
       <ul className="manualList">
         {list.map((t) => (
           <li key={t.id}>
-            <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <MemberAvatar name={t.firstName} photoUrl={t.photoUrl} size={40} />
+              <div>
               <div className="manualName">
                 {t.firstName} {t.lastName}
               </div>
               {t.phone && <div className="manualPhone">{t.phone}</div>}
+              </div>
             </div>
             <button
               type="button"

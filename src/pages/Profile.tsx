@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { CheckCircle2, Circle, MessageCircle, QrCode } from "lucide-react";
 import MembershipCardModal from "../components/MembershipCardModal";
+import MemberAvatar from "../components/MemberAvatar";
+import "../assets/css/memberPhoto.css";
 import "../assets/css/membershipCard.css";
 import TraineeServices from "../services/TraineeServices";
 import { useSettings } from "../context/SettingsContext";
@@ -131,9 +133,33 @@ const MyProfile = () => {
 
       <main className="mpContent">
         <p className="mpWelcome">أهلًا بيك</p>
-        <h1 className="mpTitle">
-          {data.firstName} {data.lastName}
-        </h1>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          {data.photoUrl && (
+            <MemberAvatar
+              name={data.firstName}
+              photoUrl={data.photoUrl}
+              size={56}
+            />
+          )}
+          <h1 className="mpTitle">
+            {data.firstName} {data.lastName}
+          </h1>
+        </div>
+
+        {data.frozenUntil && (
+          <div className="frzCard active" style={{ marginBottom: 16 }}>
+            <strong>❄️ اشتراكك متجمد</strong>
+            <span className="frzMeta">
+              لحد{" "}
+              {new Date(data.frozenUntil).toLocaleDateString("ar-EG", {
+                day: "numeric",
+                month: "long",
+              })}
+              — الأيام دي اتضافت على اشتراكك. لو رجعت بدري كلّم الريسبشن يلغوا
+              التجميد.
+            </span>
+          </div>
+        )}
 
         {/* كارت العضوية — QR لتسجيل الحضور */}
         {data.cardNumber && (

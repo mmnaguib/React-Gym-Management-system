@@ -1,5 +1,6 @@
 import axios from "axios";
 import { SHIFT_REQUIRED_EVENT } from "../utils/shiftUtils";
+import { expireSession } from "../utils/Auth";
 
 const axiosInstance = axios.create({ baseURL: "https://localhost:7217/api/" });
 
@@ -15,6 +16,11 @@ axiosInstance.interceptors.response.use(
   (error) => {
     if (error?.response?.status === 409 && error.response.data?.code === "NO_OPEN_SHIFT") {
       window.dispatchEvent(new CustomEvent(SHIFT_REQUIRED_EVENT));
+    }
+    // التوكن انتهى أو اتلغى → صفحة الدخول (ماعدا طلب الدخول نفسه: 401 هناك = باسورد غلط)
+    const url: string = error?.config?.url ?? "";
+    if (error?.response?.status === 401 && !/auth\/login/i.test(url)) {
+      expireSession();
     }
     return Promise.reject(error);
   },

@@ -7,6 +7,7 @@ import { assetUrl } from "../utils/media";
 import "../assets/css/settings.css";
 import GymScheduleSettings from "./GymScheduleSettings";
 import ShiftSettingsCard from "../components/ShiftSettingsCard";
+import MembershipSettingsCard from "../components/MembershipSettingsCard";
 
 const presetColors = [
   { value: "#5B4DFF", name: "بنفسجي كهربائي" },
@@ -385,6 +386,7 @@ const Settings = () => {
 
           <GymScheduleSettings />
           <ShiftSettingsCard />
+          <MembershipSettingsCard />
           <div className="saveRow">
             <button
               type="button"

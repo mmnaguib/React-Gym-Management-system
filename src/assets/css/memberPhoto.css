@@ -1,0 +1,423 @@
+/* =====================================================================
+   صورة العضو + التجميد + متابعة الغياب
+   ===================================================================== */
+
+.memberAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--primary-soft);
+  color: var(--primary-strong);
+  font-weight: 800;
+  line-height: 1;
+}
+.memberAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* زرار الصورة في صفحة العضو (اضغط للتغيير) */
+.avatarEditBtn {
+  position: relative;
+  border: none;
+  padding: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.avatarEditBtn .avatarEditBadge {
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface);
+}
+
+/* ---------- مودال الصورة ---------- */
+.phModal {
+  width: 440px;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.phStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111;
+}
+.phVideo,
+.phPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.phVideo {
+  transform: scaleX(-1); /* مراية زي الموبايل */
+}
+.phGuide {
+  position: absolute;
+  inset: 14% 22%;
+  border: 3px dashed rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.phEmpty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #bbb;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
+.phHint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.phActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.phActions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.phDanger {
+  color: var(--danger) !important;
+}
+
+/* ---------- نتيجة المسح بصورة كبيرة ---------- */
+.scanPhoto {
+  border: 3px solid currentColor;
+}
+
+/* ---------- التجميد ---------- */
+.frzCard {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background-color: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.frzCard.active {
+  border-color: var(--info);
+  background-color: var(--info-bg);
+}
+.frzHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.frzHead h4 {
+  margin: 0;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.frzMeta {
+  font-size: 13px;
+  color: var(--muted);
+}
+.frzList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.frzList li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background-color: var(--surface-2);
+  border-radius: 10px;
+}
+.frzList li span:nth-child(2) {
+  flex: 1;
+  color: var(--muted);
+}
+.frzBadge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: var(--info-bg);
+  color: var(--info);
+}
+.frzBadge.upcoming {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+.frzForm {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.frzForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.frzForm input {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+}
+.frzForm .wide {
+  grid-column: 1 / -1;
+}
+.frzBtn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.frzBtn.primary {
+  background-color: var(--info);
+  border-color: var(--info);
+  color: #fff;
+}
+.frzBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- صفحة متابعة الغياب ---------- */
+.fuPage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.fuToolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fuToolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fuToolbar input,
+.fuToolbar select {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+  background-color: var(--surface);
+}
+.fuToggle {
+  flex-direction: row !important;
+  align-items: center;
+  height: 38px;
+  cursor: pointer;
+}
+.fuStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.fuStat {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.fuStat span {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.fuStat strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.fuList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fuRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.fuRow.contacted {
+  opacity: 0.65;
+}
+.fuInfo {
+  flex: 1;
+  min-width: 0;
+}
+.fuName {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--text);
+  text-decoration: none;
+}
+.fuName:hover {
+  color: var(--primary-strong);
+}
+.fuSub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 3px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fuDays {
+  text-align: center;
+  min-width: 70px;
+}
+.fuDays strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--danger);
+  line-height: 1.1;
+}
+.fuDays.mid strong {
+  color: var(--warn);
+}
+.fuDays span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.fuActions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.fuBtn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.fuBtn.wa {
+  background-color: #25d366;
+  border-color: #25d366;
+  color: #fff;
+}
+.fuBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.fuDone {
+  font-size: 12px;
+  color: var(--success);
+  font-weight: 700;
+}
+.fuEmpty {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--muted);
+  background-color: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+}
+
+.mbSettings textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 110px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+@media (max-width: 760px) {
+  .fuRow {
+    flex-wrap: wrap;
+  }
+  .fuActions {
+    width: 100%;
+  }
+  .fuActions .fuBtn {
+    flex: 1;
+    justify-content: center;
+  }
+  .fuStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .frzForm {
+    grid-template-columns: 1fr;
+  }
+}

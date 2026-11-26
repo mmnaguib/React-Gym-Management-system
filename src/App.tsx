@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import Login from "./pages/Login";
 import Shifts from "./pages/Shifts";
+import FollowUps from "./pages/FollowUps";
+import SessionWatcher from "./components/SessionWatcher";
 import Dashboard from "./pages/Dashboard";
 import { ToastContainer } from "react-toastify";
 import Settings from "./pages/Settings";
@@ -206,6 +208,14 @@ function App() {
               }
             />
             <Route
+              path="/follow-ups"
+              element={
+                <ModuleGate module="Trainees">
+                  <FollowUps />
+                </ModuleGate>
+              }
+            />
+            <Route
               path="/renewals"
               element={
                 <ModuleGate module="Plans">
@@ -227,6 +237,7 @@ function App() {
         <Route path="*" element={<Fallback />} />{" "}
       </Routes>
       <ToastContainer />
+      <SessionWatcher />
     </>
   );
 }

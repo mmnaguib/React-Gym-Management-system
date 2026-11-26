@@ -28,6 +28,9 @@ export interface MyProfileData {
     firstName: string
     lastName: string
     cardNumber: string | null
+    photoUrl: string | null
+    // لو الاشتراك متجمد النهاردة: آخر يوم تجميد
+    frozenUntil: string | null
     hasCaptain: boolean
     needsIntake: boolean
     subscription: {

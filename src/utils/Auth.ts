@@ -79,6 +79,26 @@ export const logout = () => {
   sessionStorage.removeItem('shiftPromptDismissed')
 }
 
+// ---------- انتهاء الجلسة ----------
+export const SESSION_EXPIRED_KEY = 'sessionExpired'
+
+// وقت انتهاء التوكن بالملّي ثانية (null لو مفيش توكن)
+export const getTokenExpiry = (): number | null => {
+  const token = getToken()
+  if (!token) return null
+  const payload = decodePayload(token)
+  return payload?.exp ? payload.exp * 1000 : null
+}
+
+/** يقفل الجلسة ويرجّع لصفحة الدخول برسالة "انتهت الجلسة" */
+export const expireSession = () => {
+  if (!getToken()) return
+  logout()
+  sessionStorage.setItem(SESSION_EXPIRED_KEY, '1')
+  // reload كامل عشان أي state قديم في الصفحة يتمسح
+  window.location.replace('/')
+}
+
 export const getRawRole = (): AppRole | null => {
   const token = getToken()
   if (!token) return null

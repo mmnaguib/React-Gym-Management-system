@@ -34,6 +34,18 @@ const TraineeServices = {
     const res = await axiosInstance.post(`trainees/${id}/card-number`)
     return res.data.cardNumber
   },
+  // صورة العضو (ملف أو لقطة من الكاميرا)
+  uploadPhoto: async (id: number, file: Blob): Promise<string> => {
+    const form = new FormData()
+    form.append('file', file, (file as File).name || 'photo.jpg')
+    const res = await axiosInstance.post(`trainees/${id}/photo`, form, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+    return res.data.photoUrl
+  },
+  deletePhoto: async (id: number) => {
+    await axiosInstance.delete(`trainees/${id}/photo`)
+  },
   getTrainee: async (id: number) => {
     const res = await axiosInstance.get(`trainees/${id}`)
     return res.data

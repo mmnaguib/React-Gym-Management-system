@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AlertCircle, ArrowLeft, Eye, EyeClosed, Tag } from "lucide-react";
 import gymImg from "../assets/images/gym.jpg";
@@ -6,7 +6,7 @@ import "../assets/css/login.css";
 import AuthServices from "../services/AuthServices";
 import { toast } from "react-toastify";
 import { useSettings } from "../context/SettingsContext";
-import { TOKEN_KEY, getRawRole, roleHomePath } from "../utils/Auth";
+import { SESSION_EXPIRED_KEY, TOKEN_KEY, getRawRole, roleHomePath } from "../utils/Auth";
 import { assetUrl } from "../utils/media";
 
 const Login = () => {
@@ -17,6 +17,15 @@ const Login = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const { settings } = useSettings();
+  const [expired, setExpired] = useState(false);
+
+  // جاي من جلسة انتهت؟
+  useEffect(() => {
+    if (sessionStorage.getItem(SESSION_EXPIRED_KEY)) {
+      sessionStorage.removeItem(SESSION_EXPIRED_KEY);
+      setExpired(true);
+    }
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -110,6 +119,17 @@ const Login = () => {
               </button>
             </div>
           </div>
+
+          {expired && !error && (
+            <div
+              className="loginError"
+              role="status"
+              style={{ background: "var(--warn-bg)", color: "var(--warn)" }}
+            >
+              <AlertCircle size={18} />
+              <span>انتهت الجلسة لأسباب أمنية — سجّل دخول تاني وكمّل شغلك.</span>
+            </div>
+          )}
 
           {error && (
             <div className="loginError" role="alert">

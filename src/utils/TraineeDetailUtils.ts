@@ -17,6 +17,9 @@ export interface SubscriptionRow {
   price: number
   totalSessions: number | null
   payments: PaymentRow[]
+  // التجميد (من GET trainees/{id})
+  freezeDaysAllowed?: number
+  freezes?: { id: number; startDate: string; endDate: string; days: number; reason: string; staffName: string }[]
 }
 
 export interface ParentInfo {
@@ -32,6 +35,7 @@ export interface TraineeDetail {
   lastName: string
   phone: string | null
   cardNumber: string | null
+  photoUrl?: string | null
   birthDate: string
   isSuspended: boolean
   parent: ParentInfo | null

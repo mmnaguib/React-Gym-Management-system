@@ -27,6 +27,10 @@ import {
 import "../assets/css/traineeDetails.css";
 import { hasAccess } from "../utils/Auth";
 import MembershipCardModal from "../components/MembershipCardModal";
+import MemberAvatar from "../components/MemberAvatar";
+import PhotoCaptureModal from "../components/PhotoCaptureModal";
+import FreezePanel from "../components/FreezePanel";
+import { Camera } from "lucide-react";
 
 type Tab = "attendance" | "payments" | "subscriptions" | "overview";
 
@@ -45,6 +49,7 @@ const MemberDetails = () => {
   const [tab, setTab] = useState<Tab>("attendance");
   const [showCard, setShowCard] = useState(false);
   const [assigningCard, setAssigningCard] = useState(false);
+  const [showPhoto, setShowPhoto] = useState(false);
   const [showPay, setShowPay] = useState(false);
   const [renewRow, setRenewRow] = useState<RenewalRow | null>(null);
 
@@ -68,6 +73,13 @@ const MemberDetails = () => {
   };
 
   useEffect(loadTrainee, [traineeId]);
+
+  // تحديث هادي من غير "جاري التحميل" (بعد التجميد أو تغيير الصورة)
+  const refreshTrainee = () => {
+    TraineeServices.getTrainee(traineeId)
+      .then(setTrainee)
+      .catch(() => {});
+  };
 
   useEffect(() => {
     let active = true;
@@ -197,7 +209,26 @@ const MemberDetails = () => {
         </div>
 
         <div className="mdIdentity">
-          <div className="mdAvatar">{trainee.firstName.charAt(0)}</div>
+          {hasAccess("Trainees") || hasAccess("NewTrainee") ? (
+            <button
+              type="button"
+              className="avatarEditBtn"
+              title={trainee.photoUrl ? "تغيير الصورة" : "إضافة صورة"}
+              aria-label={trainee.photoUrl ? "تغيير صورة العضو" : "إضافة صورة للعضو"}
+              onClick={() => setShowPhoto(true)}
+            >
+              <MemberAvatar
+                name={trainee.firstName}
+                photoUrl={trainee.photoUrl}
+                size={64}
+              />
+              <span className="avatarEditBadge">
+                <Camera size={13} />
+              </span>
+            </button>
+          ) : (
+            <MemberAvatar name={trainee.firstName} photoUrl={trainee.photoUrl} size={64} />
+          )}
           <div>
             <div className="mdNameRow">
               <h2>
@@ -215,6 +246,29 @@ const MemberDetails = () => {
           </div>
         </div>
       </div>
+
+      {current && (
+        <div style={{ marginBottom: 16 }}>
+          <FreezePanel subscriptionId={current.id} onChanged={refreshTrainee} />
+        </div>
+      )}
+
+      {showPhoto && (
+        <PhotoCaptureModal
+          title={`صورة ${trainee.firstName}`}
+          hasPhoto={!!trainee.photoUrl}
+          onSave={async (blob) => {
+            const photoUrl = await TraineeServices.uploadPhoto(trainee.id, blob);
+            setTrainee({ ...trainee, photoUrl });
+            toast.success("تم حفظ الصورة");
+          }}
+          onDelete={async () => {
+            await TraineeServices.deletePhoto(trainee.id);
+            setTrainee({ ...trainee, photoUrl: null });
+          }}
+          onClose={() => setShowPhoto(false)}
+        />
+      )}
 
       {showCard && trainee.cardNumber && (
         <MembershipCardModal

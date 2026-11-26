@@ -1,6 +1,7 @@
 import { KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Camera, ScanLine } from 'lucide-react'
 import CameraScanModal from './CameraScanModal'
+import MemberAvatar from './MemberAvatar'
 import AttendanceServices from '../services/AttendanceServices'
 import { formatEndDate, ScanResult } from '../utils/AttendanceUtils'
 
@@ -102,7 +103,12 @@ const CardScan = ({ onChecked }: Props) => {
 
       {result && (
         <div className={`scanResult ${result.status === 'active' ? 'ok' : 'bad'}`}>
-          <span className='scanAvatar'>صورة</span>
+          <MemberAvatar
+            name={result.traineeName}
+            photoUrl={result.photoUrl}
+            size={88}
+            className='scanPhoto'
+          />
           <div>
             <div className='scanName'>{result.traineeName}</div>
             <div className='scanSub'>

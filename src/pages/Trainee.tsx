@@ -7,6 +7,7 @@ import "../assets/css/traineeForm.css";
 import ParentServices from "../services/ParentServices";
 import { dayKey, methodOptions } from "../utils/Paymentutils";
 import MembershipCardModal from "../components/MembershipCardModal";
+import PhotoCaptureModal from "../components/PhotoCaptureModal";
 
 const n = (v: number) => v.toLocaleString("ar-EG");
 
@@ -60,7 +61,7 @@ const TraineeForm = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [birthDate, setBirthDate] = useState("");
-  const [gender, setGender] = useState(1);
+  const [gender, setGender] = useState(0);
   const [phone, setPhone] = useState("");
   const [cardNumber, setCardNumber] = useState("");
   const [address, setAddress] = useState("");
@@ -89,8 +90,14 @@ const TraineeForm = () => {
   // الرقم اللي هيتولّد لو الموظف ما مسحش كارت
   const [nextCardNumber, setNextCardNumber] = useState("");
   // آخر عضو اتسجل — عشان زرار "كارت العضوية"
-  const [lastCard, setLastCard] = useState<{ name: string; cardNumber: string } | null>(null);
+  const [lastCard, setLastCard] = useState<{
+    id: number;
+    name: string;
+    cardNumber: string;
+    hasPhoto?: boolean;
+  } | null>(null);
   const [showCard, setShowCard] = useState(false);
+  const [showPhoto, setShowPhoto] = useState(false);
 
   const refreshNextCardNumber = () =>
     TraineeServices.getNextCardNumber()
@@ -233,6 +240,7 @@ const TraineeForm = () => {
         setCreatedTraineeId(traineeId);
         if (tr.data.cardNumber)
           setLastCard({
+            id: traineeId,
             name: `${firstName.trim()} ${lastName.trim()}`,
             cardNumber: tr.data.cardNumber,
           });
@@ -311,6 +319,13 @@ const TraineeForm = () => {
             <button
               type="button"
               className="tf-btn-outline"
+              onClick={() => setShowPhoto(true)}
+            >
+              {lastCard.hasPhoto ? "تغيير صورة العضو" : "التقط صورة العضو"}
+            </button>
+            <button
+              type="button"
+              className="tf-btn-outline"
               onClick={() => setShowCard(true)}
             >
               عرض / طباعة الكارت
@@ -324,6 +339,19 @@ const TraineeForm = () => {
             </button>
           </div>
         </section>
+      )}
+
+      {showPhoto && lastCard && (
+        <PhotoCaptureModal
+          title={`صورة ${lastCard.name}`}
+          hasPhoto={lastCard.hasPhoto}
+          onSave={async (blob) => {
+            await TraineeServices.uploadPhoto(lastCard.id, blob);
+            setLastCard({ ...lastCard, hasPhoto: true });
+            toast.success("تم حفظ الصورة");
+          }}
+          onClose={() => setShowPhoto(false)}
+        />
       )}
 
       {showCard && lastCard && (

@@ -3,6 +3,9 @@ import { toast } from "react-toastify";
 import SubscrioptionServices from "../services/Subscrioption";
 import PlanServices from "../services/Plan";
 import TraineeServices from "../services/TraineeServices";
+import FreezePanel from "./FreezePanel";
+import { X } from "lucide-react";
+import "../assets/css/captain.css";
 
 interface ISubscriptionRow {
   id: number;
@@ -12,7 +15,9 @@ interface ISubscriptionRow {
   endDate: string;
   totalSessions: number | null;
   usedSessions: number;
-  frozen: boolean;
+  frozen: boolean; // متجمد النهاردة
+  freezeUpcoming?: boolean; // فيه تجميد هيبدأ قريب
+  frozenUntil?: string | null;
   planName?: string; // أضفناهم هنا عشان التايستكريبت
   traineeName?: string;
   remainingSessions: number;
@@ -78,10 +83,14 @@ const SubscriptionsTable = () => {
 
         return {
           ...sub,
-          planName: currentPlan ? currentPlan.name : "خطة غير معروفة",
-          traineeName: currentTrainee
-            ? `${`${currentTrainee.firstName} ${currentTrainee.lastName}`}`
-            : "متدرب غير معروف",
+          // الـ API بقى بيرجّع الأسماء، والدمج القديم احتياطي
+          planName:
+            sub.planName ?? (currentPlan ? currentPlan.name : "خطة غير معروفة"),
+          traineeName:
+            sub.traineeName ??
+            (currentTrainee
+              ? `${currentTrainee.firstName} ${currentTrainee.lastName}`
+              : "متدرب غير معروف"),
         };
       });
 
@@ -102,7 +111,8 @@ const SubscriptionsTable = () => {
     return mapped.filter((r) => r.status === filter);
   }, [enrichedSubs, filter]);
 
-  const soon = () => toast.info("هتتربط بالـ API قريبًا");
+  // مودال التجميد (نفس اللوحة اللي في صفحة العضو)
+  const [freezeFor, setFreezeFor] = useState<ISubscriptionRow | null>(null);
   const rewenPlan = async (id: number) => {
     const confirmRenew = window.confirm("هل أنت متأكد من تجديد الاشتراك؟");
     if (confirmRenew) {
@@ -158,6 +168,15 @@ const SubscriptionsTable = () => {
                   <span className={STATUS_CLASS[r.status]}>
                     {STATUS_TEXT[r.status]}
                   </span>
+                  {r.frozenUntil && (
+                    <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
+                      {r.frozen ? "لحد" : "تجميد قادم لحد"}{" "}
+                      {new Date(r.frozenUntil).toLocaleDateString("ar-EG", {
+                        day: "numeric",
+                        month: "short",
+                      })}
+                    </div>
+                  )}
                 </td>
                 <td>
                   <div className="row-actions">
@@ -171,8 +190,12 @@ const SubscriptionsTable = () => {
                       </button>
                     )}
                     {r.status !== "expired" && (
-                      <button type="button" className="btn-sm" onClick={soon}>
-                        {r.status === "frozen" ? "إلغاء التجميد" : "تجميد"}
+                      <button
+                        type="button"
+                        className="btn-sm"
+                        onClick={() => setFreezeFor(r)}
+                      >
+                        {r.frozen || r.freezeUpcoming ? "إدارة التجميد" : "تجميد"}
                       </button>
                     )}
                   </div>
@@ -189,6 +212,32 @@ const SubscriptionsTable = () => {
           </tbody>
         </table>
       </div>
+
+      {freezeFor && (
+        <div className="capModalOverlay" onClick={() => setFreezeFor(null)}>
+          <div
+            className="capModal"
+            style={{ width: 620, maxWidth: "calc(100vw - 24px)" }}
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+          >
+            <div className="capModalHeader">
+              <h3>
+                تجميد اشتراك {freezeFor.traineeName} — {freezeFor.planName}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setFreezeFor(null)}
+                aria-label="إغلاق"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <FreezePanel subscriptionId={freezeFor.id} onChanged={fetchData} />
+          </div>
+        </div>
+      )}
     </section>
   );
 };

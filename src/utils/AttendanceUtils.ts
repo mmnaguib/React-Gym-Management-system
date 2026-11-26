@@ -2,6 +2,7 @@ export interface ScanResult {
   attendanceId: number
   traineeId: number
   traineeName: string
+  photoUrl?: string | null
   planName: string
   endDate: string
   status: 'active' | 'expired' // حالة الاشتراك وقت الحضور
@@ -21,6 +22,8 @@ export interface TraineeMatch {
   firstName: string
   lastName: string
   phone: string | null
+  cardNumber?: string | null
+  photoUrl?: string | null
 }
 
 export const formatTime = (iso: string) =>
