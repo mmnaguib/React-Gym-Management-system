@@ -32,20 +32,6 @@ const StaffTable = ({ rows, loading, onChanged }: Props) => {
     }
   };
 
-  const resetPassword = async (s: StaffRow) => {
-    setError("");
-    setBusyId(s.id);
-    try {
-      const res = await StaffServices.resetPassword(s.id);
-      setNewPassword({ id: s.id, value: res.newPassword });
-    } catch (err) {
-      console.error(err);
-      setError("تعذر إنشاء كلمة سر جديدة");
-    } finally {
-      setBusyId(null);
-    }
-  };
-
   return (
     <div className="stfCard stfTableCard">
       <h3>الموظفون</h3>

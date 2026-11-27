@@ -10,14 +10,12 @@ import ParentServices, {
 import { useSettings } from "../context/SettingsContext";
 import { logout } from "../utils/Auth";
 import { assetUrl } from "../utils/media";
-// import { imgUrl } from '../utils/imgUrl'
 import {
   currentSubscription,
   dayKey,
   formatDate,
   getDayStatus,
   num,
-  paidOf,
   remainingOf,
 } from "../utils/TraineeDetailUtils";
 import "../assets/css/parentPortal.css";
@@ -29,11 +27,6 @@ const statusMeta: Record<RowStatus, { label: string; cls: string }> = {
   active: { label: "ساري", cls: "success" },
   soon: { label: "ينتهي قريبًا", cls: "warn" },
   expired: { label: "منتهي", cls: "danger" },
-};
-const requestStatusLabel: Record<PaymentRequestRow["status"], string> = {
-  Pending: "قيد المراجعة",
-  Approved: "تم التأكيد",
-  Rejected: "مرفوض",
 };
 
 const getRowStatus = (endDate: string): RowStatus => {
@@ -145,11 +138,7 @@ const ParentPortal = () => {
         <div className="ppBrand">
           <span>{settings.gymName}</span>
           {settings.logoUrl ? (
-            <img
-              src={assetUrl(settings.logoUrl)}
-              alt=""
-              className="ppLogo"
-            />
+            <img src={assetUrl(settings.logoUrl)} alt="" className="ppLogo" />
           ) : (
             <div className="ppLogo placeholder" aria-hidden="true">
               {(settings.gymName || "G").trim().charAt(0)}

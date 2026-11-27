@@ -10,7 +10,6 @@ const StaffForm = ({ onAdded }: Props) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [phone, setphone] = useState("");
-  const [password, setPassword] = useState("");
   const [staffType, setStaffType] = useState<StaffType>("Reception");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -34,7 +33,6 @@ const StaffForm = ({ onAdded }: Props) => {
       setFirstName("");
       setLastName("");
       setphone("");
-      setPassword("");
       setStaffType("Reception");
       onAdded();
     } catch (err: any) {

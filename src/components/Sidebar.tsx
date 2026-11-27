@@ -28,7 +28,7 @@ import {
   logout,
 } from "../utils/Auth";
 
-const API_ORIGIN = "https://localhost:7217";
+import { API_ORIGIN } from "../config";
 
 interface NavItem {
   to: string;

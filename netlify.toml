@@ -1,0 +1,11 @@
+# لو الرفع على Netlify بدل Vercel
+[build]
+  # CI= عشان تحذيرات ESLint ما توقفش الـ build
+  command = "CI= npm run build"
+  publish = "build"
+
+# أي رابط داخلي (/trainees/5 مثلًا) يفتح الـ SPA بدل 404
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

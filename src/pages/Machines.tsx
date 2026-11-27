@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { Plus, Pencil, Wrench, AlertTriangle, X, Hammer } from "lucide-react";
+import { Plus, Pencil, Wrench, X, Hammer } from "lucide-react";
 import MachineServices, { IMachine } from "../services/Machine";
 import "../assets/css/captain.css";
 import "../assets/css/machines.css";

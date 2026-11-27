@@ -1,8 +1,9 @@
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 import { SHIFT_REQUIRED_EVENT } from "../utils/shiftUtils";
 import { expireSession } from "../utils/Auth";
 
-const axiosInstance = axios.create({ baseURL: "https://localhost:7217/api/" });
+const axiosInstance = axios.create({ baseURL: API_BASE_URL });
 
 axiosInstance.interceptors.request.use((config: any) => {
   const token = localStorage.getItem("token");

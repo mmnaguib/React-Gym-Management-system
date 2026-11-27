@@ -1,5 +1,7 @@
-// عنوان السيرفر للصور المرفوعة (اللوجو ...)
-export const API_ORIGIN = "https://localhost:7217";
+import { API_ORIGIN } from "../config";
+
+// عنوان السيرفر للصور المرفوعة (اللوجو، صور الأعضاء ...)
+export { API_ORIGIN };
 
 export const assetUrl = (path: string | null | undefined): string => {
   const clean = (path || "").replace(/^\/+/, "");
