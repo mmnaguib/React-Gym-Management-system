@@ -2,10 +2,13 @@ import { useEffect, useState } from "react";
 import RevenueBarChart from "./RevenueBarChart";
 import ReportServices from "../services/ReportServices";
 import { num } from "../utils/reportUtils";
+import { money } from "../utils/revenueUtils";
+import { ExportSheet } from "../utils/exportUtils";
 
 interface Props {
   from: string;
   to: string;
+  onExportData?: (sheets: ExportSheet[]) => void;
 }
 
 interface PlanRow {
@@ -19,11 +22,12 @@ interface SubscriptionsReportData {
   newCount: number;
   renewedCount: number;
   expiredCount: number;
+  totalValue?: number;
   points: { label: string; amount: number }[];
   byPlan: PlanRow[];
 }
 
-const SubscriptionsReport = ({ from, to }: Props) => {
+const SubscriptionsReport = ({ from, to, onExportData }: Props) => {
   const [data, setData] = useState<SubscriptionsReportData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -31,6 +35,7 @@ const SubscriptionsReport = ({ from, to }: Props) => {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError("");
     ReportServices.getSubscriptions(from, to)
       .then((res) => active && setData(res))
       .catch(() => active && setError("تعذر تحميل تقرير الاشتراكات"))
@@ -39,6 +44,38 @@ const SubscriptionsReport = ({ from, to }: Props) => {
       active = false;
     };
   }, [from, to]);
+
+  useEffect(() => {
+    if (!data || !onExportData) return;
+    onExportData([
+      {
+        name: "ملخص",
+        columns: ["البند", "العدد"],
+        rows: [
+          ["اشتراكات جديدة", data.newCount],
+          ["اشتراكات مجددة", data.renewedCount],
+          ["اشتراكات منتهية", data.expiredCount],
+          ["قيمة التعاقدات (ج.م)", data.totalValue ?? 0],
+        ],
+      },
+      {
+        name: "حسب الباقة",
+        columns: ["الباقة", "جديدة", "مجددة", "منتهية", "قيمة التعاقد"],
+        rows: data.byPlan.map((p) => [
+          p.planName,
+          p.newCount,
+          p.renewedCount,
+          p.expiredCount ?? 0,
+          p.revenue,
+        ]),
+      },
+      {
+        name: "حسب اليوم",
+        columns: ["اليوم", "اشتراكات بدأت"],
+        rows: data.points.map((p) => [p.label, p.amount]),
+      },
+    ]);
+  }, [data, onExportData]);
 
   if (loading) return <div className="repCard">جاري التحميل...</div>;
   if (error || !data)
@@ -61,7 +98,7 @@ const SubscriptionsReport = ({ from, to }: Props) => {
         </div>
       </div>
 
-      <RevenueBarChart points={data.points} />
+      <RevenueBarChart points={data.points} title="الاشتراكات اللي بدأت" />
 
       <div className="repCard">
         <h3>الاشتراكات حسب الباقة</h3>
@@ -82,8 +119,8 @@ const SubscriptionsReport = ({ from, to }: Props) => {
                   <td className="repName">{p.planName}</td>
                   <td>{num(p.newCount)}</td>
                   <td>{num(p.renewedCount)}</td>
-                  <td>{num(p.expiredCount) || 0}</td>
-                  <td>{num(p.revenue)} ج.م</td>
+                  <td>{num(p.expiredCount ?? 0)}</td>
+                  <td>{money(p.revenue)}</td>
                 </tr>
               ))}
             </tbody>

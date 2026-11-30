@@ -4,6 +4,8 @@ import SubscrioptionServices from "../services/Subscrioption";
 import PlanServices from "../services/Plan";
 import TraineeServices from "../services/TraineeServices";
 import FreezePanel from "./FreezePanel";
+import ChangePlanModal from "./ChangePlanModal";
+import { canEdit } from "../utils/Auth";
 import { X } from "lucide-react";
 import "../assets/css/captain.css";
 
@@ -113,6 +115,8 @@ const SubscriptionsTable = () => {
 
   // مودال التجميد (نفس اللوحة اللي في صفحة العضو)
   const [freezeFor, setFreezeFor] = useState<ISubscriptionRow | null>(null);
+  const [changeFor, setChangeFor] = useState<ISubscriptionRow | null>(null);
+  const canChangePlan = canEdit("Plans");
   const rewenPlan = async (id: number) => {
     const confirmRenew = window.confirm("هل أنت متأكد من تجديد الاشتراك؟");
     if (confirmRenew) {
@@ -189,6 +193,15 @@ const SubscriptionsTable = () => {
                         تجديد
                       </button>
                     )}
+                    {r.status !== "expired" && canChangePlan && (
+                      <button
+                        type="button"
+                        className="btn-sm"
+                        onClick={() => setChangeFor(r)}
+                      >
+                        تغيير الباقة
+                      </button>
+                    )}
                     {r.status !== "expired" && (
                       <button
                         type="button"
@@ -212,6 +225,16 @@ const SubscriptionsTable = () => {
           </tbody>
         </table>
       </div>
+
+      {changeFor && (
+        <ChangePlanModal
+          subscriptionId={changeFor.id}
+          currentPlanId={changeFor.planId}
+          title={`${changeFor.traineeName} · الباقة الحالية: ${changeFor.planName}`}
+          onClose={() => setChangeFor(null)}
+          onDone={fetchData}
+        />
+      )}
 
       {freezeFor && (
         <div className="capModalOverlay" onClick={() => setFreezeFor(null)}>

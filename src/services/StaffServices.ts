@@ -6,8 +6,21 @@ export interface CreateStaffDto {
     lastName: string
     phone: string
     type: StaffType
+    basicSalary: number
 }
-
+export interface ImportTraineesResult {
+    message: string;
+    importedCount?: number;
+    createdTrainees?: number;
+    updatedTrainees?: number;
+    createdSubscriptions?: number;
+    createdPayments?: number;
+    skipped?: number;
+    totalPaid?: number;
+    totalRemaining?: number;
+    errors?: string[];   // صفوف اتخطت
+    warnings?: string[]; // صفوف اتسجلت بملاحظة
+}
 const StaffServices = {
     getStaff: async (): Promise<StaffRow[]> => {
         const res = await axiosInstance.get('Staffs')
@@ -47,6 +60,26 @@ const StaffServices = {
     getAuditLogs: async (take = 20): Promise<AuditLogRow[]> => {
         const res = await axiosInstance.get('AuditLogs', { params: { take } })
         return res.data
+    },
+    downloadImportTemplate: async (): Promise<Blob> => {
+        const res = await axiosInstance.get('Staffs/import-template', { responseType: 'blob' })
+        return res.data
+    },
+    importTrainees: async (file: File): Promise<ImportTraineesResult> => {
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const res = await axiosInstance.post<ImportTraineesResult>(
+            "Staffs/import-data",
+            formData,
+            {
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                },
+            }
+        );
+
+        return res.data;
     },
 }
 

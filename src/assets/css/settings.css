@@ -1,6 +1,6 @@
 .settingsGrid{
     display: grid;
-    grid-template-columns: 1fr 320px;   /* الفورم يمين، المعاينة شمال في RTL */
+    grid-template-columns: minmax(0, 1fr) 320px;   /* الفورم يمين، المعاينة شمال في RTL */
     gap: 16px;
     margin-top: 24px;
     align-items: start;
@@ -96,7 +96,7 @@
 }
 .twoCols{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 16px;
 }
 
@@ -278,7 +278,7 @@
 /* ---------- responsive ---------- */
 @media (max-width: 1000px){
     .settingsGrid{
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
     .previewCard{
         order: -1;
@@ -286,6 +286,6 @@
 }
 @media (max-width: 600px){
     .twoCols{
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }

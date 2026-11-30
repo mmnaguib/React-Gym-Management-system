@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import StaffServices from "../services/StaffServices";
 import {
   defaultValueFor,
@@ -65,13 +66,14 @@ const PermissionsMatrix = () => {
 
     try {
       setSaving(true);
-      await StaffServices.updatePermissions(items);
+      const res = await StaffServices.updatePermissions(items);
+      if (res?.message) toast.info(res.message);
       setDirty(false);
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } catch (err: any) {
       const data = err?.response?.data;
-      setError(typeof data === "string" && data ? data : "تعذر حفظ الصلاحيات");
+      setError(typeof data === "string" && data ? data : data?.message ?? "تعذر حفظ الصلاحيات");
     } finally {
       setSaving(false);
     }
@@ -85,7 +87,8 @@ const PermissionsMatrix = () => {
         <div>
           <h3>صلاحيات الأنواع الوظيفية</h3>
           <p className="stfHint">
-            المدير يعدّل الصلاحيات، وصلاحيات المدير نفسه ثابتة
+            المدير يعدّل الصلاحيات، وصلاحيات المدير نفسه ثابتة. التعديل بيتطبق على
+            الموظف من أول ما يسجّل دخول تاني.
           </p>
         </div>
         <div className="stfSaveRow">

@@ -17,6 +17,31 @@ const StaffTable = ({ rows, loading, onChanged }: Props) => {
   } | null>(null);
   const [error, setError] = useState("");
 
+  const editSalary = async (s: StaffRow) => {
+    const input = window.prompt(
+      `الراتب الأساسي لـ ${s.firstName} ${s.lastName}`,
+      String(s.basicSalary ?? 0),
+    );
+    if (input === null) return;
+    const value = Number(input.trim());
+    if (!Number.isFinite(value) || value < 0) {
+      setError("اكتب رقم صحيح للراتب");
+      return;
+    }
+    setError("");
+    setBusyId(s.id);
+    try {
+      const res = await StaffServices.updateStaff(s.id, { basicSalary: value });
+      toast.success(res?.message ?? "تم حفظ الراتب");
+      onChanged();
+    } catch (err: any) {
+      console.error(err);
+      setError(err?.response?.data?.message ?? "تعذر تعديل الراتب");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const toggleActive = async (s: StaffRow) => {
     setError("");
     setBusyId(s.id);
@@ -42,26 +67,13 @@ const StaffTable = ({ rows, loading, onChanged }: Props) => {
         </div>
       )}
 
-      {newPassword && (
-        <div className="stfMsg success" role="status">
-          كلمة السر الجديدة: <code>{newPassword.value}</code> — سلّمها للموظف
-          الآن
-          <button
-            type="button"
-            className="stfCloseMsg"
-            onClick={() => setNewPassword(null)}
-          >
-            إغلاق
-          </button>
-        </div>
-      )}
-
       <div className="stfTableWrap">
         <table className="stfTable">
           <thead>
             <tr>
               <th>الاسم</th>
               <th>اسم المستخدم</th>
+              <th>الراتب</th>
               <th>النوع الوظيفي</th>
               <th>الحالة</th>
               <th>إجراءات</th>
@@ -70,13 +82,13 @@ const StaffTable = ({ rows, loading, onChanged }: Props) => {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={5} className="stfEmpty">
+                <td colSpan={6} className="stfEmpty">
                   جاري التحميل...
                 </td>
               </tr>
             ) : rows.length === 0 ? (
               <tr>
-                <td colSpan={5} className="stfEmpty">
+                <td colSpan={6} className="stfEmpty">
                   لا يوجد موظفون
                 </td>
               </tr>
@@ -87,6 +99,11 @@ const StaffTable = ({ rows, loading, onChanged }: Props) => {
                     {s.firstName} {s.lastName}
                   </td>
                   <td className="stfUserName">{s.phone}</td>
+                  <td className={`stfUserName ${!s.basicSalary ? "danger" : ""}`}>
+                    {s.basicSalary
+                      ? `${Number(s.basicSalary).toLocaleString("ar-EG")} ج.م`
+                      : "غير محدد"}
+                  </td>
                   <td>
                     <span className={`badge ${staffTypeMeta[s.type]?.cls}`}>
                       {staffTypeMeta[s.type]?.label}
@@ -101,6 +118,14 @@ const StaffTable = ({ rows, loading, onChanged }: Props) => {
                   </td>
                   <td>
                     <div className="stfRowActions">
+                      <button
+                        type="button"
+                        className="stfLinkBtn"
+                        disabled={busyId === s.id}
+                        onClick={() => editSalary(s)}
+                      >
+                        تعديل الراتب
+                      </button>
                       <button
                         type="button"
                         className={`stfLinkBtn ${s.isActive ? "danger" : ""}`}

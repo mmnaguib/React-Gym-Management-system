@@ -4,6 +4,7 @@ import TraineeServices from "../services/TraineeServices";
 import { emptyIntakeSubmit } from "../utils/myProfileUtils";
 import { foodCatalog } from "../utils/foodCatalog";
 import "../assets/css/captainIntake.css";
+import { countText, DAYS } from "../utils/arabic";
 
 interface Props {
   onDone: () => void;
@@ -157,7 +158,7 @@ const CaptainIntakeModal = ({ onDone }: Props) => {
                   className={`ciFoodChip ${workoutDaysPerWeek === days ? "liked" : "neutral"}`}
                   onClick={() => setWorkoutDaysPerWeek(days)}
                 >
-                  {days} أيام
+                  {countText(days, DAYS)}
                 </button>
               ))}
             </div>

@@ -3,12 +3,12 @@ import { API_BASE_URL } from "../config";
 import { SHIFT_REQUIRED_EVENT } from "../utils/shiftUtils";
 import { expireSession } from "../utils/Auth";
 
-const axiosInstance = axios.create({ baseURL: API_BASE_URL });
-
-axiosInstance.interceptors.request.use((config: any) => {
-  const token = localStorage.getItem("token");
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
+// التوكن في كوكي HttpOnly بيتبعت تلقائي (withCredentials) — الجافاسكربت مش بيشوفه خالص.
+// الهيدر X-Requested-With لازم عشان السيرفر يقبل الكوكي (حماية من CSRF).
+const axiosInstance = axios.create({
+  baseURL: API_BASE_URL,
+  withCredentials: true,
+  headers: { "X-Requested-With": "gym-web" },
 });
 
 // لو السيرفر رفض عملية فلوس عشان مفيش وردية مفتوحة → نفتح شباك "افتح ورديتك" من أي صفحة

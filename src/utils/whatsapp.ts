@@ -1,3 +1,4 @@
+import { countText, DAYS } from "./arabic";
 // تحويل رقم مصري (01xxxxxxxxx أو +20...) لصيغة wa.me الدولية (201xxxxxxxxx)
 export const toWhatsAppNumber = (phone: string | null | undefined): string | null => {
   if (!phone) return null;
@@ -26,12 +27,12 @@ export const renewalMessage = (opts: {
   const gym = opts.gymName || "الجيم";
   const when =
     opts.daysLeft > 1
-      ? `هينتهي بعد ${opts.daysLeft} أيام`
+      ? `هينتهي بعد ${countText(opts.daysLeft, DAYS)}`
       : opts.daysLeft === 1
         ? "هينتهي بكرة"
         : opts.daysLeft === 0
           ? "بينتهي النهارده"
-          : `انتهى من ${Math.abs(opts.daysLeft)} يوم`;
+          : `انتهى من ${countText(Math.abs(opts.daysLeft), DAYS)}`;
   return (
     `أهلاً ${first} 👋\n` +
     `اشتراكك في ${gym} (باقة ${opts.planName}) ${when}.\n` +
@@ -39,3 +40,18 @@ export const renewalMessage = (opts: {
     (opts.gymPhone ? `\nللاستفسار: ${opts.gymPhone}` : "")
   );
 };
+
+// رسالة الترحيب بالعضو الجديد (بديل يدوي لو الإرسال الأوتوماتيك ما اشتغلش)
+export const welcomeMessage = (opts: {
+  name: string;
+  gymName: string;
+  cardNumber?: string | null;
+  userName?: string;
+  password?: string;
+}) =>
+  `أهلًا ${opts.name} 👋\n` +
+  `تم تسجيلك بنجاح في ${opts.gymName || "الجيم"} 💪` +
+  (opts.cardNumber ? `\nرقم الكارت: ${opts.cardNumber}` : "") +
+  (opts.userName && opts.password
+    ? `\nبيانات الدخول للتطبيق:\nاسم المستخدم: ${opts.userName}\nكلمة المرور المؤقتة: ${opts.password}\n(هيُطلب منك تغييرها أول مرة تدخل)`
+    : "");

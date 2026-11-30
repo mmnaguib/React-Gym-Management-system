@@ -61,7 +61,7 @@
 /* ---------- Stat cards ---------- */
 .dashboardCards{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 16px;
 }
@@ -86,7 +86,7 @@
 /* ---------- Bottom grid ---------- */
 .dashboardGrid{
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 16px;
     align-items: start;
 }
@@ -171,11 +171,11 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px){
     .dashboardGrid{
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 @media (max-width: 700px){
     .dashboardCards{
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }

@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import LeadServices from "../services/LeadServices";
 import { toast } from "react-toastify";
-import PlanServices, { IPlan } from "../services/Plan";
+import PlanServices, { IPlan, effectivePrice } from "../services/Plan";
+import { toastWithReceipt } from "../utils/receiptToast";
 import TraineeServices from "../services/TraineeServices";
 import SubscrioptionServices from "../services/Subscrioption";
 import "../assets/css/traineeForm.css";
@@ -8,6 +11,9 @@ import ParentServices from "../services/ParentServices";
 import { dayKey, methodOptions } from "../utils/Paymentutils";
 import MembershipCardModal from "../components/MembershipCardModal";
 import PhotoCaptureModal from "../components/PhotoCaptureModal";
+import { countText, endDateFor, SESSIONS } from "../utils/arabic";
+import { useSettings } from "../context/SettingsContext";
+import { welcomeMessage, whatsAppLink } from "../utils/whatsapp";
 
 const n = (v: number) => v.toLocaleString("ar-EG");
 
@@ -15,17 +21,6 @@ const n = (v: number) => v.toLocaleString("ar-EG");
 const todayIso = () => dayKey(new Date());
 
 // إضافة شهور مع الحفاظ على آخر يوم في الشهر (٣١ يناير + شهر = ٢٨ فبراير) زي DateOnly.AddMonths
-const addMonths = (iso: string, m: number) => {
-  const [y, mo, d] = iso.split("-").map(Number);
-  const target = new Date(y, mo - 1 + m, 1);
-  const lastDay = new Date(
-    target.getFullYear(),
-    target.getMonth() + 1,
-    0,
-  ).getDate();
-  target.setDate(Math.min(d, lastDay));
-  return dayKey(target);
-};
 
 interface IParentOption {
   id: number;
@@ -58,11 +53,14 @@ const Field = ({
 
 const TraineeForm = () => {
   // بيانات العميل
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
+  // جاي من "العملاء المحتملين" → البيانات بتتملي، وبعد التسجيل بيتعلّم "اشترك"
+  const [searchParams] = useSearchParams();
+  const leadId = Number(searchParams.get("leadId")) || null;
+  const [firstName, setFirstName] = useState(searchParams.get("firstName") ?? "");
+  const [lastName, setLastName] = useState(searchParams.get("lastName") ?? "");
   const [birthDate, setBirthDate] = useState("");
-  const [gender, setGender] = useState(0);
-  const [phone, setPhone] = useState("");
+  const [gender, setGender] = useState(Number(searchParams.get("gender")) || 0);
+  const [phone, setPhone] = useState(searchParams.get("phone") ?? "");
   const [cardNumber, setCardNumber] = useState("");
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState("");
@@ -85,6 +83,9 @@ const TraineeForm = () => {
 
   const [saving, setSaving] = useState(false);
   const [credentials, setCredentials] = useState<ICredential[]>([]);
+  // نتيجة رسالة الترحيب: اتبعتت أوتوماتيك من السيرفر، أو لينك واتساب يدوي كبديل
+  const [welcome, setWelcome] = useState<{ sent: boolean; link: string | null } | null>(null);
+  const { settings } = useSettings();
   // لو العميل اتسجل ونجح لكن الاشتراك فشل، نحتفظ بالـ id عشان إعادة المحاولة ما تكرّرش العميل
   const [createdTraineeId, setCreatedTraineeId] = useState<number | null>(null);
   // الرقم اللي هيتولّد لو الموظف ما مسحش كارت
@@ -122,21 +123,27 @@ const TraineeForm = () => {
   const selectedPlan = plans.find((p) => String(p.id) === planId);
   const endDate =
     selectedPlan && startDate
-      ? addMonths(startDate, selectedPlan.durationInMonths)
+      ? endDateFor(startDate, selectedPlan.durationInMonths, selectedPlan.durationUnit || "Month")
       : "";
   const paid = Number(paidNow || 0);
-  const remaining = selectedPlan ? Math.max(selectedPlan.price - paid, 0) : 0;
+  // السعر بعد العرض الشغال (السيرفر بيطبقه تلقائي)
+  const planPrice = selectedPlan ? effectivePrice(selectedPlan) : 0;
+  const remaining = selectedPlan ? Math.max(planPrice - paid, 0) : 0;
 
   useEffect(() => {
     (async () => {
       try {
         const res = await PlanServices.getPlans(false); // المفعّلة بس
         setPlans(res); // لو بترجّع response: res.data
-        if (res.length) setPlanId(String(res[0].id));
+        if (res.length) {
+          const wanted = searchParams.get("planId");
+          setPlanId(wanted && res.some((p: IPlan) => String(p.id) === wanted) ? wanted : String(res[0].id));
+        }
       } catch {
         toast.error("تعذر تحميل الباقات");
       }
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // تحميل قائمة أولياء الأمور لما يختار "مسجل من قبل"
@@ -172,9 +179,9 @@ const TraineeForm = () => {
     e.preventDefault();
 
     if (!selectedPlan) return toast.error("اختر الباقة");
-    if (paid < 0 || paid > selectedPlan.price)
+    if (paid < 0 || paid > planPrice)
       return toast.error(
-        `المبلغ المدفوع لازم يكون بين ٠ و${n(selectedPlan.price)}`,
+        `المبلغ المدفوع لازم يكون بين ٠ و${n(planPrice)}`,
       );
 
     // التحقق من بيانات العميل بس لو لسه ما اتسجلش
@@ -245,10 +252,28 @@ const TraineeForm = () => {
             cardNumber: tr.data.cardNumber,
           });
         setCredentials(creds); // نعرضها فورًا حتى لو الاشتراك فشل بعدها
+
+        const welcomePhone = phone.trim() || (isMinor ? parentPhone.trim() : "");
+        if (welcomePhone) {
+          const own = creds.find((c) => c.who === "العميل");
+          setWelcome({
+            sent: !!tr.data.whatsAppSent,
+            link: whatsAppLink(
+              welcomePhone,
+              welcomeMessage({
+                name: `${firstName.trim()} ${lastName.trim()}`,
+                gymName: settings.gymName,
+                cardNumber: tr.data.cardNumber,
+                userName: own?.userName,
+                password: own?.password,
+              }),
+            ),
+          });
+        } else setWelcome(null);
       }
 
       // الاشتراك + الدفعة الأولى في طلب واحد (السيرفر بيحسب السعر والنهاية ويسجل الدفعة)
-      await SubscrioptionServices.saveSubscribtion({
+      const subRes = await SubscrioptionServices.saveSubscribtion({
         traineeId: traineeId as number,
         planId: Number(selectedPlan.id),
         startDate,
@@ -256,10 +281,13 @@ const TraineeForm = () => {
         paymentMethod: paid > 0 ? payMethod : null,
       });
 
-      toast.success(
+      if (leadId && traineeId !== null)
+        LeadServices.convert(leadId, traineeId).catch(() => undefined);
+      toastWithReceipt(
         remaining > 0
           ? `تم تسجيل العميل وإنشاء الاشتراك — المتبقي ${n(remaining)} ج.م`
           : "تم تسجيل العميل وإنشاء الاشتراك",
+        subRes?.data?.paymentId,
       );
       resetForm();
       refreshNextCardNumber();
@@ -300,6 +328,38 @@ const TraineeForm = () => {
             onClick={() => setCredentials([])}
           >
             تم، إغلاق
+          </button>
+        </section>
+      )}
+
+      {welcome && (
+        <section className="tf-creds" role="status">
+          {welcome.sent ? (
+            <p>✅ اتبعتت رسالة ترحيب للعميل على الواتساب.</p>
+          ) : (
+            <>
+              <p>
+                الرسالة ما اتبعتتش أوتوماتيك (بوابة الواتساب مش متضبطة أو
+                رفضت). تقدر تبعتها بنفسك:
+              </p>
+              {welcome.link && (
+                <a
+                  className="tf-btn-outline"
+                  href={welcome.link}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  فتح الواتساب وإرسال الرسالة
+                </a>
+              )}
+            </>
+          )}
+          <button
+            type="button"
+            className="tf-btn-outline"
+            onClick={() => setWelcome(null)}
+          >
+            إغلاق
           </button>
         </section>
       )}
@@ -571,7 +631,8 @@ const TraineeForm = () => {
               >
                 {plans.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.name} — {n(p.price)} ج.م
+                    {p.name} — {n(effectivePrice(p))} ج.م
+                    {p.offer ? ` (عرض ${p.offer.discountLabel} بدل ${n(p.price)})` : ""}
                   </option>
                 ))}
               </select>
@@ -593,7 +654,7 @@ const TraineeForm = () => {
                 id="pn"
                 type="number"
                 min={0}
-                max={selectedPlan?.price}
+                max={planPrice || undefined}
                 placeholder="٠"
                 value={paidNow}
                 onChange={(e) => setPaidNow(e.target.value)}
@@ -619,7 +680,7 @@ const TraineeForm = () => {
               المتبقي: {n(remaining)} ج.م
               <small>
                 {selectedPlan.totalSessions
-                  ? ` — ${n(selectedPlan.totalSessions)} حصة، وينتهي بنهاية المدة أو الحصص أيهما أقرب`
+                  ? ` — ${countText(selectedPlan.totalSessions, SESSIONS)}، وينتهي بنهاية المدة أو الحصص أيهما أقرب`
                   : " — حصص غير محدودة"}
               </small>
             </div>

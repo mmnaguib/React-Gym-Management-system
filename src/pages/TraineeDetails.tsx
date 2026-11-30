@@ -25,12 +25,14 @@ import {
   TraineeDetail,
 } from "../utils/TraineeDetailUtils";
 import "../assets/css/traineeDetails.css";
-import { hasAccess } from "../utils/Auth";
+import { canEdit, hasAccess } from "../utils/Auth";
 import MembershipCardModal from "../components/MembershipCardModal";
 import MemberAvatar from "../components/MemberAvatar";
 import PhotoCaptureModal from "../components/PhotoCaptureModal";
 import FreezePanel from "../components/FreezePanel";
+import ChangePlanModal from "../components/ChangePlanModal";
 import { Camera } from "lucide-react";
+import { countText, YEARS } from "../utils/arabic";
 
 type Tab = "attendance" | "payments" | "subscriptions" | "overview";
 
@@ -50,6 +52,7 @@ const MemberDetails = () => {
   const [showCard, setShowCard] = useState(false);
   const [assigningCard, setAssigningCard] = useState(false);
   const [showPhoto, setShowPhoto] = useState(false);
+  const [showChangePlan, setShowChangePlan] = useState(false);
   const [showPay, setShowPay] = useState(false);
   const [renewRow, setRenewRow] = useState<RenewalRow | null>(null);
 
@@ -161,6 +164,8 @@ const MemberDetails = () => {
                     planId: plan.id,
                     planName: plan.name,
                     planPrice: plan.price,
+                    offerPrice: plan.offerPrice ?? null,
+                    offerName: plan.offer?.name ?? null,
                     planActive: plan.isActive,
                     endDate: current.endDate,
                     daysLeft: 0,
@@ -172,6 +177,15 @@ const MemberDetails = () => {
               }}
             >
               تجديد اشتراك
+            </button>
+          )}
+          {current && canEdit("Plans") && current.endDate >= new Date().toISOString().slice(0, 10) && (
+            <button
+              type="button"
+              className="mdOutlineBtn"
+              onClick={() => setShowChangePlan(true)}
+            >
+              ترقية / تخفيض الباقة
             </button>
           )}
           {trainee.cardNumber ? (
@@ -241,7 +255,7 @@ const MemberDetails = () => {
             </div>
             <div className="mdSub">
               كارت رقم {trainee.cardNumber || "—"} —{" "}
-              {age.toLocaleString("ar-EG")} سنة — {trainee.phone || "—"}
+              {countText(age, YEARS)} — {trainee.phone || "—"}
             </div>
           </div>
         </div>
@@ -251,6 +265,16 @@ const MemberDetails = () => {
         <div style={{ marginBottom: 16 }}>
           <FreezePanel subscriptionId={current.id} onChanged={refreshTrainee} />
         </div>
+      )}
+
+      {showChangePlan && current && (
+        <ChangePlanModal
+          subscriptionId={current.id}
+          currentPlanId={current.planId}
+          title={`${trainee.firstName} ${trainee.lastName} · الباقة الحالية: ${current.planName}`}
+          onClose={() => setShowChangePlan(false)}
+          onDone={refreshTrainee}
+        />
       )}
 
       {showPhoto && (

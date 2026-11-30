@@ -5,7 +5,7 @@
 }
 .attGrid{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 16px;
     margin-top: 24px;
     margin-bottom: 16px;
@@ -198,5 +198,5 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px){
-    .attGrid{ grid-template-columns: 1fr; }
+    .attGrid{ grid-template-columns: minmax(0, 1fr); }
 }

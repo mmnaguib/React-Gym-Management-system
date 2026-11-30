@@ -14,6 +14,8 @@ export interface ShiftSummary {
     byMethod: MethodLine[]
     cashIn: number
     cashOut: number
+    expenses?: number      // مصروفات اتصرفت كاش من الدرج
+    expensesCount?: number
     paymentsCount: number
     salesCount: number
     refundsCount: number
@@ -99,7 +101,7 @@ export interface ShiftListResponse {
 }
 
 export interface ShiftTransaction {
-    kind: 'Payment' | 'Sale' | 'Refund'
+    kind: 'Payment' | 'Sale' | 'Refund' | 'Expense'
     id: number
     date: string
     amount: number

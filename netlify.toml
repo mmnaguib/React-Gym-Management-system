@@ -4,6 +4,20 @@
   command = "CI= npm run build"
   publish = "build"
 
+# الـ API من نفس الدومين (proxy) عشان كوكي تسجيل الدخول يتبعت
+# غيّر الرابط لو الـ API اتنقل
+[[redirects]]
+  from = "/api/*"
+  to = "https://mnaguib-002-site1.jtempurl.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/uploads/*"
+  to = "https://mnaguib-002-site1.jtempurl.com/uploads/:splat"
+  status = 200
+  force = true
+
 # أي رابط داخلي (/trainees/5 مثلًا) يفتح الـ SPA بدل 404
 [[redirects]]
   from = "/*"

@@ -5,6 +5,7 @@ import MembershipServices, { FreezeInfo } from "../services/MembershipServices";
 import { canEdit } from "../utils/Auth";
 import { dayKey } from "../utils/Paymentutils";
 import "../assets/css/memberPhoto.css";
+import { countText, DAYS } from "../utils/arabic";
 
 interface Props {
   subscriptionId: number;
@@ -91,7 +92,7 @@ const FreezePanel = ({ subscriptionId, onChanged }: Props) => {
           {!active && upcoming && <span className="frzBadge upcoming">تجميد قادم</span>}
         </h4>
         <span className="frzMeta">
-          المسموح للباقة {n(info.allowedDays)} يوم · اتستخدم {n(info.usedDays)} · باقي{" "}
+          المسموح للباقة {countText(info.allowedDays, DAYS)} · اتستخدم {n(info.usedDays)} · باقي{" "}
           {n(info.remainingDays)}
         </span>
       </div>
@@ -100,7 +101,7 @@ const FreezePanel = ({ subscriptionId, onChanged }: Props) => {
         <div className="frzHead">
           <span>
             من <strong>{fmt(current.startDate)}</strong> لحد{" "}
-            <strong>{fmt(current.endDate)}</strong> ({n(current.days)} يوم) — {current.reason}
+            <strong>{fmt(current.endDate)}</strong> ({countText(current.days, DAYS)}) — {current.reason}
           </span>
           {editable && (
             <button
@@ -157,12 +158,12 @@ const FreezePanel = ({ subscriptionId, onChanged }: Props) => {
           {exceeds && (
             <p className="frzMeta wide" style={{ color: info.canExceed ? "var(--warn)" : "var(--danger)", margin: 0 }}>
               {info.canExceed
-                ? `أكتر من المسموح للباقة (${n(info.remainingDays)} يوم) — هيتسجل بموافقتك كمدير.`
-                : `المسموح ${n(info.remainingDays)} يوم بس — الزيادة محتاجة مدير.`}
+                ? `أكتر من المسموح للباقة (${countText(info.remainingDays, DAYS)}) — هيتسجل بموافقتك كمدير.`
+                : `المسموح ${countText(info.remainingDays, DAYS)} بس — الزيادة محتاجة مدير.`}
             </p>
           )}
           <p className="frzMeta wide" style={{ margin: 0 }}>
-            الاشتراك هيتمد {n(daysNum)} يوم، والعضو مش هيقدر يسجل حضور أثناء التجميد.
+            الاشتراك هيتمد {countText(daysNum, DAYS)}، والعضو مش هيقدر يسجل حضور أثناء التجميد.
           </p>
           <div className="wide" style={{ display: "flex", gap: 8 }}>
             <button

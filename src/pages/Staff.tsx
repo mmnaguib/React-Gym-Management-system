@@ -6,6 +6,7 @@ import PermissionsMatrix from "../components/PermissionsMatrix";
 import AuditLogTable from "../components/AuditLogTable";
 import StaffServices from "../services/StaffServices";
 import { StaffRow } from "../utils/staffUtils";
+import { hasAccess } from "../utils/Auth";
 import "../assets/css/staff.css";
 
 const Staff = () => {
@@ -37,7 +38,7 @@ const Staff = () => {
       </div>
 
       <PermissionsMatrix />
-      <AuditLogTable />
+      {hasAccess("AuditLog") && <AuditLogTable />}
     </div>
   );
 };

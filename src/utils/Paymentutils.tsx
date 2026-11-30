@@ -1,4 +1,5 @@
 import { IPaymentDto } from '../services/PaymentServices'
+import { countText, DAYS } from "./arabic";
 
 export type PaymentRow = IPaymentDto & { traineeName: string; planName: string;date:string;staffName:string }
 
@@ -39,8 +40,8 @@ export const sinceText = (days: number) => {
   if (days === 0) return 'من اليوم'
   if (days === 1) return 'منذ يوم'
   if (days === 2) return 'منذ يومين'
-  if (days <= 10) return `منذ ${num(days)} أيام`
-  return `منذ ${num(days)} يوم`
+  if (days <= 10) return `منذ ${countText(days, DAYS)}`
+  return `منذ ${countText(days, DAYS)}`
 }
 
 // ---------- طرق الدفع ----------

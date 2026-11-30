@@ -32,6 +32,7 @@ import {
 } from "../utils/shiftUtils";
 import "../assets/css/captain.css";
 import "../assets/css/shifts.css";
+import { countText, OPERATIONS } from "../utils/arabic";
 
 const errMsg = (e: any, fallback: string) =>
   e?.response?.data?.message ?? fallback;
@@ -89,6 +90,12 @@ const CashFormula = ({ summary }: { summary: ShiftSummary }) => {
         <div>
           <span>− سحب / تسليم</span>
           <strong className="shNeg">{money(summary.cashOut)}</strong>
+        </div>
+      )}
+      {(summary.expenses ?? 0) > 0 && (
+        <div>
+          <span>− مصروفات من الدرج ({(summary.expensesCount ?? 0).toLocaleString("ar-EG")})</span>
+          <strong className="shNeg">{money(summary.expenses ?? 0)}</strong>
         </div>
       )}
       <div className="total">
@@ -327,7 +334,7 @@ const CurrentShiftPanel = ({ onChanged }: { onChanged: () => void }) => {
         {data.unassignedToday > 0 && (
           <div className="shAlert warn">
             <AlertTriangle size={16} />
-            سجلت النهاردة {data.unassignedToday.toLocaleString("ar-EG")} عملية
+            سجلت النهاردة {countText(data.unassignedToday, OPERATIONS)}
             من غير وردية — مش هتظهر في حساب أي درج.
           </div>
         )}
@@ -751,7 +758,9 @@ const ShiftDetailsModal = ({
                             ? "اشتراك"
                             : t.kind === "Sale"
                               ? "منتجات"
-                              : "مرتجع"}
+                              : t.kind === "Expense"
+                                ? "مصروف"
+                                : "مرتجع"}
                         </td>
                         <td className="shEllipsis" title={t.description}>
                           {t.description}
@@ -939,7 +948,7 @@ const Shifts = () => {
                     <td>
                       {money(r.revenue)}
                       <div className="shMuted">
-                        {r.transactions.toLocaleString("ar-EG")} عملية
+                        {countText(r.transactions, OPERATIONS)}
                         {r.refundsCount > 0 &&
                           ` · ${r.refundsCount.toLocaleString("ar-EG")} مرتجع`}
                       </div>

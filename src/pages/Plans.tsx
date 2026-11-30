@@ -1,73 +1,96 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import PlanServices, { IPlan } from "../services/Plan";
+import PlanServices, { IPlan, PlanDurationUnit } from "../services/Plan";
 import { toast } from "react-toastify";
 import "../assets/css/plan.css";
 import { Pencil, Power } from "lucide-react";
 import SubscriptionsTable from "../components/SubscriptionsTable";
 import { canEdit } from "../utils/Auth";
+import {
+  arNum,
+  countText,
+  DAYS,
+  durationAdjective,
+  durationText,
+  SESSIONS,
+} from "../utils/arabic";
 
-const WEEKS_PER_MONTH = 4;
-const BASE_DURATIONS = [1, 3, 6, 12];
+type SessionsMode = "unlimited" | "weekly" | "total";
 
-const n = (v: number) => v.toLocaleString("ar-EG");
+const n = (v: number) => arNum(v, 0);
 
-const durationLabel = (m: number) =>
-  m === 1 ? "شهري" : m === 12 ? "سنوي" : m === 2 ? "شهرين" : `${n(m)} شهور`;
+const unitOptions: { value: PlanDurationUnit; label: string }[] = [
+  { value: "Day", label: "يوم" },
+  { value: "Week", label: "أسبوع" },
+  { value: "Month", label: "شهر" },
+];
 
-const monthsText = (m: number) =>
-  m === 1
-    ? "شهر واحد"
-    : m === 2
-      ? "شهرين"
-      : m <= 10
-        ? `${n(m)} شهور`
-        : `${n(m)} شهرًا`;
+// اختيارات سريعة للمدة (مش إجبارية — تقدر تكتب أي مدة)
+const presets: { label: string; value: number; unit: PlanDurationUnit; sessions?: number }[] = [
+  { label: "حصة واحدة", value: 1, unit: "Day", sessions: 1 },
+  { label: "أسبوع", value: 1, unit: "Week" },
+  { label: "أسبوعان", value: 2, unit: "Week" },
+  { label: "شهر", value: 1, unit: "Month" },
+  { label: "شهران", value: 2, unit: "Month" },
+  { label: "٣ أشهر", value: 3, unit: "Month" },
+  { label: "٦ أشهر", value: 6, unit: "Month" },
+  { label: "سنة", value: 12, unit: "Month" },
+];
 
-const sessionsLabel = (w: number | null) =>
-  w === null
+const weeksOf = (value: number, unit: PlanDurationUnit) =>
+  unit === "Day" ? Math.max(1, Math.ceil(value / 7)) : unit === "Week" ? value : value * 4;
+
+const sessionsLabel = (mode: SessionsMode, weekly: number | null, total: number | null) =>
+  mode === "unlimited"
     ? "حصص غير محدودة"
-    : w === 1
-      ? "حصة واحدة أسبوعيًا"
-      : w === 2
-        ? "حصتان أسبوعيًا"
-        : `${n(w)} حصص أسبوعيًا`;
+    : mode === "weekly" && weekly
+      ? `${countText(weekly, SESSIONS)} أسبوعيًا`
+      : total === 1
+        ? "حصة واحدة"
+        : total
+          ? countText(total, SESSIONS)
+          : "";
 
 const Plans = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const [plans, setPlans] = useState<IPlan[]>([]);
   const [editingId, setEditingId] = useState<number | null>(null);
 
-  const [nameSuffix, setNameSuffix] = useState("");
+  const [name, setName] = useState("");
+  const [nameTouched, setNameTouched] = useState(false);
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
-  const [durationInMonths, setDurationInMonths] = useState("1");
-  const [sessionsPerWeek, setSessionsPerWeek] = useState(""); // فاضي = غير محدودة
+  const [durationValue, setDurationValue] = useState("1");
+  const [durationUnit, setDurationUnit] = useState<PlanDurationUnit>("Month");
+  const [sessionsMode, setSessionsMode] = useState<SessionsMode>("unlimited");
+  const [sessionsPerWeek, setSessionsPerWeek] = useState("3");
+  const [totalSessionsInput, setTotalSessionsInput] = useState("12");
   const [freezeDaysAllowed, setFreezeDaysAllowed] = useState("0");
   const [isActive, setIsActive] = useState(true);
   const [saving, setSaving] = useState(false);
   // ViewRenew: عرض الباقات وتجديد الاشتراكات بس — من غير إضافة/تعديل/إيقاف باقات
   const canManage = canEdit("Plans");
 
-  const weekly = sessionsPerWeek ? Number(sessionsPerWeek) : null;
-  const months = Number(durationInMonths);
+  const value = Math.max(1, Number(durationValue) || 1);
+  const weekly = sessionsMode === "weekly" ? Number(sessionsPerWeek) || null : null;
 
-  // الاسم يتبني تلقائيًا من الاختيارات
-  const autoName = useMemo(() => {
-    const base = `${durationLabel(months)} — ${sessionsLabel(weekly)}`;
-    const suffix = nameSuffix.trim();
-    return suffix ? `${base} (${suffix})` : base;
-  }, [months, weekly, nameSuffix]);
+  // إجمالي الحصص: أسبوعي × عدد الأسابيع، أو رقم ثابت
+  const totalSessions =
+    sessionsMode === "weekly" && weekly
+      ? weekly * weeksOf(value, durationUnit)
+      : sessionsMode === "total"
+        ? Math.max(1, Number(totalSessionsInput) || 1)
+        : null;
 
-  // إجمالي الحصص يتحسب تلقائيًا
-  const totalSessions = weekly ? weekly * WEEKS_PER_MONTH * months : null;
+  // اسم مقترح من الاختيارات — تقدر تكتب اسم تاني
+  const suggestedName = useMemo(() => {
+    if (totalSessions === 1 && durationUnit === "Day" && value === 1) return "حصة واحدة";
+    const s = sessionsLabel(sessionsMode, weekly, totalSessions);
+    return `${durationAdjective(value, durationUnit)} — ${s}`;
+  }, [value, durationUnit, sessionsMode, weekly, totalSessions]);
 
-  const durationOptions = useMemo(
-    () =>
-      BASE_DURATIONS.includes(months)
-        ? BASE_DURATIONS
-        : [...BASE_DURATIONS, months].sort((a, b) => a - b),
-    [months],
-  );
+  useEffect(() => {
+    if (!nameTouched) setName(suggestedName);
+  }, [suggestedName, nameTouched]);
 
   const getPlans = async () => {
     try {
@@ -83,22 +106,46 @@ const Plans = () => {
 
   const resetForm = () => {
     setEditingId(null);
-    setNameSuffix("");
+    setName("");
+    setNameTouched(false);
     setDescription("");
     setPrice("");
-    setDurationInMonths("1");
-    setSessionsPerWeek("");
+    setDurationValue("1");
+    setDurationUnit("Month");
+    setSessionsMode("unlimited");
+    setSessionsPerWeek("3");
+    setTotalSessionsInput("12");
     setFreezeDaysAllowed("0");
     setIsActive(true);
   };
 
+  const applyPreset = (p: (typeof presets)[number]) => {
+    setDurationValue(String(p.value));
+    setDurationUnit(p.unit);
+    if (p.sessions) {
+      setSessionsMode("total");
+      setTotalSessionsInput(String(p.sessions));
+      setFreezeDaysAllowed("0");
+    } else if (sessionsMode === "total" && totalSessionsInput === "1") {
+      setSessionsMode("unlimited");
+    }
+  };
+
   const startEdit = (p: IPlan) => {
     setEditingId(p.id ?? null);
-    setNameSuffix("");
+    setName(p.name);
+    setNameTouched(true); // الاسم الحالي يفضل زي ما هو
     setDescription(p.description ?? "");
     setPrice(String(p.price));
-    setDurationInMonths(String(p.durationInMonths));
-    setSessionsPerWeek(p.sessionsPerWeek ? String(p.sessionsPerWeek) : "");
+    setDurationValue(String(p.durationInMonths));
+    setDurationUnit((p.durationUnit as PlanDurationUnit) || "Month");
+    if (p.sessionsPerWeek) {
+      setSessionsMode("weekly");
+      setSessionsPerWeek(String(p.sessionsPerWeek));
+    } else if (p.totalSessions) {
+      setSessionsMode("total");
+      setTotalSessionsInput(String(p.totalSessions));
+    } else setSessionsMode("unlimited");
     setFreezeDaysAllowed(String(p.freezeDaysAllowed));
     setIsActive(p.isActive);
     formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -106,24 +153,27 @@ const Plans = () => {
 
   const savePlan = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!name.trim()) return toast.error("اكتب اسم الباقة");
+    if (!(Number(price) >= 0) || price === "") return toast.error("اكتب السعر");
     setSaving(true);
     try {
       const data: IPlan = {
-        name: autoName,
+        name: name.trim(),
         description: description.trim() || undefined,
         price: Number(price),
-        durationInMonths: months,
+        durationInMonths: value,
+        durationUnit,
         sessionsPerWeek: weekly,
         totalSessions,
         freezeDaysAllowed: Number(freezeDaysAllowed) || 0,
         isActive,
       };
       const res = editingId
-        ? await PlanServices.updatePlan(editingId, data) // عدّل الاسم لو مختلف عندك
+        ? await PlanServices.updatePlan(editingId, data)
         : await PlanServices.createPlan(data);
       toast.success(
         res?.data?.message ??
-          (editingId ? "تم تعديل الباقة" : "تم إضافة الباقة"),
+          (editingId ? "تم تعديل الباقة" : "تمت إضافة الباقة"),
       );
       resetForm();
       getPlans();
@@ -186,17 +236,21 @@ const Plans = () => {
                   {n(p.price)} <small>ج.م</small>
                 </div>
                 <ul className="plan-details">
-                  <li>المدة: {monthsText(p.durationInMonths)}</li>
+                  <li>
+                    المدة: {durationText(p.durationInMonths, p.durationUnit || "Month")}
+                  </li>
                   <li>
                     الحصص:{" "}
                     {p.totalSessions
-                      ? `${n(p.totalSessions)} حصة (${n(p.sessionsPerWeek ?? 0)} أسبوعيًا)`
+                      ? `${countText(p.totalSessions, SESSIONS)}${
+                          p.sessionsPerWeek ? ` (${n(p.sessionsPerWeek)} أسبوعيًا)` : ""
+                        }`
                       : "غير محدودة"}
                   </li>
                   <li>
                     التجميد:{" "}
                     {p.freezeDaysAllowed > 0
-                      ? `حتى ${n(p.freezeDaysAllowed)} يوم`
+                      ? `حتى ${countText(p.freezeDaysAllowed, DAYS)}`
                       : "غير متاح"}
                   </li>
                   {p.description && <li>{p.description}</li>}
@@ -240,82 +294,142 @@ const Plans = () => {
             <h2>{editingId ? "تعديل الباقة" : "باقة جديدة"}</h2>
 
             <div className="field">
-              <label htmlFor="autoName">اسم الباقة (تلقائي)</label>
+              <label>اختيار سريع</label>
+              <div className="plan-presets">
+                {presets.map((p) => {
+                  const on =
+                    value === p.value &&
+                    durationUnit === p.unit &&
+                    (!p.sessions || (sessionsMode === "total" && totalSessions === p.sessions));
+                  return (
+                    <button
+                      key={p.label}
+                      type="button"
+                      className={on ? "chip chip-on" : "chip"}
+                      onClick={() => applyPreset(p)}
+                    >
+                      {p.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="field-row">
+              <div className="field">
+                <label htmlFor="durValue">المدة</label>
+                <input
+                  id="durValue"
+                  type="number"
+                  min={1}
+                  max={durationUnit === "Day" ? 366 : durationUnit === "Week" ? 104 : 36}
+                  value={durationValue}
+                  onChange={(e) => setDurationValue(e.target.value)}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="durUnit">الوحدة</label>
+                <select
+                  id="durUnit"
+                  value={durationUnit}
+                  onChange={(e) => setDurationUnit(e.target.value as PlanDurationUnit)}
+                >
+                  {unitOptions.map((u) => (
+                    <option key={u.value} value={u.value}>
+                      {u.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <p className="plan-hint">= {durationText(value, durationUnit)}</p>
+
+            <div className="field-row">
+              <div className="field">
+                <label htmlFor="sMode">الحصص</label>
+                <select
+                  id="sMode"
+                  value={sessionsMode}
+                  onChange={(e) => setSessionsMode(e.target.value as SessionsMode)}
+                >
+                  <option value="unlimited">غير محدودة</option>
+                  <option value="weekly">عدد في الأسبوع</option>
+                  <option value="total">عدد ثابت (مثلاً حصة واحدة)</option>
+                </select>
+              </div>
+              {sessionsMode === "weekly" && (
+                <div className="field">
+                  <label htmlFor="weekly">حصص في الأسبوع</label>
+                  <select
+                    id="weekly"
+                    value={sessionsPerWeek}
+                    onChange={(e) => setSessionsPerWeek(e.target.value)}
+                  >
+                    {[1, 2, 3, 4, 5, 6, 7].map((v) => (
+                      <option key={v} value={v}>
+                        {n(v)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+              {sessionsMode === "total" && (
+                <div className="field">
+                  <label htmlFor="total">عدد الحصص</label>
+                  <input
+                    id="total"
+                    type="number"
+                    min={1}
+                    max={1000}
+                    value={totalSessionsInput}
+                    onChange={(e) => setTotalSessionsInput(e.target.value)}
+                  />
+                </div>
+              )}
+            </div>
+            {totalSessions != null && (
+              <p className="plan-hint">
+                الإجمالي: {countText(totalSessions, SESSIONS)}
+                {sessionsMode === "weekly" ? " (تقريبًا حسب عدد الأسابيع)" : ""}
+              </p>
+            )}
+
+            <div className="field">
+              <label htmlFor="planName">اسم الباقة</label>
               <input
-                id="autoName"
+                id="planName"
                 type="text"
-                readOnly
-                className="readonly"
-                value={autoName}
+                maxLength={100}
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  setNameTouched(true);
+                }}
               />
+              {nameTouched && name !== suggestedName && (
+                <button
+                  type="button"
+                  className="link-btn"
+                  onClick={() => {
+                    setName(suggestedName);
+                    setNameTouched(false);
+                  }}
+                >
+                  استخدم الاسم المقترح: {suggestedName}
+                </button>
+              )}
             </div>
 
             <div className="field">
-              <label htmlFor="suffix">تسمية إضافية (اختياري)</label>
+              <label htmlFor="price">السعر (ج.م)</label>
               <input
-                id="suffix"
-                type="text"
-                maxLength={30}
-                placeholder="مثال: VIP"
-                value={nameSuffix}
-                onChange={(e) => setNameSuffix(e.target.value)}
+                id="price"
+                type="number"
+                min={0}
+                required
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
               />
-            </div>
-
-            <div className="field-row">
-              <div className="field">
-                <label htmlFor="duration">المدة</label>
-                <select
-                  id="duration"
-                  value={durationInMonths}
-                  onChange={(e) => setDurationInMonths(e.target.value)}
-                >
-                  {durationOptions.map((m) => (
-                    <option key={m} value={m}>
-                      {monthsText(m)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="field">
-                <label htmlFor="price">السعر (ج.م)</label>
-                <input
-                  id="price"
-                  type="number"
-                  min={0}
-                  required
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="field-row">
-              <div className="field">
-                <label htmlFor="weekly">حصص في الأسبوع</label>
-                <select
-                  id="weekly"
-                  value={sessionsPerWeek}
-                  onChange={(e) => setSessionsPerWeek(e.target.value)}
-                >
-                  <option value="">غير محدودة</option>
-                  {[1, 2, 3, 4, 5, 6, 7].map((v) => (
-                    <option key={v} value={v}>
-                      {n(v)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="field">
-                <label htmlFor="total">إجمالي الحصص</label>
-                <input
-                  id="total"
-                  type="text"
-                  readOnly
-                  className="readonly"
-                  value={totalSessions ? n(totalSessions) : "غير محدودة"}
-                />
-              </div>
             </div>
 
             <div className="field">

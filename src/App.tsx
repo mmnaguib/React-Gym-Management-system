@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Shifts from "./pages/Shifts";
 import FollowUps from "./pages/FollowUps";
 import SessionWatcher from "./components/SessionWatcher";
+import ArabicDigits from "./components/ArabicDigits";
 import Dashboard from "./pages/Dashboard";
 import { ToastContainer } from "react-toastify";
 import Settings from "./pages/Settings";
@@ -35,6 +36,9 @@ import ChatInbox from "./pages/ChatInbox";
 import Machines from "./pages/Machines";
 import SalaryManagement from "./pages/Salaries";
 import Products from "./pages/Products";
+import Offers from "./pages/Offers";
+import AuditLog from "./pages/AuditLog";
+import Leads from "./pages/Leads";
 const Fallback = () => {
   const role = getRawRole();
   return <Navigate to={role ? roleHomePath(role) : "/"} replace />;
@@ -114,7 +118,7 @@ function App() {
             <Route
               path="/shifts"
               element={
-                <ModuleGate module="Payments">
+                <ModuleGate module="Shifts">
                   <Shifts />
                 </ModuleGate>
               }
@@ -138,7 +142,7 @@ function App() {
             <Route
               path="/salaries"
               element={
-                <ModuleGate module="StaffPermissions">
+                <ModuleGate module="Salaries">
                   <SalaryManagement />
                 </ModuleGate>
               }
@@ -146,7 +150,7 @@ function App() {
             <Route
               path="/products"
               element={
-                <ModuleGate module="StaffPermissions">
+                <ModuleGate module="Products">
                   <Products />
                 </ModuleGate>
               }
@@ -162,7 +166,7 @@ function App() {
             <Route
               path="/machines"
               element={
-                <ModuleGate module="StaffPermissions">
+                <ModuleGate module="Machines">
                   <Machines />
                 </ModuleGate>
               }
@@ -210,7 +214,7 @@ function App() {
             <Route
               path="/follow-ups"
               element={
-                <ModuleGate module="Trainees">
+                <ModuleGate module="FollowUps">
                   <FollowUps />
                 </ModuleGate>
               }
@@ -220,6 +224,30 @@ function App() {
               element={
                 <ModuleGate module="Plans">
                   <Renewals />
+                </ModuleGate>
+              }
+            />
+            <Route
+              path="/offers"
+              element={
+                <ModuleGate module="Offers">
+                  <Offers />
+                </ModuleGate>
+              }
+            />
+            <Route
+              path="/leads"
+              element={
+                <ModuleGate module="Leads">
+                  <Leads />
+                </ModuleGate>
+              }
+            />
+            <Route
+              path="/audit-log"
+              element={
+                <ModuleGate module="AuditLog">
+                  <AuditLog />
                 </ModuleGate>
               }
             />
@@ -238,6 +266,7 @@ function App() {
       </Routes>
       <ToastContainer />
       <SessionWatcher />
+      <ArabicDigits />
     </>
   );
 }

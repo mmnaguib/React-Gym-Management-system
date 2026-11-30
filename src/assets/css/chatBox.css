@@ -456,7 +456,7 @@
 /* ---------- قائمة المحادثات (Inbox) ---------- */
 .chatInboxPage {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 20px;
   padding: 24px;
   max-width: 1180px;
@@ -645,7 +645,7 @@
 
 @media (max-width: 860px) {
   .chatInboxPage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
     padding: 16px;
   }

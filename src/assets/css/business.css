@@ -415,7 +415,7 @@ a.bizStat:hover {
 }
 .bizBarRow {
   display: grid;
-  grid-template-columns: 130px 1fr auto;
+  grid-template-columns: 130px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   font-size: 14px;
@@ -469,7 +469,7 @@ a.bizStat:hover {
 }
 .bizModalGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
 }
 .bizModalGrid .full {
@@ -512,7 +512,7 @@ a.bizStat:hover {
 /* ---------- dashboard grid ---------- */
 .bizGrid2 {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -538,10 +538,10 @@ a.bizStat:hover {
 
 @media (max-width: 900px) {
   .bizGrid2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .bizBarRow {
-    grid-template-columns: 100px 1fr auto;
+    grid-template-columns: 100px minmax(0, 1fr) auto;
   }
 }
 @media (max-width: 560px) {
@@ -559,7 +559,7 @@ a.bizStat:hover {
     grid-column: 1 / -1;
   }
   .bizModalGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .bizHeader h1 {
     font-size: 22px;

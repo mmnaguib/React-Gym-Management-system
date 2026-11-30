@@ -4,6 +4,7 @@ interface Props {
   from: string;
   to: string;
   groupBy: GroupBy;
+  showGroupBy?: boolean;
   onFromChange: (v: string) => void;
   onToChange: (v: string) => void;
   onGroupByChange: (v: GroupBy) => void;
@@ -15,6 +16,7 @@ const ReportsFilters = ({
   from,
   to,
   groupBy,
+  showGroupBy = true,
   onFromChange,
   onToChange,
   onGroupByChange,
@@ -40,6 +42,7 @@ const ReportsFilters = ({
             onChange={(e) => onToChange(e.target.value)}
           />
         </div>
+        {showGroupBy && (
         <div className="repField">
           <label>التجميع</label>
           <select
@@ -53,6 +56,7 @@ const ReportsFilters = ({
             ))}
           </select>
         </div>
+        )}
         <button
           type="button"
           className="repApplyBtn"

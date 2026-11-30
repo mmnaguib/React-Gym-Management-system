@@ -8,6 +8,7 @@ import { useSettings } from "../context/SettingsContext";
 import { renewalMessage, whatsAppLink } from "../utils/whatsapp";
 import { hasAccess } from "../utils/Auth";
 import "../assets/css/business.css";
+import { countText, DAYS } from "../utils/arabic";
 
 type Filter = "soon" | "expired" | "all";
 
@@ -17,11 +18,11 @@ const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("ar-EG", { day: "numeric", month: "long" });
 
 const statusOf = (d: number) => {
-  if (d < 0) return { text: `منتهي من ${num(Math.abs(d))} يوم`, cls: "danger" };
+  if (d < 0) return { text: `منتهي من ${countText(Math.abs(d), DAYS)}`, cls: "danger" };
   if (d === 0) return { text: "ينتهي النهارده", cls: "danger" };
   if (d === 1) return { text: "ينتهي بكرة", cls: "warn" };
-  if (d <= 10) return { text: `فاضل ${num(d)} أيام`, cls: d <= 3 ? "warn" : "info" };
-  return { text: `فاضل ${num(d)} يوم`, cls: "info" };
+  if (d <= 10) return { text: `فاضل ${countText(d, DAYS)}`, cls: d <= 3 ? "warn" : "info" };
+  return { text: `فاضل ${countText(d, DAYS)}`, cls: "info" };
 };
 
 const Renewals = () => {
@@ -69,7 +70,7 @@ const Renewals = () => {
             <select id="rnDays" value={reminderDays} onChange={(e) => setDays(Number(e.target.value))}>
               {[3, 7, 14, 30].map((d) => (
                 <option key={d} value={d}>
-                  {num(d)} أيام
+                  {countText(d, DAYS)}
                 </option>
               ))}
               {![3, 7, 14, 30].includes(reminderDays) && <option value={reminderDays}>{num(reminderDays)} أيام</option>}

@@ -10,6 +10,7 @@ import {
   shiftTime,
 } from "../utils/shiftUtils";
 import "../assets/css/shifts.css";
+import { countText, OPERATIONS } from "../utils/arabic";
 
 interface Props {
   // يتغير بعد أي عملية عشان الأرقام تتحدث
@@ -45,7 +46,7 @@ const ShiftStatusBar = ({ refreshKey }: Props) => {
           مفيش وردية مفتوحة باسمك — العمليات اللي هتسجلها مش هتتحسب على أي
           درج.
           {data.unassignedToday > 0 &&
-            ` (${data.unassignedToday.toLocaleString("ar-EG")} عملية النهاردة من غير وردية)`}
+            ` (${countText(data.unassignedToday, OPERATIONS)} النهاردة من غير وردية)`}
         </span>
         <button
           type="button"

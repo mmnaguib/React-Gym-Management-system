@@ -1,3 +1,4 @@
+import { countText, MINUTES } from "./arabic";
 // التواريخ جاية من السيرفر بالتوقيت المحلي (DateTime.Now) من غير Z
 
 export const shiftTime = (iso: string) =>
@@ -13,7 +14,7 @@ export const durationText = (fromIso: string, toIso?: string | null) => {
     const m = durationMinutes(fromIso, toIso)
     const h = Math.floor(m / 60)
     const r = m % 60
-    if (h === 0) return `${r.toLocaleString('ar-EG')} دقيقة`
+    if (h === 0) return `${countText(r, MINUTES)}`
     return r === 0
         ? `${h.toLocaleString('ar-EG')} ساعة`
         : `${h.toLocaleString('ar-EG')} س ${r.toLocaleString('ar-EG')} د`

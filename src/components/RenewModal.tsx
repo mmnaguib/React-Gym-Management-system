@@ -2,6 +2,7 @@ import { FormEvent, useState } from "react";
 import { toast } from "react-toastify";
 import SubscrioptionServices, { RenewalRow } from "../services/Subscrioption";
 import { methodOptions } from "../utils/Paymentutils";
+import { toastWithReceipt } from "../utils/receiptToast";
 import "../assets/css/business.css";
 
 interface Props {
@@ -14,8 +15,10 @@ const num = (n: number) => n.toLocaleString("ar-EG", { maximumFractionDigits: 2 
 
 // تجديد اشتراك بنفس الباقة + تسجيل دفعة اختيارية مع التجديد
 const RenewModal = ({ row, onClose, onDone }: Props) => {
-  const [price, setPrice] = useState(row.planPrice);
-  const [payment, setPayment] = useState(row.planPrice);
+  // السعر الافتراضي = سعر الباقة بعد العرض الشغال (لو فيه)
+  const startPrice = row.offerPrice ?? row.planPrice;
+  const [price, setPrice] = useState(startPrice);
+  const [payment, setPayment] = useState(startPrice);
   const [method, setMethod] = useState("Cash");
   const [saving, setSaving] = useState(false);
 
@@ -27,12 +30,12 @@ const RenewModal = ({ row, onClose, onDone }: Props) => {
     if (payment < 0 || payment > price) return toast.error("المبلغ المدفوع أكبر من سعر الاشتراك");
     setSaving(true);
     try {
-      await SubscrioptionServices.renew(row.subscriptionId, {
+      const res = await SubscrioptionServices.renew(row.subscriptionId, {
         initialPayment: payment,
         paymentMethod: payment > 0 ? method : null,
         discountedPrice: price !== row.planPrice ? price : null,
       });
-      toast.success(`تم تجديد اشتراك ${row.traineeName}`);
+      toastWithReceipt(`تم تجديد اشتراك ${row.traineeName}`, res?.paymentId);
       onDone();
     } catch (err: any) {
       toast.error(err?.response?.data?.message ?? "تعذر التجديد");
@@ -48,6 +51,12 @@ const RenewModal = ({ row, onClose, onDone }: Props) => {
         <p className="modalSub">
           {row.traineeName} · باقة {row.planName}
         </p>
+
+        {row.offerPrice != null && (
+          <div className="bizBadge success" style={{ alignSelf: "flex-start" }}>
+            عرض شغال{row.offerName ? `: ${row.offerName}` : ""} — {num(row.offerPrice)} ج.م بدل {num(row.planPrice)}
+          </div>
+        )}
 
         {row.remaining > 0 && (
           <div className="bizBadge warn" style={{ alignSelf: "flex-start" }}>

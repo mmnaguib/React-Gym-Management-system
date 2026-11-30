@@ -1,5 +1,6 @@
 import { CSSProperties, useMemo, useState } from "react";
-import { Download, Undo2 } from "lucide-react";
+import { printPaymentReceipt, printSaleReceipt } from "../utils/receiptUtils";
+import { Download, Undo2, Printer } from "lucide-react";
 import {
   LedgerItem,
   RevenueSource,
@@ -11,6 +12,7 @@ import {
 } from "../utils/revenueUtils";
 import "../assets/css/revenue.css";
 import "../assets/css/shifts.css";
+import { countText, OPERATIONS } from "../utils/arabic";
 
 interface Props {
   items: LedgerItem[];
@@ -231,19 +233,19 @@ const RevenueLedger = ({
               <th>المبلغ</th>
               <th>الطريقة</th>
               <th>الموظف</th>
-              {onRefund && <th></th>}
+              <th></th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={onRefund ? 8 : 7} className="revEmpty">
+                <td colSpan={8} className="revEmpty">
                   جاري التحميل...
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
-                <td colSpan={onRefund ? 8 : 7} className="revEmpty">
+                <td colSpan={8} className="revEmpty">
                   مفيش إيرادات مطابقة في الفترة دي
                 </td>
               </tr>
@@ -284,9 +286,23 @@ const RevenueLedger = ({
                     <td className="revAmount">{money(i.amount)}</td>
                     <td className="revMuted">{i.methodLabel}</td>
                     <td className="revMuted">{i.staffName || "—"}</td>
-                    {onRefund && (
-                      <td>
-                        {refundable && (
+                    <td style={{ whiteSpace: "nowrap" }}>
+                      {!i.isRefund && (
+                        <button
+                          type="button"
+                          className="revRowBtn"
+                          title="طباعة إيصال الاستلام"
+                          aria-label={`إيصال ${i.description}`}
+                          onClick={() =>
+                            i.source === "Product"
+                              ? printSaleReceipt(i.refId)
+                              : printPaymentReceipt(i.refId)
+                          }
+                        >
+                          <Printer size={14} />
+                        </button>
+                      )}
+                        {onRefund && refundable && (
                           <button
                             type="button"
                             className="revRowBtn"
@@ -297,8 +313,7 @@ const RevenueLedger = ({
                             <Undo2 size={14} />
                           </button>
                         )}
-                      </td>
-                    )}
+                    </td>
                   </tr>
                 );
               })
@@ -309,7 +324,7 @@ const RevenueLedger = ({
 
       <div className="revLedgerFoot">
         <span>
-          {filtered.length.toLocaleString("ar-EG")} عملية — الإجمالي حسب الفلتر:{" "}
+          {countText(filtered.length, OPERATIONS)} — الإجمالي حسب الفلتر:{" "}
           <strong>{money(total)}</strong>
           {refundsTotal > 0 && (
             <span style={{ marginInlineStart: 12, color: "var(--danger)" }}>

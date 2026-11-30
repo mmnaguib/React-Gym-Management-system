@@ -8,12 +8,14 @@ import {
   RevenueReport as RevenueReportData,
 } from "../utils/reportUtils";
 import { money, pct, revenueSources, sourceMeta } from "../utils/revenueUtils";
+import { ExportSheet } from "../utils/exportUtils";
 import "../assets/css/revenue.css";
 
 interface Props {
   from: string;
   to: string;
   groupBy?: GroupBy;
+  onExportData?: (sheets: ExportSheet[]) => void;
 }
 
 const pointKey = {
@@ -22,7 +24,7 @@ const pointKey = {
   Product: "product",
 } as const;
 
-const RevenueReport = ({ from, to, groupBy = "daily" }: Props) => {
+const RevenueReport = ({ from, to, groupBy = "daily", onExportData }: Props) => {
   const [data, setData] = useState<RevenueReportData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -39,6 +41,56 @@ const RevenueReport = ({ from, to, groupBy = "daily" }: Props) => {
       active = false;
     };
   }, [from, to, groupBy]);
+
+  useEffect(() => {
+    if (!data || !onExportData) return;
+    onExportData([
+      {
+        name: "ملخص",
+        columns: ["البند", "القيمة (ج.م)", "عدد العمليات", "الفترة السابقة", "النمو %"],
+        rows: [
+          ["إجمالي الإيراد", data.totalRevenue, data.paymentsCount, data.previousRevenue, data.growth],
+          ...data.bySource.map((s) => [
+            s.label,
+            s.amount,
+            s.count,
+            s.previousAmount ?? 0,
+            s.growth ?? 0,
+          ]),
+          ["متوسط العملية", data.averagePayment, "", "", ""],
+        ],
+      },
+      {
+        name: "حسب الفترة",
+        columns: ["الفترة", "الإجمالي", "اشتراكات جديدة", "تجديدات", "منتجات"],
+        rows: data.points.map((p) => [
+          p.label,
+          p.amount,
+          p.newSubscription ?? 0,
+          p.renewal ?? 0,
+          p.product ?? 0,
+        ]),
+      },
+      {
+        name: "طرق الدفع",
+        columns: ["الطريقة", "المبلغ", "النسبة %"],
+        rows: data.byMethod.map((m) => [m.method, m.amount, m.percent]),
+      },
+      {
+        name: "حسب الباقة",
+        columns: ["الباقة", "جديدة", "مجددة", "قيمة التعاقد"],
+        rows: data.byPlan.map((p) => [p.planName, p.newCount, p.renewedCount, p.revenue]),
+      },
+      {
+        name: "المنتجات",
+        columns: ["المنتج", "الكمية", "المبيعات", "الربح"],
+        rows: [
+          ...data.products.top.map((p) => [p.name, p.quantity, p.revenue, p.profit]),
+          ["الإجمالي", "", data.products.revenue, data.products.grossProfit],
+        ],
+      },
+    ]);
+  }, [data, onExportData]);
 
   if (loading) return <div className="repCard">جاري التحميل...</div>;
   if (error || !data)

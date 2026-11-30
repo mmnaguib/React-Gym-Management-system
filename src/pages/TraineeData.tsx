@@ -8,6 +8,7 @@ import PlanServices, { IPlan } from "../services/Plan";
 import { useSettings } from "../context/SettingsContext";
 import { getStatus, PAGE_SIZE, TraineeRow } from "../utils/TraineeUtils";
 import "../assets/css/trainee.css";
+import ImportTraineesModal from "../components/ExportDataFromExcel";
 
 const Members = () => {
   const { settings } = useSettings();
@@ -23,6 +24,7 @@ const Members = () => {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   const searchBox = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -71,7 +73,7 @@ const Members = () => {
     return () => {
       active = false;
     };
-  }, [debouncedSearch, planId, status, page]);
+  }, [debouncedSearch, planId, status, page, reloadKey]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const pageNumbers = () => {
@@ -86,10 +88,21 @@ const Members = () => {
     <div className="membersPage">
       <div className="memHeader">
         <PageTitle title="العملاء" desc="" />
-        <Link className="memPrimaryBtn" to="/trainees/new">
-          <Plus size={16} />
-          عميل جديد
-        </Link>
+        <div style={{ display: "flex", gap: "4px" }}>
+          <Link className="memPrimaryBtn" to="/trainees/new">
+            <Plus size={16} />
+            عميل جديد
+          </Link>
+          <ImportTraineesModal
+            onSuccess={() => {
+              // نحدّث القايمة والباقات (الاستيراد ممكن يعمل باقات جديدة)
+              setReloadKey((k) => k + 1);
+              PlanServices.getPlans(true)
+                .then(setPlans)
+                .catch(() => undefined);
+            }}
+          />
+        </div>
       </div>
 
       <div className="memCard">
@@ -179,7 +192,7 @@ const Members = () => {
           </div>
           {/* <span className='memCount'>
             عرض {from.toLocaleString('ar-EG')}–{to.toLocaleString('ar-EG')} من{' '}
-            {total.toLocaleString('ar-EG')} عميل
+            {countText(total, MEMBERS)}
           </span> */}
         </div>
       </div>

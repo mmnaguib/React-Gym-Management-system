@@ -137,7 +137,7 @@
 /* ---------- grid ---------- */
 .mdGrid{
     display: grid;
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 300px minmax(0, 1fr);
     gap: 16px;
     align-items: start;
 }
@@ -213,7 +213,7 @@
 .calendarNav:hover{ background-color: var(--primary-soft); }
 .calendarWeekHeader{
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 6px;
     margin-bottom: 6px;
 }
@@ -225,7 +225,7 @@
 }
 .calendarGrid{
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 6px;
 }
 .calendarGrid.loadingDim{ opacity: .5; }
@@ -312,7 +312,7 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px){
-    .mdGrid{ grid-template-columns: 1fr; }
+    .mdGrid{ grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 500px){
     .mdTabs{ overflow-x: auto; }

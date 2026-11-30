@@ -1,15 +1,25 @@
 import axiosInstance from "./axiosInstance";
+export type PlanDurationUnit = "Day" | "Week" | "Month";
+
 export interface IPlan {
     id?: number;
     name: string;
     description?: string;
     price: number;
+    // عدد وحدات المدة (الاسم القديم) + الوحدة: يوم/أسبوع/شهر
     durationInMonths: number;
+    durationUnit?: PlanDurationUnit;
     sessionsPerWeek: number | null;
     totalSessions: number | null;
     freezeDaysAllowed: number;
     isActive: boolean;
+    // العرض الشغال النهارده (لو فيه) — السعر بعد الخصم
+    offerPrice?: number | null;
+    offer?: { id: number; name: string; discountLabel: string; discount: number; endDate: string } | null;
 }
+
+// السعر اللي العميل هيدفعه النهارده (بعد العرض لو فيه)
+export const effectivePrice = (p: Pick<IPlan, "price" | "offerPrice">) => p.offerPrice ?? p.price;
 const PlanServices = {
 
     getPlans: async (includeInactive = false) => {

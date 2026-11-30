@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import StaffServices from "../services/StaffServices";
 import { AuditLogRow, formatTime } from "../utils/staffUtils";
 
@@ -15,7 +16,10 @@ const AuditLogTable = () => {
 
   return (
     <div className="stfCard">
-      <h3>سجل العمليات</h3>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <h3>آخر العمليات</h3>
+        <Link to="/audit-log">عرض السجل كامل ←</Link>
+      </div>
       <div className="stfTableWrap">
         <table className="stfTable">
           <thead>

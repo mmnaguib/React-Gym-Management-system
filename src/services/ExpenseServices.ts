@@ -7,6 +7,10 @@ export interface Expense {
   amount: number;
   notes: string | null;
   staffName: string;
+  paymentMethod: string;
+  cashShiftId: number | null;
+  // اتصرف من وردية اتقفلت → المبلغ والطريقة ثابتين
+  locked: boolean;
 }
 
 export interface ExpenseForm {
@@ -14,6 +18,9 @@ export interface ExpenseForm {
   category: string;
   amount: number;
   notes: string;
+  paymentMethod: string;
+  // الكاش اتصرف من درج الوردية المفتوحة
+  fromDrawer: boolean;
 }
 
 const ExpenseServices = {
@@ -24,6 +31,10 @@ const ExpenseServices = {
   getCategories: async (): Promise<string[]> => {
     const res = await axiosInstance.get("expenses/categories");
     return res.data;
+  },
+  updateCategories: async (categories: string[]): Promise<string[]> => {
+    const res = await axiosInstance.put("expenses/categories", { categories });
+    return res.data.categories;
   },
   create: async (data: ExpenseForm) => {
     const res = await axiosInstance.post("expenses", data);

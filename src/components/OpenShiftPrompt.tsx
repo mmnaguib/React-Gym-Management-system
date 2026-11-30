@@ -22,7 +22,7 @@ import "../assets/css/shifts.css";
  * رصيد البداية مكتوب جاهز من آخر وردية، فلو الدرج مظبوط بيدوس "فتح" وخلاص.
  */
 const OpenShiftPrompt = () => {
-  const eligible = getRawRole() === "staff" && hasAccess("Payments");
+  const eligible = getRawRole() === "staff" && hasAccess("Shifts");
 
   const [open, setOpen] = useState(false);
   const [required, setRequired] = useState(false); // جاي من عملية اترفضت

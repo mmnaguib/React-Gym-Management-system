@@ -1,4 +1,5 @@
 import { FormEvent, useState } from "react";
+import { toastWithReceipt } from "../utils/receiptToast";
 import PaymentServices from "../services/PaymentServices";
 import { methodOptions } from "../utils/Paymentutils";
 import { num, SubscriptionRow } from "../utils/TraineeDetailUtils";
@@ -38,18 +39,19 @@ const QuickPaymentPanel = ({
 
     try {
       setSaving(true);
-      await PaymentServices.savePayment({
+      const res = await PaymentServices.savePayment({
         subscriptionId: subscription.id,
         amount: value,
         paymentMethod: method,
         notes: note.trim(),
       });
+      toastWithReceipt("تم تسجيل الدفعة", res?.data?.id);
       onSaved();
       onClose();
     } catch (err: any) {
       const data = err?.response?.data;
       setError(
-        typeof data === "string" && data ? data : "حدث خطأ أثناء حفظ الدفعة",
+        typeof data === "string" && data ? data : data?.message ?? "حدث خطأ أثناء حفظ الدفعة",
       );
     } finally {
       setSaving(false);

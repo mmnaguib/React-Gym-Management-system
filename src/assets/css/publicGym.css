@@ -331,7 +331,7 @@
 /* ---------- contact / footer ---------- */
 .pgContact {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 32px;
   align-items: start;
   padding: 36px;
@@ -397,7 +397,7 @@
     display: none;
   }
   .pgContact {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 24px;
   }
 }
@@ -407,5 +407,275 @@
   .pgContactList a,
   .pgFloatWa {
     transition: none;
+  }
+}
+
+/* ============ التصميم الجديد للصفحة العامة ============ */
+.pgBtn.sm {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+button.pgBtn {
+  cursor: pointer;
+}
+.pgNotice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: var(--warn-bg, #fff7e6);
+  color: var(--warn, #b26a00);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pgOfferBar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: -28px clamp(16px, 5vw, 64px) 0;
+  position: relative;
+  z-index: 2;
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 65%, #000));
+  color: #fff;
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.pgOfferBar > div {
+  flex: 1;
+  min-width: 220px;
+  line-height: 1.7;
+}
+.pgFeatures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  padding: 40px clamp(16px, 5vw, 64px) 0;
+}
+.pgFeatures > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background-color: #fff;
+}
+.pgFeatures svg {
+  color: var(--primary);
+}
+.pgFeatures span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.pgPlan.offer {
+  border: 2px solid var(--primary);
+}
+.pgPlanTag.offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--danger, #e5484d);
+}
+.pgOldPrice {
+  margin-top: -10px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: line-through;
+}
+.pgPlanActions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+.pgPlanActions .pgBtn {
+  flex: 1;
+  margin-top: 0;
+}
+.pgIconBtn {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  color: #25d366;
+  background-color: #fff;
+}
+.pgSingle {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  border-radius: 18px;
+  border: 1.5px dashed var(--primary);
+  background-color: var(--primary-soft);
+}
+.pgSingle > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pgSingle span {
+  color: var(--muted);
+}
+.pgScheduleWrap {
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background-color: #fff;
+  max-width: 760px;
+}
+.pgSchedule {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 15px;
+}
+.pgSchedule th,
+.pgSchedule td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.pgSchedule th {
+  background-color: var(--bg);
+  font-size: 14px;
+}
+.pgSchedule tr:last-child td {
+  border-bottom: none;
+}
+.pgSchedule tr.off td {
+  color: var(--muted);
+  background-color: var(--bg);
+}
+.pgJoin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 36px;
+  align-items: start;
+}
+.pgJoinText h2 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 36px);
+}
+.pgJoinText p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.pgJoinText ul {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pgJoinText li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pgJoinText li svg {
+  color: var(--primary);
+}
+.pgJoinForm,
+.pgJoinDone {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border-radius: 22px;
+  background-color: #fff;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(15, 17, 35, 0.06);
+}
+.pgJoinDone {
+  align-items: center;
+  text-align: center;
+}
+.pgJoinDone svg {
+  color: var(--primary);
+}
+.pgJoinForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.pgJoinForm input,
+.pgJoinForm select,
+.pgJoinForm textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: #fff;
+}
+.pgJoinForm input:focus,
+.pgJoinForm select:focus,
+.pgJoinForm textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.pgRow2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 12px;
+}
+.pgSegment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 4px;
+  border-radius: 14px;
+  background-color: var(--bg);
+}
+.pgSegment button {
+  border: 0;
+  background: transparent;
+  padding: 10px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--muted);
+}
+.pgSegment button.on {
+  background-color: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.pgTrap {
+  /* left: -9999px كان بيعمل سكرول بالعرض في صفحة RTL — نخفيه في مكانه */
+  position: absolute !important;
+  top: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.pgFormError {
+  color: var(--danger, #e5484d);
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .pgJoin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pgOfferBar {
+    margin-top: 16px;
   }
 }

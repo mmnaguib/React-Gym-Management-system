@@ -8,16 +8,18 @@ import {
   revenueSources,
   sourceMeta,
 } from "../utils/revenueUtils";
+import { ExportSheet } from "../utils/exportUtils";
 import "../assets/css/business.css";
 import "../assets/css/revenue.css";
 
 interface Props {
   from: string;
   to: string;
+  onExportData?: (sheets: ExportSheet[]) => void;
 }
 
 // الإيراد - المصروفات = صافي الربح في الفترة
-const ProfitReport = ({ from, to }: Props) => {
+const ProfitReport = ({ from, to, onExportData }: Props) => {
   const [data, setData] = useState<ProfitData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -34,6 +36,34 @@ const ProfitReport = ({ from, to }: Props) => {
       active = false;
     };
   }, [from, to]);
+
+  useEffect(() => {
+    if (!data || !onExportData) return;
+    onExportData([
+      {
+        name: "ملخص",
+        columns: ["البند", "القيمة (ج.م)"],
+        rows: [
+          ["الإيراد", data.revenue],
+          ["المصروفات", data.expenses],
+          ["صافي الربح", data.netProfit],
+          ["هامش الربح %", data.margin],
+          ["تكلفة المنتجات المباعة", data.productsCost ?? 0],
+          ["ربح المنتجات", data.productsGrossProfit ?? 0],
+        ],
+      },
+      {
+        name: "الإيراد حسب المصدر",
+        columns: ["المصدر", "المبلغ", "عدد العمليات", "النسبة %"],
+        rows: data.bySource.map((s) => [s.label, s.amount, s.count, s.percent]),
+      },
+      {
+        name: "المصروفات",
+        columns: ["التصنيف", "المبلغ", "النسبة %"],
+        rows: data.byCategory.map((c) => [c.category, c.amount, c.percent]),
+      },
+    ]);
+  }, [data, onExportData]);
 
   if (loading) return <div className="repCard">جاري التحميل...</div>;
   if (error || !data) return <div className="repAlert">{error || "لا توجد بيانات"}</div>;

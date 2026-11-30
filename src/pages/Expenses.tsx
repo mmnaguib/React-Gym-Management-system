@@ -1,11 +1,12 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { Pencil, Plus, Receipt, Trash2, TrendingDown, Wallet } from "lucide-react";
+import { Lock, Pencil, Plus, Receipt, Settings2, Trash2, TrendingDown, Wallet, X } from "lucide-react";
 import ExpenseServices, { Expense, ExpenseForm } from "../services/ExpenseServices";
 import ReportServices from "../services/ReportServices";
 import { ProfitReport, todayIso } from "../utils/reportUtils";
 import { canEdit } from "../utils/Auth";
 import "../assets/css/business.css";
+import { countText, OPERATIONS } from "../utils/arabic";
 
 const num = (n: number) => n.toLocaleString("ar-EG", { maximumFractionDigits: 2 });
 
@@ -17,7 +18,22 @@ const monthStartIso = () => {
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("ar-EG", { day: "numeric", month: "short", year: "numeric" });
 
-const emptyForm = (): ExpenseForm => ({ date: todayIso(), category: "", amount: 0, notes: "" });
+const emptyForm = (): ExpenseForm => ({
+  date: todayIso(),
+  category: "",
+  amount: 0,
+  notes: "",
+  paymentMethod: "Cash",
+  fromDrawer: true,
+});
+
+const methodOptions = [
+  { value: "Cash", label: "كاش" },
+  { value: "Visa", label: "فيزا" },
+  { value: "VodafoneCash", label: "فودافون كاش" },
+  { value: "Transfer", label: "تحويل" },
+];
+const methodText = (m: string) => methodOptions.find((o) => o.value === m)?.label ?? m;
 
 const Expenses = () => {
   const [from, setFrom] = useState(monthStartIso());
@@ -34,6 +50,39 @@ const Expenses = () => {
   const [saving, setSaving] = useState(false);
 
   const canManage = canEdit("Expenses");
+  const canManageCategories = canEdit("Settings");
+
+  // إدارة التصنيفات
+  const [showCats, setShowCats] = useState(false);
+  const [catDraft, setCatDraft] = useState<string[]>([]);
+  const [newCat, setNewCat] = useState("");
+  const [savingCats, setSavingCats] = useState(false);
+
+  const openCats = () => {
+    setCatDraft(categories);
+    setNewCat("");
+    setShowCats(true);
+  };
+  const addCat = () => {
+    const c = newCat.trim();
+    if (!c) return;
+    if (catDraft.includes(c)) return toast.info("التصنيف موجود بالفعل");
+    setCatDraft([...catDraft, c]);
+    setNewCat("");
+  };
+  const saveCats = async () => {
+    setSavingCats(true);
+    try {
+      const list = await ExpenseServices.updateCategories(catDraft);
+      setCategories(list);
+      toast.success("تم حفظ التصنيفات");
+      setShowCats(false);
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message ?? "تعذر حفظ التصنيفات");
+    } finally {
+      setSavingCats(false);
+    }
+  };
 
   const load = async () => {
     setLoading(true);
@@ -70,7 +119,14 @@ const Expenses = () => {
 
   const openEdit = (e: Expense) => {
     setEditing(e);
-    setForm({ date: e.date, category: e.category, amount: e.amount, notes: e.notes ?? "" });
+    setForm({
+      date: e.date,
+      category: e.category,
+      amount: e.amount,
+      notes: e.notes ?? "",
+      paymentMethod: e.paymentMethod || "Cash",
+      fromDrawer: e.cashShiftId != null,
+    });
     setShowForm(true);
   };
 
@@ -80,9 +136,10 @@ const Expenses = () => {
     if (!(form.amount > 0)) return toast.error("المبلغ لازم يكون أكبر من صفر");
     setSaving(true);
     try {
-      if (editing) await ExpenseServices.update(editing.id, form);
-      else await ExpenseServices.create(form);
-      toast.success(editing ? "تم تعديل المصروف" : "تم تسجيل المصروف");
+      const res = editing
+        ? await ExpenseServices.update(editing.id, form)
+        : await ExpenseServices.create(form);
+      toast.success(res?.message ?? (editing ? "تم تعديل المصروف" : "تم تسجيل المصروف"));
       setShowForm(false);
       load();
     } catch (err: any) {
@@ -110,12 +167,20 @@ const Expenses = () => {
           <h1>المصروفات</h1>
           <p>سجّل مصروفات الجيم عشان تعرف صافي الربح الحقيقي.</p>
         </div>
-        {canManage && (
+        {(canManage || canManageCategories) && (
           <div className="bizActions">
+            {canManageCategories && (
+              <button type="button" className="bizBtn outline" onClick={openCats}>
+                <Settings2 size={18} />
+                التصنيفات
+              </button>
+            )}
+            {canManage && (
             <button type="button" className="bizBtn primary" onClick={openNew}>
               <Plus size={18} />
               مصروف جديد
             </button>
+            )}
           </div>
         )}
       </header>
@@ -129,7 +194,7 @@ const Expenses = () => {
             {num(total)}
             <small>ج.م</small>
           </span>
-          <span className="hint">{num(rows.length)} عملية في الفترة</span>
+          <span className="hint">{countText(rows.length, OPERATIONS)} في الفترة</span>
         </div>
         {profit && (
           <>
@@ -198,6 +263,7 @@ const Expenses = () => {
                   <th>التاريخ</th>
                   <th>التصنيف</th>
                   <th>ملاحظات</th>
+                  <th>الدفع</th>
                   <th>بواسطة</th>
                   <th>المبلغ</th>
                   {canManage && <th aria-label="إجراءات" />}
@@ -213,6 +279,14 @@ const Expenses = () => {
                     <td className="sub" style={{ maxWidth: 280 }}>
                       {r.notes || "—"}
                     </td>
+                    <td className="sub">
+                      {methodText(r.paymentMethod)}
+                      {r.cashShiftId != null && (
+                        <div style={{ fontSize: 12 }} title="اتخصم من الكاش المتوقع في الوردية">
+                          من درج وردية #{r.cashShiftId}
+                        </div>
+                      )}
+                    </td>
                     <td className="sub">{r.staffName || "—"}</td>
                     <td className="num">{num(r.amount)} ج.م</td>
                     {canManage && (
@@ -221,9 +295,15 @@ const Expenses = () => {
                           <button type="button" className="bizBtn ghost" title="تعديل" aria-label="تعديل" onClick={() => openEdit(r)}>
                             <Pencil size={16} />
                           </button>
-                          <button type="button" className="bizBtn danger" title="حذف" aria-label="حذف" onClick={() => remove(r)}>
-                            <Trash2 size={16} />
-                          </button>
+                          {r.locked ? (
+                            <span className="bizBtn ghost" title="اتصرف من وردية اتقفلت — مينفعش يتمسح أو يتغيّر مبلغه">
+                              <Lock size={16} />
+                            </span>
+                          ) : (
+                            <button type="button" className="bizBtn danger" title="حذف" aria-label="حذف" onClick={() => remove(r)}>
+                              <Trash2 size={16} />
+                            </button>
+                          )}
                         </div>
                       </td>
                     )}
@@ -256,6 +336,66 @@ const Expenses = () => {
         </div>
       )}
 
+      {showCats && (
+        <div className="bizOverlay" onClick={() => !savingCats && setShowCats(false)}>
+          <div className="bizModal" onClick={(e) => e.stopPropagation()}>
+            <h2>تصنيفات المصروفات</h2>
+            <p className="sub" style={{ marginTop: -6 }}>
+              المصروف لازم يتسجل على تصنيف من القايمة دي. "مرتبات" و"أجهزة ومعدات" ثابتين لأن السيستم بيستخدمهم.
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "12px 0" }}>
+              {catDraft.map((c) => {
+                const fixed = c === "مرتبات" || c === "أجهزة ومعدات";
+                return (
+                  <span key={c} className="bizBadge muted" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
+                    {c}
+                    {!fixed && (
+                      <button
+                        type="button"
+                        aria-label={`حذف ${c}`}
+                        style={{ background: "none", border: 0, cursor: "pointer", padding: 0, display: "flex" }}
+                        onClick={() => setCatDraft(catDraft.filter((x) => x !== c))}
+                      >
+                        <X size={14} />
+                      </button>
+                    )}
+                  </span>
+                );
+              })}
+            </div>
+            <div className="bizToolbar">
+              <div className="bizField grow">
+                <label htmlFor="newCat">تصنيف جديد</label>
+                <input
+                  id="newCat"
+                  maxLength={100}
+                  value={newCat}
+                  placeholder="مثلاً: مستلزمات بوفيه"
+                  onChange={(e) => setNewCat(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      addCat();
+                    }
+                  }}
+                />
+              </div>
+              <button type="button" className="bizBtn outline" style={{ alignSelf: "end" }} onClick={addCat}>
+                <Plus size={16} /> إضافة
+              </button>
+            </div>
+            <div className="bizModalFooter">
+              <button type="button" className="bizBtn primary" disabled={savingCats} onClick={saveCats}>
+                {savingCats ? "جاري الحفظ..." : "حفظ التصنيفات"}
+              </button>
+              <button type="button" className="bizBtn outline" disabled={savingCats} onClick={() => setShowCats(false)}>
+                إلغاء
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showForm && (
         <div className="bizOverlay" onClick={() => !saving && setShowForm(false)}>
           <form className="bizModal" onSubmit={save} onClick={(e) => e.stopPropagation()}>
@@ -280,26 +420,62 @@ const Expenses = () => {
                   min={0.01}
                   step="0.01"
                   required
+                  disabled={!!editing?.locked}
                   value={form.amount || ""}
                   onChange={(e) => setForm({ ...form, amount: Number(e.target.value) })}
                 />
               </div>
               <div className="bizField full">
                 <label htmlFor="fCat">التصنيف</label>
-                <input
+                {/* التصنيف من القايمة بس — الإضافة من زرار "التصنيفات" */}
+                <select
                   id="fCat"
-                  list="expenseCategories"
                   required
-                  maxLength={100}
-                  placeholder="مثلاً: إيجار"
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
-                />
-                <datalist id="expenseCategories">
+                >
+                  <option value="">— اختار التصنيف —</option>
                   {categories.map((c) => (
-                    <option key={c} value={c} />
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
                   ))}
-                </datalist>
+                  {editing && form.category && !categories.includes(form.category) && (
+                    <option value={form.category}>{form.category} (قديم)</option>
+                  )}
+                </select>
+              </div>
+              <div className="bizField">
+                <label htmlFor="fMethod">طريقة الدفع</label>
+                <select
+                  id="fMethod"
+                  value={form.paymentMethod}
+                  disabled={!!editing?.locked}
+                  onChange={(e) => setForm({ ...form, paymentMethod: e.target.value })}
+                >
+                  {methodOptions.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="bizField" style={{ alignSelf: "end" }}>
+                {form.paymentMethod === "Cash" && !editing && (
+                  <label style={{ display: "flex", gap: 8, alignItems: "center", cursor: "pointer" }}>
+                    <input
+                      type="checkbox"
+                      checked={form.fromDrawer}
+                      onChange={(e) => setForm({ ...form, fromDrawer: e.target.checked })}
+                    />
+                    اتصرف من درج الوردية (بيتخصم من الكاش)
+                  </label>
+                )}
+                {editing?.locked && (
+                  <span className="sub" style={{ fontSize: 12 }}>
+                    اتصرف من وردية اتقفلت — المبلغ والطريقة ثابتين
+                  </span>
+                )}
               </div>
               <div className="bizField full">
                 <label htmlFor="fNotes">ملاحظات (اختياري)</label>

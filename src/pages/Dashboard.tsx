@@ -10,6 +10,10 @@ import {
   UserPlus,
   Users,
   Wallet,
+  UserCog,
+  Dumbbell,
+  TrendingDown,
+  Banknote,
 } from "lucide-react";
 import PageTitle from "../components/PageTitle";
 import RenewModal from "../components/RenewModal";
@@ -36,6 +40,7 @@ import {
 import "../assets/css/dashboard.css";
 import "../assets/css/revenue.css";
 import "../assets/css/business.css";
+import { countText, DAYS } from "../utils/arabic";
 
 const num = (n: number) =>
   n.toLocaleString("ar-EG", { maximumFractionDigits: 0 });
@@ -44,7 +49,26 @@ const daysText = (d: number) => {
   if (d === 0) return "ينتهي النهارده";
   if (d === 1) return "ينتهي بكرة";
   if (d === 2) return "ينتهي بعد يومين";
-  return `ينتهي بعد ${num(d)} أيام`;
+  return `ينتهي بعد ${countText(d, DAYS)}`;
+};
+
+// مؤشر المقارنة: ▲ / ▼ نسبة التغيير. invert = الزيادة وحشة (زي المصروفات)
+const Trend = ({
+  value,
+  label,
+  invert = false,
+}: {
+  value: number | null | undefined;
+  label: string;
+  invert?: boolean;
+}) => {
+  if (value == null) return <span className="hint">{label}: مفيش بيانات للمقارنة</span>;
+  const tone = growthTone(invert ? -value : value);
+  return (
+    <span className="hint">
+      <span className={`revGrowth ${tone}`}>{growthText(value)}</span> {label}
+    </span>
+  );
 };
 
 // الكارت بيبقى لينك لصفحة التجديدات بس لو المستخدم عنده صلاحيتها
@@ -129,25 +153,49 @@ const Dashboard = () => {
           <span className="value">
             {loading ? "—" : num(s?.todayAttendance ?? 0)}
           </span>
-          <span className="hint">حتى الآن</span>
+          {s && (
+            <Trend
+              value={s.attendanceGrowth}
+              label={`عن نفس اليوم الأسبوع اللي فات (${num(s.attendanceLastWeek ?? 0)})`}
+            />
+          )}
         </div>
+        {s && s.todayRevenue !== undefined && (
+          <div className="bizStat">
+            <span className="label">
+              <Banknote size={16} /> إيراد النهارده
+            </span>
+            <span className="value">
+              {num(s.todayRevenue)}
+              <small>ج.م</small>
+            </span>
+            <Trend
+              value={s.todayRevenueGrowth}
+              label={`عن إمبارح لنفس الساعة (${num(s.yesterdayRevenue ?? 0)})`}
+            />
+          </div>
+        )}
         <div className="bizStat">
           <span className="label">
-            <UserCheck size={16} /> عدد الموظفين
+            <UserCog size={16} /> الموظفين النشطين
           </span>
           <span className="value">
             {loading ? "—" : num(s?.staffCounts ?? 0)}
           </span>
-          <span className="hint">حتى الآن</span>
+          <span className="hint">منهم {num(s?.captainCounts ?? 0)} كابتن</span>
         </div>
         <div className="bizStat">
           <span className="label">
-            <UserCheck size={16} /> عدد المدربين
+            <Dumbbell size={16} /> الكباتن النشطين
           </span>
           <span className="value">
             {loading ? "—" : num(s?.captainCounts ?? 0)}
           </span>
-          <span className="hint">حتى الآن</span>
+          <span className="hint">
+            {s && s.captainCounts > 0
+              ? `${num(Math.round((s.activeMembers ?? 0) / s.captainCounts))} مشترك لكل كابتن`
+              : "—"}
+          </span>
         </div>
         <div className="bizStat">
           <span className="label">
@@ -156,15 +204,29 @@ const Dashboard = () => {
           <span className="value">
             {loading ? "—" : num(s?.activeMembers ?? 0)}
           </span>
+          {s && (
+            <Trend
+              value={s.activeMembersGrowth}
+              label={`عن الشهر اللي فات (${num(s.activeMembersMonthAgo ?? 0)})`}
+            />
+          )}
           <span className="hint">
             <UserPlus size={12} style={{ verticalAlign: "-2px" }} />{" "}
             {num(s?.newTraineesThisMonth ?? 0)} عميل جديد الشهر ده
+            {s?.newTraineesGrowth != null && (
+              <>
+                {" "}
+                <span className={`revGrowth ${growthTone(s.newTraineesGrowth)}`}>
+                  {growthText(s.newTraineesGrowth)}
+                </span>
+              </>
+            )}
           </span>
         </div>
         <RenewalsCard linked={canRenew}>
           <span className="label">
             <CalendarClock size={16} /> تنتهي خلال{" "}
-            {num(s?.reminderDays ?? settings.subscriptionReminderDays)} أيام
+            {countText(s?.reminderDays ?? settings.subscriptionReminderDays, DAYS)}
           </span>
           <span className="value">
             {loading ? "—" : num(s?.expiringSoonCount ?? 0)}
@@ -228,32 +290,51 @@ const Dashboard = () => {
                 .join(" · ")}
             </span>
           )}
-          {s?.revenueGrowth != null && (
-            <span className="hint">
-              <span className={`revGrowth ${growthTone(s.revenueGrowth)}`}>
-                {growthText(s.revenueGrowth)}
-              </span>{" "}
-              عن نفس الفترة الشهر اللي فات
-            </span>
-          )}
-          {s?.netProfit != null && (
-            <span className="hint">
-              صافي بعد المصروفات: {num(s.netProfit)} ج.م
-            </span>
+          {s && (
+            <Trend
+              value={s.revenueGrowth}
+              label={`عن نفس الفترة الشهر اللي فات (${num(s.prevMonthToDateRevenue ?? 0)})`}
+            />
           )}
         </div>
-        <div className="bizStat accent">
-          <span className="label">
-            <Wallet size={16} /> مصروفات الشهر
-          </span>
-          <span className="value">
-            {loading ? "—" : num(s?.monthExpenses ?? 0)}
-            <small>ج.م</small>
-          </span>
-        </div>
+        {/* المصروفات وصافي الربح بيظهروا بس لمن عنده صلاحية المصروفات أو التقارير */}
+        {s?.monthExpenses != null && (
+          <div className="bizStat">
+            <span className="label">
+              <TrendingDown size={16} /> مصروفات الشهر
+            </span>
+            <span className="value">
+              {num(s.monthExpenses)}
+              <small>ج.م</small>
+            </span>
+            <Trend
+              value={s.expensesGrowth}
+              invert
+              label={`عن نفس الفترة الشهر اللي فات (${num(s.prevMonthExpenses ?? 0)})`}
+            />
+          </div>
+        )}
+        {s?.netProfit != null && (
+          <div className="bizStat accent">
+            <span className="label">
+              <Wallet size={16} /> صافي ربح الشهر
+            </span>
+            <span
+              className="value"
+              style={{ color: s.netProfit < 0 ? "var(--danger)" : undefined }}
+            >
+              {num(s.netProfit)}
+              <small>ج.م</small>
+            </span>
+            <Trend
+              value={s.netProfitGrowth}
+              label={`عن نفس الفترة الشهر اللي فات (${num(s.prevNetProfit ?? 0)})`}
+            />
+          </div>
+        )}
       </div>
 
-      {!!s?.lowStockCount && hasAccess("StaffPermissions") && (
+      {!!s?.lowStockCount && hasAccess("Products") && (
         <Link
           to="/products"
           className="bizCard"

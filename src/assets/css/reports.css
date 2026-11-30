@@ -83,7 +83,7 @@
 /* filters */
 .repFilters {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
   gap: 14px;
   align-items: end;
 }
@@ -128,7 +128,7 @@
 /* stats */
 .repStats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .repLabel {
@@ -146,7 +146,7 @@
 /* grid: method breakdown + chart */
 .repGrid {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 16px;
   align-items: start;
 }
@@ -244,17 +244,22 @@
 
 @media (max-width: 900px) {
   .repGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .repFilters {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 @media (max-width: 700px) {
   .repStats {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .repFilters {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.repOutlineBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

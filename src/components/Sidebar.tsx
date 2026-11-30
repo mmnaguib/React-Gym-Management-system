@@ -19,6 +19,10 @@ import {
   PoundSterling,
   Wallet,
   UserX,
+  BadgePercent,
+  History,
+  Package,
+  Contact,
 } from "lucide-react";
 import { useSettings } from "../context/SettingsContext";
 import {
@@ -77,6 +81,12 @@ const groups: NavGroup[] = [
         module: "NewTrainee",
       },
       {
+        to: "/leads",
+        label: "العملاء المحتملين",
+        icon: Contact,
+        module: "Leads",
+      },
+      {
         to: "/renewals",
         label: "التجديدات",
         icon: CalendarClock,
@@ -86,7 +96,7 @@ const groups: NavGroup[] = [
         to: "/follow-ups",
         label: "متابعة الغياب",
         icon: UserX,
-        module: "Trainees",
+        module: "FollowUps",
       },
     ],
   },
@@ -109,7 +119,13 @@ const groups: NavGroup[] = [
         to: "/shifts",
         label: "الورديات والخزنة",
         icon: Wallet,
-        module: "Payments",
+        module: "Shifts",
+      },
+      {
+        to: "/offers",
+        label: "العروض",
+        icon: BadgePercent,
+        module: "Offers",
       },
       {
         to: "/expenses",
@@ -148,9 +164,9 @@ const groups: NavGroup[] = [
       },
       {
         to: "/machines",
-        label: "الاجهزة",
+        label: "الأجهزة",
         icon: Dumbbell,
-        module: "StaffPermissions",
+        module: "Machines",
       },
     ],
   },
@@ -167,13 +183,19 @@ const groups: NavGroup[] = [
         to: "/salaries",
         label: "الرواتب",
         icon: PoundSterling,
-        module: "StaffPermissions",
+        module: "Salaries",
       },
       {
         to: "/products",
         label: "المنتجات",
-        icon: PoundSterling,
-        module: "StaffPermissions",
+        icon: Package,
+        module: "Products",
+      },
+      {
+        to: "/audit-log",
+        label: "سجل العمليات",
+        icon: History,
+        module: "AuditLog",
       },
       {
         to: "/settings",

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { toast } from "react-toastify";
 import { expireSession, getToken, getTokenExpiry } from "../utils/Auth";
+import { countText, MINUTES } from "../utils/arabic";
 
 const CHECK_EVERY_MS = 30_000;
 const WARN_BEFORE_MS = 5 * 60_000;
@@ -29,7 +30,7 @@ const SessionWatcher = () => {
         warnedFor.current = token;
         const minutes = Math.max(1, Math.round(left / 60_000));
         toast.warn(
-          `الجلسة هتنتهي خلال ${minutes.toLocaleString("ar-EG")} دقيقة — احفظ اللي بتعمله، وهتحتاج تسجل دخول تاني.`,
+          `الجلسة هتنتهي خلال ${countText(minutes, MINUTES)} — احفظ اللي بتعمله، وهتحتاج تسجل دخول تاني.`,
           { autoClose: 15_000 },
         );
       }

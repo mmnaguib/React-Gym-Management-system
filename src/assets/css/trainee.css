@@ -33,7 +33,7 @@
 /* ---------- filters ---------- */
 .memFilters{
     display: grid;
-    grid-template-columns: 1fr 200px 200px;
+    grid-template-columns: minmax(0, 1fr) 200px 200px;
     gap: 14px;
     margin-bottom: 18px;
 }
@@ -198,5 +198,5 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 800px){
-    .memFilters{ grid-template-columns: 1fr; }
+    .memFilters{ grid-template-columns: minmax(0, 1fr); }
 }

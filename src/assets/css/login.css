@@ -1,6 +1,6 @@
 .loginPage{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     min-height: 100vh;
     background-color: var(--bg);
 }
@@ -231,7 +231,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 900px){
     .loginPage{
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto 1fr;
     }
     .loginBrand{

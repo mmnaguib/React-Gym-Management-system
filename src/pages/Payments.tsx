@@ -1,4 +1,5 @@
 import { CSSProperties, useCallback, useEffect, useState } from "react";
+import { hasAccess } from "../utils/Auth";
 import { Plus, ShoppingCart } from "lucide-react";
 import PageTitle from "../components/PageTitle";
 import RecordPaymentForm from "../components/RecordPaymentForm";
@@ -23,6 +24,7 @@ import {
 } from "../utils/revenueUtils";
 import "../assets/css/payments.css";
 import "../assets/css/revenue.css";
+import { countText, OPERATIONS } from "../utils/arabic";
 
 const monthStart = () => {
   const d = new Date();
@@ -113,6 +115,7 @@ const Payments = () => {
           desc="كل فلوس الجيم مقسمة: اشتراكات جديدة، تجديدات، ومبيعات منتجات"
         />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {hasAccess("Products") && (
           <button
             type="button"
             className="revGhostBtn"
@@ -122,6 +125,7 @@ const Payments = () => {
             <ShoppingCart size={16} />
             بيع منتجات
           </button>
+          )}
           <button type="button" className="payPrimaryBtn" onClick={focusForm}>
             <Plus size={16} />
             تسجيل دفعة
@@ -178,9 +182,8 @@ const Payments = () => {
         total={ledger?.total ?? 0}
         bySource={ledger?.bySource ?? []}
         totalLabel={isThisMonth ? "إيراد الشهر" : "إيراد الفترة"}
-        totalSub={`${(ledger?.bySource ?? [])
-          .reduce((s, x) => s + x.count, 0)
-          .toLocaleString("ar-EG")} عملية`}
+        totalSub={`${countText((ledger?.bySource ?? [])
+          .reduce((s, x) => s + x.count, 0), OPERATIONS)}`}
         active={source}
         onSelect={setSource}
       />
@@ -195,7 +198,7 @@ const Payments = () => {
         onToChange={setTo}
         source={source}
         onSourceChange={setSource}
-        onRefund={openRefund}
+        onRefund={hasAccess("Refunds") ? openRefund : undefined}
       />
 
       <div className="payBottom">

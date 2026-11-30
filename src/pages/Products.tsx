@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { canEdit } from "../utils/Auth";
 import { toast } from "react-toastify";
 import { Plus, Pencil, Package, ShoppingCart, X } from "lucide-react";
 import ProductServices, { IProduct } from "../services/ProductServices";
@@ -26,6 +27,8 @@ const emptyForm = (): ProductForm => ({
 const num = (n: number) => n.toLocaleString("ar-EG");
 
 const Products = () => {
+  // ViewOnly = بيع بس من غير إضافة/تعديل المنتجات
+  const canManage = canEdit("Products");
   const [products, setProducts] = useState<IProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -131,10 +134,12 @@ const Products = () => {
             <ShoppingCart size={18} />
             بيع
           </button>
+          {canManage && (
           <button type="button" className="capAddBtn" onClick={openAddModal}>
             <Plus size={18} />
             إضافة منتج
           </button>
+          )}
         </div>
       </div>
 
@@ -197,6 +202,7 @@ const Products = () => {
                       </span>
                     </td>
                     <td>
+                      {canManage && (
                       <button
                         type="button"
                         className="capIconBtn"
@@ -204,6 +210,7 @@ const Products = () => {
                       >
                         <Pencil size={16} />
                       </button>
+                      )}
                     </td>
                   </tr>
                 );

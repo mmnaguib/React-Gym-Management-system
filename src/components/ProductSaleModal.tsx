@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { toastWithReceipt } from "../utils/receiptToast";
 import { toast } from "react-toastify";
 import { Plus, Trash2, X } from "lucide-react";
 import ProductServices, { IProduct } from "../services/ProductServices";
@@ -91,7 +92,7 @@ const ProductSaleModal = ({ onClose, onDone, products: given }: Props) => {
         method,
         notes.trim() || undefined,
       );
-      toast.success(res.message ?? "تمت عملية البيع بنجاح");
+      toastWithReceipt(res.message ?? "تمت عملية البيع بنجاح", res.saleId, "sale");
       onDone?.();
       onClose();
     } catch (err: any) {

@@ -1,4 +1,5 @@
 import { FormEvent, useMemo, useState } from 'react'
+import { toastWithReceipt } from '../utils/receiptToast'
 import PaymentServices from '../services/PaymentServices'
 import { ArrearDto, daysSince, methodOptions, num, sinceText } from '../utils/Paymentutils'
 
@@ -60,7 +61,7 @@ const RecordPaymentForm = ({ arrears, onSaved }: Props) => {
     try {
       setSaving(true)
       // التاريخ والموظف والعميل بيتحددوا في السيرفر
-      await PaymentServices.savePayment({
+      const res = await PaymentServices.savePayment({
         subscriptionId: selected.subscriptionId,
         amount: value,
         paymentMethod: method,
@@ -72,11 +73,12 @@ const RecordPaymentForm = ({ arrears, onSaved }: Props) => {
       setNote('')
       setSuccess(true)
       setTimeout(() => setSuccess(false), 3000)
+      toastWithReceipt('تم تسجيل الدفعة', res?.data?.id)
       onSaved()
     } catch (err: any) {
       console.error(err)
       const data = err?.response?.data
-      setError(typeof data === 'string' && data ? data : 'حدث خطأ أثناء حفظ الدفعة')
+      setError(typeof data === 'string' && data ? data : data?.message ?? 'حدث خطأ أثناء حفظ الدفعة')
     } finally {
       setSaving(false)
     }

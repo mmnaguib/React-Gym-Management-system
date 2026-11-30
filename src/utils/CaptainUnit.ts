@@ -1,3 +1,4 @@
+import { countText, DAYS } from "./arabic";
 export const num = (n: number) => n.toLocaleString('ar-EG')
 
 export const dayNamesAr = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
@@ -52,7 +53,7 @@ export const formatRelativeDate = (iso: string | null): string => {
     const days = Math.floor((Date.now() - d.getTime()) / 86400000)
     if (days <= 0) return `اليوم ${d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}`
     if (days === 1) return 'أمس'
-    if (days < 7) return `منذ ${days} أيام`
+    if (days < 7) return `منذ ${countText(days, DAYS)}`
     return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })
 }
 

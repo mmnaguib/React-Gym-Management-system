@@ -19,6 +19,28 @@ export interface RenewalRow {
     // موجب = فاضل كام يوم، سالب = منتهي من كام يوم
     daysLeft: number
     remaining: number
+    // سعر التجديد بعد العرض الشغال (لو فيه)
+    offerPrice?: number | null
+    offerName?: string | null
+}
+
+export interface ChangePlanPayload {
+    newPlanId: number
+    newPrice?: number | null
+    keepStartDate: boolean
+    payment: number
+    paymentMethod?: string | null
+    notes?: string
+}
+
+export interface ChangePlanPreview {
+    type: 'Upgrade' | 'Downgrade' | 'Change'
+    oldPlan: { id: number; name: string; price: number; startDate: string; endDate: string; totalSessions: number | null; remainingSessions: number | null }
+    newPlan: { id: number; name: string; planPrice: number; price: number; startDate: string; endDate: string; totalSessions: number | null; remainingSessions: number | null }
+    discount: number
+    paid: number
+    balance: number
+    priceDifference: number
 }
 
 export interface RenewPayload {
@@ -40,6 +62,18 @@ const SubscrioptionServices = {
     // التجديد بيعمل اشتراك جديد بنفس الباقة، وممكن يتسجل معاه دفعة
     renew: async (id: number, payload?: RenewPayload) => {
         const res = await axiosInstance.post(`subscribtions/${id}/renew`, payload ?? {});
+        return res.data;
+    },
+    previewChangePlan: async (id: number, payload: ChangePlanPayload): Promise<ChangePlanPreview> => {
+        const res = await axiosInstance.post(`subscribtions/${id}/change-plan/preview`, payload);
+        return res.data;
+    },
+    changePlan: async (id: number, payload: ChangePlanPayload) => {
+        const res = await axiosInstance.post(`subscribtions/${id}/change-plan`, payload);
+        return res.data;
+    },
+    getPlanChanges: async (id: number) => {
+        const res = await axiosInstance.get(`subscribtions/${id}/plan-changes`);
         return res.data;
     },
     getRenewals: async (days?: number, expiredDays = 30): Promise<RenewalRow[]> => {

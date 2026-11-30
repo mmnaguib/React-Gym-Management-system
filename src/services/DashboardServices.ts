@@ -20,7 +20,21 @@ export interface DashboardSummary {
   netProfit: number | null;
   expiring: RenewalRow[];
   staffCounts: number;
-  captainCounts: number
+  captainCounts: number;
+  // ===== مؤشرات المقارنة (% — null لو مفيش أساس للمقارنة) =====
+  attendanceLastWeek: number;
+  attendanceGrowth: number | null;
+  activeMembersMonthAgo: number;
+  activeMembersGrowth: number | null;
+  newTraineesPrev: number;
+  newTraineesGrowth: number | null;
+  todayRevenue: number;
+  yesterdayRevenue: number;
+  todayRevenueGrowth: number | null;
+  prevMonthExpenses: number | null;
+  expensesGrowth: number | null;
+  prevNetProfit: number | null;
+  netProfitGrowth: number | null;
 }
 
 const DashboardServices = {

@@ -6,7 +6,7 @@ import "../assets/css/login.css";
 import AuthServices from "../services/AuthServices";
 import { toast } from "react-toastify";
 import { useSettings } from "../context/SettingsContext";
-import { SESSION_EXPIRED_KEY, TOKEN_KEY, getRawRole, roleHomePath } from "../utils/Auth";
+import { SESSION_EXPIRED_KEY, getRawRole, roleHomePath, saveSession } from "../utils/Auth";
 import { assetUrl } from "../utils/media";
 
 const Login = () => {
@@ -40,14 +40,19 @@ const Login = () => {
     try {
       const res = await AuthServices.login({ username, password });
       if (res.status === 200) {
-        localStorage.setItem(TOKEN_KEY, res.data.accessToken);
+        // التوكن اتحفظ في كوكي HttpOnly من السيرفر — هنا بنحفظ بيانات الجلسة بس
+        saveSession(res.data.session);
         toast("تم تسجيل الدخول بنجاح");
 
         const role = getRawRole();
         navigate(roleHomePath(role), { replace: true });
       }
-    } catch {
-      setError("اسم المستخدم أو كلمة السر غير صحيحة");
+    } catch (err: any) {
+      // نعرض رسالة السيرفر الحقيقية (حساب موقوف/مقفول مؤقتًا/بيانات غلط)، ولو السيرفر مش بيرد نقول كده
+      const serverMessage: string | undefined = err?.response?.data?.message;
+      if (serverMessage) setError(serverMessage);
+      else if (!err?.response) setError("مش قادر أوصل للسيرفر، اتأكد من الإنترنت أو إن الـ API شغال");
+      else setError("اسم المستخدم أو كلمة السر غير صحيحة");
     } finally {
       setLoading(false);
     }

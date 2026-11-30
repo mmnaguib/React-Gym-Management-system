@@ -12,6 +12,7 @@ import MembershipServices, {
 import { useSettings } from "../context/SettingsContext";
 import { whatsAppLink } from "../utils/whatsapp";
 import "../assets/css/memberPhoto.css";
+import { countText, DAYS } from "../utils/arabic";
 
 const n = (v: number) => v.toLocaleString("ar-EG");
 const fmt = (d: string) =>
@@ -37,7 +38,7 @@ const contactText = (row: AtRiskRow) => {
       ? "النهاردة"
       : row.daysSinceFollowUp === 1
         ? "امبارح"
-        : `من ${n(row.daysSinceFollowUp)} يوم`;
+        : `من ${countText(row.daysSinceFollowUp, DAYS)}`;
   const how = f.channel === "Call" ? "مكالمة" : "واتساب";
   return `آخر تواصل ${when} (${how}) — ${f.staffName}${f.note ? ` · ${f.note}` : ""}`;
 };
@@ -166,7 +167,7 @@ const FollowUps = () => {
               .sort((a, b) => a - b)
               .map((d) => (
                 <option key={d} value={d}>
-                  {n(d)} يوم أو أكتر
+                  {countText(d, DAYS)} أو أكتر
                 </option>
               ))}
           </select>
@@ -186,7 +187,7 @@ const FollowUps = () => {
             checked={hideRecent}
             onChange={(e) => setHideRecent(e.target.checked)}
           />
-          اخفي اللي اتكلمنا معاهم آخر {n(RECENT_CONTACT_DAYS)} أيام
+          اخفي اللي اتكلمنا معاهم آخر {countText(RECENT_CONTACT_DAYS, DAYS)}
         </label>
         <button type="button" className="fuBtn" onClick={() => load(days)}>
           <RefreshCw size={15} /> تحديث
@@ -237,7 +238,7 @@ const FollowUps = () => {
                     <span>{r.planName}</span>
                     <span>
                       ينتهي {fmt(r.endDate)}
-                      {r.daysLeft <= 7 && ` (فاضل ${n(r.daysLeft)} يوم)`}
+                      {r.daysLeft <= 7 && ` (فاضل ${countText(r.daysLeft, DAYS)})`}
                     </span>
                     <span>
                       {r.neverAttended

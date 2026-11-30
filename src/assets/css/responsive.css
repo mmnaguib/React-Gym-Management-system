@@ -1,0 +1,129 @@
+/* ============================================================
+   قواعد عامة للموبايل — بتتحمّل بعد كل ملفات الصفحات (index.tsx)
+   الهدف: مفيش أي صفحة تعمل سكرول بالعرض على الفون
+   ============================================================ */
+
+/* الحقول جوه flex/grid تقدر تصغر بدل ما تزق الصفحة لبره */
+html body input,
+html body select,
+html body textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+html body img,
+html body video,
+html body canvas,
+html body svg {
+  max-width: 100%;
+}
+
+/* أي حاجة تطلع بره الشاشة تتقص بدل ما تعمل سكرول للصفحة كلها
+   (clip مش بيبوّظ position: sticky زي hidden) */
+html body .outletContainer,
+html body .outletContent,
+html body .pg {
+  overflow-x: clip;
+}
+
+@media (max-width: 760px) {
+  /* شرايط التابات: تتسحب بالعرض بدل ما تطلع بره */
+  html body .repTabs,
+  html body .revTabs,
+  html body .capTabs,
+  html body .mdTabs,
+  html body .ppChildTabs,
+  html body .chatInboxTabs,
+  html body .prodMethodChips {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body .repTabs > *,
+  html body .revTabs > *,
+  html body .capTabs > *,
+  html body .mdTabs > *,
+  html body .ppChildTabs > *,
+  html body .chatInboxTabs > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* صفوف الأزرار والفلاتر تنزل سطر جديد */
+  html body .repExportBtns,
+  html body .dashboardBtns,
+  html body .bizActions,
+  html body .bizToolbar,
+  html body .payFilters,
+  html body .revFilters,
+  html body .shFilters,
+  html body .memFilters,
+  html body .fuToolbar,
+  html body .fuActions,
+  html body .phActions,
+  html body .mcActions,
+  html body .salActions,
+  html body .mdActions,
+  html body .quickPayActions,
+  html body .ppPayActions,
+  html body .pgPlanActions,
+  html body .capFiltersRow {
+    flex-wrap: wrap;
+  }
+
+  /* الجداول: لو مش جوه wrapper بسكرول، الجدول نفسه يتسحب بالعرض */
+  html body .outletContent table:not(.noScroll) {
+    max-width: 100%;
+  }
+  html body .repTableWrap,
+  html body .bizTableWrap,
+  html body .attTableWrap,
+  html body .payTableWrap {
+    overflow-x: auto;
+  }
+  /* جداول التمارين والقياسات عند الكابتن مش جوه wrapper */
+  html body .capExTable {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* عناصر الفورم والفلاتر ما تعديش عرض الكارت (select باسم طويل مثلًا) */
+  html body .outletContent form > *,
+  html body .rfField,
+  html body .shFilters > *,
+  html body .shForm > * {
+    max-width: 100%;
+    min-width: 0;
+  }
+  html body .shCardHead {
+    flex-wrap: wrap;
+  }
+  html body .shFilters {
+    max-width: 100%;
+    min-width: 0;
+  }
+  html body .shFilters .rfField {
+    flex: 1 1 120px;
+  }
+  html body .rfField.grow {
+    min-width: min(180px, 100%);
+  }
+
+  /* مكتبة التمارين: عمود واحد */
+  html body .exlPage {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+  }
+  html body .exlMain {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* المودالات تاخد عرض الشاشة */
+  html body [class*="Modal"]:not([class*="Overlay"]):not([class*="Backdrop"]),
+  html body [class*="modal"]:not([class*="overlay"]):not([class*="backdrop"]) {
+    max-width: calc(100vw - 24px);
+  }
+}

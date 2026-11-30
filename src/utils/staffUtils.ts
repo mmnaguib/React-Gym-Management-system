@@ -7,6 +7,7 @@ export interface StaffRow {
     phone: string
     type: StaffType
     isActive: boolean
+    basicSalary: number
 }
 
 export interface PermissionEntry {
@@ -43,6 +44,7 @@ export interface PermissionOption {
 export interface PermissionDef {
     key: string
     label: string
+    group?: string
     kind: 'boolean' | 'scoped'
     options?: PermissionOption[] // مطلوبة لو kind === 'scoped'
 }
@@ -52,6 +54,13 @@ const yesNo: PermissionOption[] = [
     { value: 'Denied', label: 'لا' },
 ]
 
+const viewOnlyOpts = (viewLabel: string): PermissionOption[] => [
+    { value: 'Allowed', label: 'نعم' },
+    { value: 'ViewOnly', label: viewLabel },
+    { value: 'Denied', label: 'لا' },
+]
+
+// لازم تطابق PermissionDomains في الباك إند (كل الموديولات)
 export const permissionCatalog: PermissionDef[] = [
     { key: 'Dashboard', label: 'لوحة التحكم', kind: 'boolean' },
     {
@@ -75,6 +84,7 @@ export const permissionCatalog: PermissionDef[] = [
         ],
     },
     { key: 'NewTrainee', label: 'تسجيل عميل جديد', kind: 'boolean' },
+    { key: 'Leads', label: 'العملاء المحتملين', kind: 'boolean' },
     {
         key: 'Plans',
         label: 'الباقات والاشتراكات',
@@ -85,7 +95,12 @@ export const permissionCatalog: PermissionDef[] = [
             { value: 'Denied', label: 'لا' },
         ],
     },
+    { key: 'Offers', label: 'العروض على الباقات', kind: 'scoped', options: viewOnlyOpts('عرض فقط') },
+    { key: 'FollowUps', label: 'متابعة الغياب', kind: 'boolean' },
     { key: 'Payments', label: 'المدفوعات', kind: 'boolean' },
+    { key: 'Refunds', label: 'المرتجعات (استرجاع فلوس)', kind: 'boolean' },
+    { key: 'Shifts', label: 'الورديات والخزنة', kind: 'boolean' },
+    { key: 'Products', label: 'المنتجات والمخزون', kind: 'scoped', options: viewOnlyOpts('بيع فقط') },
     { key: 'Expenses', label: 'المصروفات', kind: 'boolean' },
     {
         key: 'Reports',
@@ -99,7 +114,10 @@ export const permissionCatalog: PermissionDef[] = [
     },
     { key: 'TrainingPlans', label: 'خطط التدريب والتغذية', kind: 'boolean' },
     { key: 'ExerciseLibrary', label: 'مكتبة التمارين', kind: 'boolean' },
+    { key: 'Machines', label: 'الأجهزة والصيانة', kind: 'boolean' },
     { key: 'StaffPermissions', label: 'الموظفون والصلاحيات', kind: 'boolean' },
+    { key: 'Salaries', label: 'الرواتب', kind: 'boolean' },
+    { key: 'AuditLog', label: 'سجل العمليات', kind: 'boolean' },
     { key: 'Settings', label: 'الإعدادات', kind: 'boolean' },
 ]
 

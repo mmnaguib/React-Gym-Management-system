@@ -1,4 +1,6 @@
+import { Printer } from "lucide-react";
 import { methodLabel } from "../utils/Paymentutils";
+import { printPaymentReceipt } from "../utils/receiptUtils";
 import {
   formatDate,
   num,
@@ -38,6 +40,7 @@ const PaymentsTab = ({ subscriptions }: Props) => {
               <th>الطريقة</th>
               <th>الموظف</th>
               <th>ملاحظة</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -49,6 +52,17 @@ const PaymentsTab = ({ subscriptions }: Props) => {
                 <td>{methodLabel(p.paymentMethod)}</td>
                 <td>{p.staffName || "—"}</td>
                 <td>{p.notes || "—"}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="mdOutlineBtn"
+                    style={{ padding: "4px 10px" }}
+                    title="طباعة إيصال الاستلام"
+                    onClick={() => printPaymentReceipt(p.id)}
+                  >
+                    <Printer size={14} /> إيصال
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>

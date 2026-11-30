@@ -1,7 +1,33 @@
 import { useMemo } from 'react'
+import axiosInstance from '../services/axiosInstance'
 
-// لازم يطابق المفتاح اللي بتخزن بيه التوكن في صفحة الدخول وفي axiosInstance
-export const TOKEN_KEY = 'token'
+// التوكن نفسه في كوكي HttpOnly (مش متاح للجافاسكربت).
+// اللي بيتخزن هنا "بيانات الجلسة" بس اللي السيرفر رجّعها وقت الدخول (الاسم/الدور/الصلاحيات/الانتهاء)
+// — للعرض وإخفاء الروابط، والسيرفر هو اللي بيتحقق فعليًا من كل طلب.
+export const TOKEN_KEY = 'session'
+const LEGACY_TOKEN_KEY = 'token'
+
+// شيل التوكن القديم من localStorage لو لسه موجود
+try {
+  localStorage.removeItem(LEGACY_TOKEN_KEY)
+} catch {
+  /* تجاهل */
+}
+
+export interface SessionInfo {
+  name?: string | null
+  fullName?: string | null
+  roles?: string[]
+  staffType?: string | null
+  profileId?: string | null
+  permissions?: string | null
+  mustChangePassword?: boolean
+  exp?: number
+}
+
+/** بيتنادى بعد الدخول / تغيير كلمة السر بالبيانات اللي السيرفر رجّعها */
+export const saveSession = (session: SessionInfo) =>
+  localStorage.setItem(TOKEN_KEY, JSON.stringify(session))
 
 const NAME_URI = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'
 const ROLE_URI = 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'
@@ -11,19 +37,21 @@ export interface CurrentUser {
   role: string
 }
 
-const decodePayload = (token: string): Record<string, any> | null => {
+// بيرجّع بيانات الجلسة بنفس شكل الـ JWT payload القديم (عشان باقي الدوال تفضل زي ما هي)
+const decodePayload = (raw: string): Record<string, any> | null => {
   try {
-    const part = token.split('.')[1]
-    if (!part) return null
-    const base64 = part.replace(/-/g, '+').replace(/_/g, '/')
-    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')
-    const json = decodeURIComponent(
-      atob(padded)
-        .split('')
-        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-        .join('')
-    )
-    return JSON.parse(json)
+    const sess: SessionInfo = JSON.parse(raw)
+    if (!sess || typeof sess !== 'object') return null
+    return {
+      name: sess.name,
+      fullName: sess.fullName,
+      role: sess.roles ?? [],
+      staffType: sess.staffType,
+      profileId: sess.profileId,
+      permissions: sess.permissions,
+      mustChangePassword: sess.mustChangePassword ? 'true' : 'false',
+      exp: sess.exp,
+    }
   } catch {
     return null
   }
@@ -43,7 +71,7 @@ const roleLabels: Record<string, string> = {
 const toLabel = (value: string) => roleLabels[value.toLowerCase()] ?? value
 
 export const getCurrentUser = (): CurrentUser | null => {
-  const token = localStorage.getItem(TOKEN_KEY)
+  const token = getToken()
   if (!token) return null
 
   const payload = decodePayload(token)
@@ -71,10 +99,15 @@ export const useCurrentUser = () => useMemo(() => getCurrentUser(), [])
 // بنرجّعه بحروف صغيرة دايمًا عشان المقارنة متبقاش حساسة لحالة الحروف
 export type AppRole = 'staff' | 'trainee' | 'parent'
 
-export const getToken = () => localStorage.getItem(TOKEN_KEY)
+// موجودة = فيه جلسة متسجلة (القيمة بيانات الجلسة مش التوكن)
+export function getToken() {
+  return localStorage.getItem(TOKEN_KEY)
+}
 
 export const logout = () => {
   localStorage.removeItem(TOKEN_KEY)
+  // السيرفر يمسح كوكي التوكن
+  axiosInstance.post('auth/logout').catch(() => undefined)
   // الدخول الجاي يسأله عن الوردية من تاني
   sessionStorage.removeItem('shiftPromptDismissed')
 }
@@ -155,10 +188,31 @@ export const getPermissions = (): Permissions => {
 
   if (!payload.permissions) return {}
   try {
-    return JSON.parse(payload.permissions)
+    const perms: Permissions = JSON.parse(payload.permissions)
+    // توكن قديم قبل فصل الموديولات الجديدة → ناخد قيمتها من الموديول اللي كان بيغطيها
+    // (نفس InheritsFrom في الباك إند) لحد ما الموظف يدخل تاني
+    for (const [child, parent] of Object.entries(INHERITS_FROM)) {
+      if (perms[child] === undefined && perms[parent] !== undefined) {
+        const pv = perms[parent]
+        perms[child] = pv === 'Denied' ? 'Denied' : pv === 'Allowed' ? 'Allowed' : 'ViewOnly'
+      }
+    }
+    return perms
   } catch {
     return {}
   }
+}
+
+const INHERITS_FROM: Record<string, string> = {
+  Shifts: 'Payments',
+  Products: 'Payments',
+  Refunds: 'Payments',
+  Offers: 'Plans',
+  FollowUps: 'Trainees',
+  Machines: 'StaffPermissions',
+  Salaries: 'StaffPermissions',
+  AuditLog: 'StaffPermissions',
+  Leads: 'NewTrainee',
 }
 
 // بيرجع true لو عنده أي درجة وصول للموديول ده (مش Denied) - دي الأنسب لإظهار/إخفاء رابط
@@ -176,13 +230,20 @@ export const STAFF_PAGES: { module: string; path: string }[] = [
   { module: 'Attendance', path: '/attendance' },
   { module: 'Trainees', path: '/trainees' },
   { module: 'NewTrainee', path: '/trainees/new' },
+  { module: 'Leads', path: '/leads' },
   { module: 'Plans', path: '/plans' },
   { module: 'Payments', path: '/payments' },
+  { module: 'Shifts', path: '/shifts' },
+  { module: 'Offers', path: '/offers' },
+  { module: 'Products', path: '/products' },
   { module: 'Expenses', path: '/expenses' },
   { module: 'Reports', path: '/reports' },
   { module: 'TrainingPlans', path: '/captain' },
   { module: 'ExerciseLibrary', path: '/captain/exercises' },
   { module: 'StaffPermissions', path: '/staff' },
+  { module: 'Salaries', path: '/salaries' },
+  { module: 'Machines', path: '/machines' },
+  { module: 'AuditLog', path: '/audit-log' },
   { module: 'Settings', path: '/settings' },
 ]
 
