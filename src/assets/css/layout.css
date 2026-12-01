@@ -122,6 +122,7 @@ ul {
   background-color: var(--bg);
   padding: 28px clamp(16px, 3vw, 40px) 48px;
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
 }
 .outletContent > * {
@@ -149,9 +150,11 @@ ul {
   width: 264px;
   flex-shrink: 0;
   height: 100vh;
+  height: 100dvh; /* على الموبايل: الطول الحقيقي من غير شريط المتصفح */
   padding: 18px 14px 14px;
   display: flex;
   flex-direction: column;
+  min-height: 0;
   position: sticky;
   top: 0;
   color: var(--on-dark);
@@ -198,8 +201,12 @@ ul {
   border: none;
 }
 .sidebar .sidebarLinks {
-  flex: 1;
+  flex: 1 1 auto;
+  /* min-height: 0 ضروري: من غيره عنصر الـ flex مش بيصغر عن محتواه،
+     فاللينكات بتطول وتزق كارت المستخدم (زرار الخروج) بره الشاشة بدل ما تعمل سكرول */
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0 -6px 12px;
   padding: 6px 6px 0;
   scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
@@ -278,6 +285,7 @@ ul {
 
 /* user card */
 .sidebarUser {
+  flex-shrink: 0; /* كارت المستخدم وزرار الخروج ثابتين تحت دايمًا */
   display: flex;
   align-items: center;
   gap: 10px;
@@ -338,6 +346,13 @@ ul {
 .sidebarUser .logoutBtn:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--ring-solid);
+}
+
+/* ---------- تحميل الصفحة ---------- */
+.pageLoading {
+  padding: 64px 0;
+  text-align: center;
+  color: var(--muted);
 }
 
 /* ---------- No access ---------- */

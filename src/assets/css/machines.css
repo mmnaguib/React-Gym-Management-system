@@ -2,7 +2,9 @@
    الموجودة في captain.css وبتضيف عليها شكل الفورم بس */
 
 .machModal {
-  width: 440px;
+  width: 480px;
+  max-height: 90vh;
+  max-height: 90dvh;
 }
 
 .machFormBody {
@@ -19,7 +21,18 @@
   font-size: 13px;
   color: var(--muted);
 }
+.machLabel textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background-color: var(--surface);
+  resize: vertical;
+}
 .machLabel input {
+  background-color: var(--surface);
   height: 42px;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -47,4 +60,128 @@
 /* ستايل بسيط لزرار التعديل جوه الجدول لما يتحط لوحده في عمود أخير */
 .capTable td:last-child {
   width: 44px;
+}
+
+/* ===== الصفحة العامة: صورة ووصف وظهور الجهاز ===== */
+.machPublicBox {
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--surface-2);
+}
+.machPublicHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+.machPublicHead svg {
+  color: var(--primary);
+}
+.machHint {
+  font-size: 12px;
+  color: var(--muted-2);
+  font-weight: 400;
+}
+.machPublicHead .machHint {
+  margin-inline-start: auto;
+}
+.machCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.machCheck input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+.machImageRow {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.machImagePreview {
+  width: 96px;
+  height: 72px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-soft), var(--surface-3));
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+.machImagePreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.machImageActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.machImageActions .machHint {
+  flex-basis: 100%;
+}
+.machSmallBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.machSmallBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.machSmallBtn.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* الجدول: صورة صغيرة + علامة "ظاهر في الصفحة العامة" */
+.machNameCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.machThumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+.machThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.machPublicTag {
+  display: inline-flex;
+  color: var(--success);
 }

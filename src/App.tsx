@@ -1,44 +1,51 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import Login from "./pages/Login";
-import Shifts from "./pages/Shifts";
-import FollowUps from "./pages/FollowUps";
 import SessionWatcher from "./components/SessionWatcher";
 import ArabicDigits from "./components/ArabicDigits";
-import Dashboard from "./pages/Dashboard";
 import { ToastContainer } from "react-toastify";
-import Settings from "./pages/Settings";
-import Plans from "./pages/Plans";
-import Trainee from "./pages/Trainee";
-import Payments from "./pages/Payments";
-import TraineeData from "./pages/TraineeData";
-import Attendance from "./pages/Attendance";
-import TraineeDetails from "./pages/TraineeDetails";
-import Staff from "./pages/Staff";
 import ProtectedRoute from "./components/ProtectedRoutes";
-import MyProfile from "./pages/Profile";
-import ParentPortal from "./pages/Parent";
 import { getRawRole, roleHomePath } from "./utils/Auth";
-import Reports from "./pages/Reports";
-import ChangePassword from "./components/ChangePssword";
-import Captain from "./pages/Captain";
-import CaptainTraineePlan from "./pages/CaptainTraineePlan";
 import ModuleGate from "./components/ModuleGate";
 import NoAccess from "./components/NoAccess";
 import { NO_ACCESS_PATH } from "./utils/Auth";
-import TemplatesPage from "./pages/TemplatesPage";
-import ExerciseLibrary from "./pages/ExerciseLibrary";
-import ChooseCaptainPage from "./pages/ChooseCaptainPage";
-import Expenses from "./pages/Expenses";
-import Renewals from "./pages/Renewals";
-import PublicGym from "./pages/PublicGym";
-import ChatInbox from "./pages/ChatInbox";
-import Machines from "./pages/Machines";
-import SalaryManagement from "./pages/Salaries";
-import Products from "./pages/Products";
-import Offers from "./pages/Offers";
-import AuditLog from "./pages/AuditLog";
-import Leads from "./pages/Leads";
+// كل صفحة بتتحمّل لما تتفتح بس (بدل ما السيستم كله يتحمّل مرة واحدة أول ما الموقع يفتح)
+const Shifts = lazy(() => import("./pages/Shifts"));
+const FollowUps = lazy(() => import("./pages/FollowUps"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Settings = lazy(() => import("./pages/Settings"));
+const Plans = lazy(() => import("./pages/Plans"));
+const Trainee = lazy(() => import("./pages/Trainee"));
+const Payments = lazy(() => import("./pages/Payments"));
+const TraineeData = lazy(() => import("./pages/TraineeData"));
+const Attendance = lazy(() => import("./pages/Attendance"));
+const TraineeDetails = lazy(() => import("./pages/TraineeDetails"));
+const Staff = lazy(() => import("./pages/Staff"));
+const MyProfile = lazy(() => import("./pages/Profile"));
+const ParentPortal = lazy(() => import("./pages/Parent"));
+const Reports = lazy(() => import("./pages/Reports"));
+const ChangePassword = lazy(() => import("./components/ChangePssword"));
+const Captain = lazy(() => import("./pages/Captain"));
+const CaptainTraineePlan = lazy(() => import("./pages/CaptainTraineePlan"));
+const TemplatesPage = lazy(() => import("./pages/TemplatesPage"));
+const ExerciseLibrary = lazy(() => import("./pages/ExerciseLibrary"));
+const ChooseCaptainPage = lazy(() => import("./pages/ChooseCaptainPage"));
+const Expenses = lazy(() => import("./pages/Expenses"));
+const Renewals = lazy(() => import("./pages/Renewals"));
+const PublicGym = lazy(() => import("./pages/PublicGym"));
+const ChatInbox = lazy(() => import("./pages/ChatInbox"));
+const Machines = lazy(() => import("./pages/Machines"));
+const SalaryManagement = lazy(() => import("./pages/Salaries"));
+const Products = lazy(() => import("./pages/Products"));
+const Offers = lazy(() => import("./pages/Offers"));
+const AuditLog = lazy(() => import("./pages/AuditLog"));
+const Leads = lazy(() => import("./pages/Leads"));
+
+const PageLoader = () => (
+  <div style={{ padding: 48, textAlign: "center", color: "var(--muted)" }}>جاري التحميل...</div>
+);
+
 const Fallback = () => {
   const role = getRawRole();
   return <Navigate to={role ? roleHomePath(role) : "/"} replace />;
@@ -46,6 +53,7 @@ const Fallback = () => {
 function App() {
   return (
     <>
+      <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/gym" element={<PublicGym />} />
@@ -264,6 +272,7 @@ function App() {
         </Route>
         <Route path="*" element={<Fallback />} />{" "}
       </Routes>
+      </Suspense>
       <ToastContainer />
       <SessionWatcher />
       <ArabicDigits />

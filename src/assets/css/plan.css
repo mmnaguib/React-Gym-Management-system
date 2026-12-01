@@ -12,7 +12,7 @@
 .plans-list-section h2 { font-size: 19px; font-weight: 700; }
 
 .plans-grid { display: flex; flex-wrap: wrap; gap: 16px; }
-.plan-card { flex: 1 1 240px; min-width: 0; background: #fff; border: 1px solid var(--border);
+.plan-card { flex: 1 1 240px; min-width: 0; background: var(--surface); border: 1px solid var(--border);
   border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .plan-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .plan-card h3 { font-size: 17px; font-weight: 700; }
@@ -31,7 +31,7 @@
 .badge-off { background: var(--surface-3); color: var(--text-2); }
 
 /* النموذج */
-.plan-form { flex: 1 1 320px; min-width: 0; background: #fff; border: 2px solid var(--primary);
+.plan-form { flex: 1 1 320px; min-width: 0; background: var(--surface); border: 2px solid var(--primary);
   border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
 .plan-form h2 { font-size: 19px; font-weight: 700; }
 .plans-page .field { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; margin: 0; }
@@ -39,7 +39,7 @@
 .plans-page .field label { font-size: 14px; font-weight: 600; margin: 0; }
 .plans-page .field input, .plans-page .field select, .plans-page .field textarea {
   width: 100%; height: 46px; margin: 0; border: 1px solid var(--muted-2); border-radius: 10px;
-  padding: 0 12px; font-size: 15px; font-family: inherit; background: #fff; color: var(--text); }
+  padding: 0 12px; font-size: 15px; font-family: inherit; background: var(--surface); color: var(--text); }
 .plans-page .field textarea { height: auto; padding: 10px 12px; resize: vertical; }
 .plans-page .field input.readonly { background: var(--bg); color: var(--text-2); cursor: default; }
 .plans-page input:focus, .plans-page select:focus, .plans-page textarea:focus,
@@ -50,18 +50,18 @@
 .btn-primary { height: 48px; border: 0; border-radius: 12px; background: var(--primary); color: #fff;
   font-size: 16px; font-weight: 600; font-family: inherit; cursor: pointer; }
 .btn-primary:disabled { opacity: .6; cursor: not-allowed; }
-.btn-outline { height: 38px; border: 1px solid var(--muted-2); border-radius: 10px; background: #fff;
+.btn-outline { height: 38px; border: 1px solid var(--muted-2); border-radius: 10px; background: var(--surface);
   font-size: 14px; font-weight: 600; font-family: inherit; color: var(--text); cursor: pointer; }
 .btn-outline:hover { background: var(--bg); }
 .btn-block { height: 44px; }
 
 /* جدول الاشتراكات */
-.subs-card { margin-top: 28px; background: #fff; border: 1px solid var(--border); border-radius: 16px;
+.subs-card { margin-top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
   padding: 20px; display: flex; flex-direction: column; gap: 16px; }
 .subs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .subs-head h2 { font-size: 19px; font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--muted-2); background: #fff;
+.chip { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--muted-2); background: var(--surface);
   font-size: 14px; font-weight: 600; font-family: inherit; color: var(--text); cursor: pointer; }
 .chip-on { border-color: var(--primary); background: var(--primary); color: #fff; }
 
@@ -72,13 +72,13 @@
 .subs-card td { padding: 14px 8px; border-bottom: 1px solid var(--surface-2); }
 .subs-card td.strong { font-weight: 600; }
 .row-actions { display: flex; gap: 8px; }
-.btn-sm { height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--muted-2); background: #fff;
+.btn-sm { height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--muted-2); background: var(--surface);
   font-size: 13px; font-weight: 600; font-family: inherit; color: var(--text); cursor: pointer; }
 .btn-sm-primary { border-color: var(--primary); color: var(--primary); }
 .btn-sm:hover { background: var(--bg); }
 .plan-actions { display: flex; gap: 8px; }
 .icon-btn { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--muted-2); border-radius: 10px; background: #fff; color: var(--text); cursor: pointer; padding: 0; }
+  border: 1px solid var(--muted-2); border-radius: 10px; background: var(--surface); color: var(--text); cursor: pointer; padding: 0; }
 .icon-btn:hover { background: var(--bg); }
 .icon-btn-danger { color: var(--danger); border-color: var(--danger-border); }
 .icon-btn-danger:hover { background: var(--danger-bg); }

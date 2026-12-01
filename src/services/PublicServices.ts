@@ -30,6 +30,14 @@ export interface PublicCaptain {
   bio: string | null;
 }
 
+export interface PublicMachine {
+  id: number;
+  name: string;
+  brand: string | null;
+  description: string | null;
+  imageUrl: string | null;
+}
+
 export interface PublicGym {
   gymName: string | null;
   gymAddress: string | null;
@@ -43,6 +51,7 @@ export interface PublicGym {
   instagramUrl: string | null;
   plans: PublicPlan[];
   captains: PublicCaptain[];
+  machines?: PublicMachine[];
   schedule?: PublicSlot[];
   weeklyOffDays?: number[];
   upcomingHolidays?: { name: string; from: string; to: string }[];

@@ -93,13 +93,13 @@
   background-color: var(--danger-bg);
 }
 .bizBtn.whatsapp {
-  background-color: #e7f8ee;
-  color: #128c4a;
+  background-color: var(--success-bg);
+  color: var(--success);
   height: 36px;
   padding: 0 12px;
 }
 .bizBtn.whatsapp:hover:not(:disabled) {
-  background-color: #d2f2df;
+  background-color: var(--success-bg);
 }
 .bizBtn.sm {
   height: 36px;

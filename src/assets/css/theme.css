@@ -1,0 +1,135 @@
+/* =====================================================================
+   الوضع الليلي (Dark mode)
+   - بيتفعل لما <html data-theme="dark">  (الزرار في السايد بار / شريط الموبايل)
+   - كل الصفحات مبنية على متغيرات layout.css، فهنا بنغيّر المتغيرات بس
+     + شوية تصحيحات للحاجات اللي ألوانها ثابتة.
+   - الملف ده لازم يتحمّل آخر حاجة (index.tsx).
+   ===================================================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark; /* الحقول والسكرول بار والتقويم بتاع المتصفح بتبقى غامقة */
+
+  --primary-soft: color-mix(in srgb, var(--primary) 20%, #141726);
+  --primary-softer: color-mix(in srgb, var(--primary) 10%, #141726);
+  --ring: color-mix(in srgb, var(--primary) 40%, transparent);
+  --ring-solid: color-mix(in srgb, var(--primary) 60%, #141726);
+
+  --bg: #0b0d17;
+  --surface: #141726;
+  --surface-2: #191c2e;
+  --surface-3: #21253a;
+  --border: #272b42;
+  --border-strong: #353a57;
+
+  --text: #eceefa;
+  --text-2: #c7cae0;
+  --muted: #9195b0;
+  --muted-2: #6c7090;
+
+  --sidebar: #080a13;
+  --sidebar-2: #10121f;
+
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.35);
+  --warn: #fbbf24;
+  --warn-bg: rgba(251, 191, 36, 0.12);
+  --warn-border: rgba(251, 191, 36, 0.35);
+  --danger: #fb7185;
+  --danger-bg: rgba(251, 113, 133, 0.12);
+  --danger-border: rgba(251, 113, 133, 0.35);
+  --info: #7aa2ff;
+  --info-bg: rgba(122, 162, 255, 0.12);
+  --info-border: rgba(122, 162, 255, 0.35);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.35), 0 14px 34px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  --toastify-color-light: var(--surface);
+  --toastify-text-color-light: var(--text);
+}
+
+/* الحقول اللي ملهاش خلفية محددة بتاخد خلفية المتصفح البيضا */
+html[data-theme="dark"] body :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]) {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+html[data-theme="dark"] body :is(input, textarea)::placeholder {
+  color: var(--muted-2);
+}
+html[data-theme="dark"] body option {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+/* الجداول */
+html[data-theme="dark"] body table {
+  color: var(--text);
+}
+html[data-theme="dark"] body :is(th, td) {
+  border-color: var(--border);
+}
+
+/* المودالات والكروت اللي خلفيتها inline أبيض */
+html[data-theme="dark"] body [style*="background: #fff"],
+html[data-theme="dark"] body [style*="background-color: #fff"],
+html[data-theme="dark"] body [style*="background: white"],
+html[data-theme="dark"] body [style*="background-color: white"] {
+  background: var(--surface) !important;
+}
+
+/* الصور الشفافة (اللوجو مثلًا) تفضل واضحة */
+html[data-theme="dark"] .sidebar .sidebarLogo:not(.placeholder) {
+  background-color: #fff;
+}
+
+/* التوست */
+html[data-theme="dark"] .Toastify__toast--default,
+html[data-theme="dark"] .Toastify__toast-theme--light {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* الطباعة (الإيصالات والكارنيهات) دايمًا فاتحة */
+@media print {
+  html[data-theme="dark"] {
+    color-scheme: light;
+  }
+}
+
+/* ---------- زرار تبديل الوضع ---------- */
+.themeToggle {
+  background: transparent;
+  border: 0;
+  color: var(--on-dark-muted);
+  cursor: pointer;
+  padding: 7px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s, color 0.15s;
+}
+.themeToggle:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--accent);
+}
+.themeToggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring-solid);
+}
+.mobileBarActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* انتقال ناعم بين الوضعين (مش أول تحميل) */
+html.themeSwitching,
+html.themeSwitching * {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}

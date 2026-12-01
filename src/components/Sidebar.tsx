@@ -33,6 +33,7 @@ import {
 } from "../utils/Auth";
 
 import { API_ORIGIN } from "../config";
+import ThemeToggle from "./ThemeToggle";
 
 interface NavItem {
   to: string;
@@ -301,6 +302,7 @@ const Sidebar = ({ open = false }: { open?: boolean }) => {
             <div className="userName">{user.name}</div>
             {user.role && <div className="userRole">{user.role}</div>}
           </div>
+          <ThemeToggle />
           <button
             type="button"
             className="logoutBtn"

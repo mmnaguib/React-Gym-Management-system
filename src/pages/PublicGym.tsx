@@ -18,10 +18,12 @@ import {
 } from "lucide-react";
 import PublicServices, {
   PublicGym as GymData,
+  PublicMachine,
   PublicPlan,
 } from "../services/PublicServices";
 import { whatsAppLink } from "../utils/whatsapp";
 import { assetUrl } from "../utils/media";
+import { useForcedTheme } from "../utils/theme";
 import {
   approxDays,
   arNum,
@@ -82,6 +84,7 @@ const setMeta = (name: string, content: string, attr: "name" | "property" = "nam
 
 // الصفحة العامة للجيم: بتتفتح من غير تسجيل دخول وتتشارك على السوشيال
 const PublicGym = () => {
+  useForcedTheme("light");
   const [gym, setGym] = useState<GymData | null>(null);
   const [error, setError] = useState(false);
   const formRef = useRef<HTMLElement>(null);
@@ -291,6 +294,7 @@ const PublicGym = () => {
         <div className="pgNavLinks">
           <a href="#plans">الباقات</a>
           {schedule && <a href="#schedule">المواعيد</a>}
+          {(gym.machines?.length ?? 0) > 0 && <a href="#machines">الأجهزة</a>}
           {gym.captains.length > 0 && <a href="#captains">المدربون</a>}
           <a href="#join">احجز</a>
           <Link to="/" className="pgBtn ghost">
@@ -460,6 +464,20 @@ const PublicGym = () => {
         </section>
       )}
 
+      {(gym.machines?.length ?? 0) > 0 && (
+        <section id="machines" className="pgSection alt">
+          <div className="pgSectionHead">
+            <h2>الأجهزة والمعدات</h2>
+            <p>أجهزة حديثة بصيانة دورية عشان تتمرن بأمان.</p>
+          </div>
+          <div className="pgMachines">
+            {gym.machines!.map((m) => (
+              <MachineCard key={m.id} machine={m} />
+            ))}
+          </div>
+        </section>
+      )}
+
       {gym.captains.length > 0 && (
         <section id="captains" className="pgSection">
           <div className="pgSectionHead">
@@ -625,6 +643,28 @@ const PublicGym = () => {
         </a>
       )}
     </div>
+  );
+};
+
+// كارت جهاز في الصفحة العامة — الصورة اختيارية (لو مفيش بتظهر أيقونة)
+const MachineCard = ({ machine }: { machine: PublicMachine }) => {
+  const [failed, setFailed] = useState(false);
+  const src = assetUrl(machine.imageUrl);
+  return (
+    <article className="pgMachine">
+      <div className="pgMachineImg">
+        {src && !failed ? (
+          <img src={src} alt={machine.name} loading="lazy" onError={() => setFailed(true)} />
+        ) : (
+          <Dumbbell size={34} aria-hidden="true" />
+        )}
+      </div>
+      <div className="pgMachineBody">
+        <h3>{machine.name}</h3>
+        {machine.brand && <span className="pgMachineBrand">{machine.brand}</span>}
+        {machine.description && <p>{machine.description}</p>}
+      </div>
+    </article>
   );
 };
 

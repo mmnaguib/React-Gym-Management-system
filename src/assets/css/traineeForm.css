@@ -28,7 +28,7 @@
   gap: 20px;
 }
 .tf-card {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 22px;
@@ -88,7 +88,7 @@
   padding: 0 12px;
   font-size: 15px;
   font-family: inherit;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
 }
 .tf-field textarea {
@@ -161,7 +161,7 @@
   padding: 0 22px;
   border: 1px solid var(--muted-2);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   font-size: 15px;
   font-weight: 600;
   font-family: inherit;
@@ -193,7 +193,7 @@
   color: var(--success);
 }
 .tf-creds code {
-  background: #fff;
+  background: var(--surface);
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 15px;

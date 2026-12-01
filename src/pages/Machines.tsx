@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { Plus, Pencil, Wrench, X, Hammer } from "lucide-react";
+import { Plus, Pencil, Wrench, X, Hammer, Globe, ImagePlus, Trash2, Dumbbell } from "lucide-react";
+import { assetUrl } from "../utils/media";
 import MachineServices, { IMachine } from "../services/Machine";
 import "../assets/css/captain.css";
 import "../assets/css/machines.css";
@@ -11,7 +12,12 @@ const emptyForm = (): IMachine => ({
   dateOfPurchase: "",
   conditionOfDevice: "",
   dateOfLastentaince: null,
+  description: "",
+  showOnPublicPage: true,
+  imageUrl: null,
 });
+
+const MAX_IMAGE_MB = 3;
 
 const formatDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString("ar-EG") : "—";
@@ -27,6 +33,10 @@ const Machines = () => {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<IMachine>(emptyForm());
   const [saving, setSaving] = useState(false);
+  // صورة الجهاز (اختيارية) — بتترفع بعد الحفظ
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string>("");
+  const [removeImage, setRemoveImage] = useState(false);
 
   // مودال تسجيل صيانة
   const [maintainTarget, setMaintainTarget] = useState<IMachine | null>(null);
@@ -51,9 +61,29 @@ const Machines = () => {
     load();
   }, []);
 
+  const resetImage = () => {
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImageFile(null);
+    setImagePreview("");
+    setRemoveImage(false);
+  };
+
+  const pickImage = (file: File | undefined) => {
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type))
+      return toast.error("الصورة لازم تكون JPG أو PNG أو WEBP");
+    if (file.size > MAX_IMAGE_MB * 1024 * 1024)
+      return toast.error(`الصورة أكبر من ${MAX_IMAGE_MB} ميجا`);
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+    setRemoveImage(false);
+  };
+
   const openAddModal = () => {
     setEditingId(null);
     setForm(emptyForm());
+    resetImage();
     setShowModal(true);
   };
 
@@ -65,7 +95,11 @@ const Machines = () => {
       dateOfPurchase: m.dateOfPurchase ?? "",
       conditionOfDevice: m.conditionOfDevice ?? "",
       dateOfLastentaince: m.dateOfLastentaince ?? null,
+      description: m.description ?? "",
+      showOnPublicPage: m.showOnPublicPage ?? true,
+      imageUrl: m.imageUrl ?? null,
     });
+    resetImage();
     setShowModal(true);
   };
 
@@ -77,6 +111,14 @@ const Machines = () => {
       const res = editingId
         ? await MachineServices.updateMachine(editingId, form)
         : await MachineServices.saveMachine(form);
+      const id = editingId ?? Number(res.machineId);
+      try {
+        if (imageFile && id) await MachineServices.uploadImage(id, imageFile);
+        else if (removeImage && id && form.imageUrl) await MachineServices.deleteImage(id);
+      } catch (err: any) {
+        toast.error(err?.response?.data?.message ?? "اتحفظ الجهاز بس الصورة ما اترفعتش");
+      }
+      resetImage();
       toast.success(
         res.message ?? (editingId ? "تم تعديل الجهاز" : "تم إضافة الجهاز"),
       );
@@ -196,7 +238,23 @@ const Machines = () => {
             <tbody>
               {rows.map(({ machine: m }) => (
                 <tr key={m.id}>
-                  <td className="capTableName">{m.name}</td>
+                  <td className="capTableName">
+                    <span className="machNameCell">
+                      <span className="machThumb">
+                        {m.imageUrl ? (
+                          <img src={assetUrl(m.imageUrl)} alt="" loading="lazy" />
+                        ) : (
+                          <Dumbbell size={16} />
+                        )}
+                      </span>
+                      {m.name}
+                      {m.showOnPublicPage !== false && (
+                        <span className="machPublicTag" title="ظاهر في صفحة الجيم العامة">
+                          <Globe size={12} />
+                        </span>
+                      )}
+                    </span>
+                  </td>
                   <td className="capTableMuted">{m.brand || "—"}</td>
                   <td className="capTableMuted">
                     {m.conditionOfDevice || "—"}
@@ -310,6 +368,79 @@ const Machines = () => {
                     disabled
                   />
                 </label>
+              </div>
+
+              <div className="machPublicBox">
+                <div className="machPublicHead">
+                  <Globe size={16} />
+                  <strong>الصفحة العامة</strong>
+                  <span className="machHint">اختياري</span>
+                </div>
+
+                <label className="machCheck">
+                  <input
+                    type="checkbox"
+                    checked={form.showOnPublicPage !== false}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, showOnPublicPage: e.target.checked }))
+                    }
+                  />
+                  يظهر للزوار في صفحة الجيم
+                </label>
+
+                <label className="machLabel">
+                  وصف قصير
+                  <textarea
+                    rows={2}
+                    maxLength={500}
+                    placeholder="مثال: جهاز سكوات هاك — مناسب لتمارين الرجل للمبتدئين والمحترفين"
+                    value={form.description ?? ""}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, description: e.target.value }))
+                    }
+                  />
+                </label>
+
+                <div className="machImageRow">
+                  <div className="machImagePreview">
+                    {imagePreview ? (
+                      <img src={imagePreview} alt="" />
+                    ) : form.imageUrl && !removeImage ? (
+                      <img src={assetUrl(form.imageUrl)} alt="" />
+                    ) : (
+                      <Dumbbell size={26} />
+                    )}
+                  </div>
+                  <div className="machImageActions">
+                    <label className="machSmallBtn">
+                      <ImagePlus size={16} />
+                      {imagePreview || (form.imageUrl && !removeImage) ? "تغيير الصورة" : "إضافة صورة"}
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                        onChange={(e) => {
+                          pickImage(e.target.files?.[0]);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+                    {(imagePreview || (form.imageUrl && !removeImage)) && (
+                      <button
+                        type="button"
+                        className="machSmallBtn danger"
+                        onClick={() => {
+                          if (imagePreview) resetImage();
+                          else setRemoveImage(true);
+                        }}
+                      >
+                        <Trash2 size={16} />
+                        حذف الصورة
+                      </button>
+                    )}
+                    <span className="machHint">JPG / PNG / WEBP — حتى {MAX_IMAGE_MB} ميجا</span>
+                  </div>
+                </div>
               </div>
             </div>
 
